@@ -1,6 +1,7 @@
 import { Container, Graphics, Sprite, Text, Texture, type Application } from 'pixi.js'
 import type { Resultado } from '../../contratos/partida.ts'
 import type { Cara } from '../../contratos/turma.ts'
+import { montaCenario } from '../nucleo/cenario.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
 import { ALTURA, criaBoneco } from '../personagens/boneco.ts'
 import { elenco } from '../personagens/elenco.ts'
@@ -17,6 +18,9 @@ const entre = (t: number, a: number, b: number) => max(0, min(1, (t - a) / (b - 
 const mistura = (a: number, b: number, k: number) => a + (b - a) * k
 const suave = (k: number) => k * k * (3 - 2 * k)
 const TAMANHO = 1.3
+/** Quanto da tela o placar ocupa embaixo, e quando o palco encolhe para ele caber. */
+const FOSSO = 0.26
+export const PLACAR = 3.4
 const TORCENDO: NomeDaPose[] = ['pensa', 'parado', 'desespero', 'parado', 'torce']
 const PROVOCA: [NomeDaPose, Cara?][] = [['palmas'], ['raiva'], ['zoa'], ['ombros'], ['torce']]
 
@@ -30,7 +34,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
 
   // tudo se mede com 480 de altura; a largura sobra
   const cena = new Container()
-  const ceu = new Container()
+  const ceu = montaCenario({ cenario: { id: 'final', camadas: [{ peca: 'ceu-noite', plano: 'fundo', x: 0, y: 0 }] } }, peca, -1200, 1600).raiz
   const gente = new Container({ sortableChildren: true })
   const festa = new Container()
   const podio = criaPodio(passos, 128)
@@ -47,13 +51,8 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     return e
   }) as [Text, Text]
   cena.addChild(ceu, podio.raiz, ratos, gente, coroa, festa, luz.raiz, anuncio, nome)
-  app.stage.addChild(cena, cortina.raiz)
-  for (let i = -3; i < 4; i++) {
-    const s = new Sprite(peca('ceu-noite'))
-    s.scale.x = i % 2 ? -1 : 1
-    s.position.x = i * 400 + (i % 2 ? 400 : 0)
-    ceu.addChild(s)
-  }
+  const fosso = new Graphics()
+  app.stage.addChild(cena, fosso, cortina.raiz)
   ceu.addChild(new Graphics().rect(-1200, 400, 2800, 80).fill(0x3a2a5a).rect(-1200, 400, 2800, 4).fill(0x160f30))
 
   const bonecos = fila.map((id) => {
@@ -70,6 +69,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
   const trupe = Array.from({ length: 9 }, (_, i) => criaRato((i % 3) as TipoDeRato))
 
   let t = 0
+  let z = 1
   let W = 853
   const casa = (i: number) => W / 2 + (i - (fila.length - 1) / 2) * min(94, (W - 150) / fila.length)
   const chao = 436
@@ -196,9 +196,11 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     const dt = min(0.05, deltaMS / 1000)
     t += dt
     const { width: w, height: h } = app.screen
-    const z = h / 480
+    // no celular em pé, o palco encolhe até o pódio caber
+    z = min((h / 480) * (1 - FOSSO * suave(entre(t, fim + PLACAR - 0.5, fim + PLACAR + 0.1))), w / 560)
     W = w / z
     cena.scale.set(z)
+    fosso.clear().rect(0, 480 * z, w, max(0, h - 480 * z)).fill(0x120c2e)
     ceu.position.x = (W - 400) / 2
     const f = foco()
     podio.atualiza(t, chao, W / 2)
@@ -220,7 +222,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     if (d > 0) {
       const o = onde(campeao.quem[0]!)
       const k = min(1, d / 0.45)
-      coroa.position.set(o.x + 4, mistura(o.y - ALTURA * TAMANHO - 190, o.y - ALTURA * TAMANHO - 2, k * k))
+      coroa.position.set(o.x + 4, mistura(o.y - ALTURA * TAMANHO - 176, o.y - ALTURA * TAMANHO + 12, k * k))
       coroa.rotation = sin(t * 3) * 0.07 + (1 - k) * 2
     }
     // confete: um estouro por degrau e chuva depois do campeão
@@ -246,7 +248,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
       ? [{ x: W / 2 + sin(t * 2.1) * W * 0.3, y: 264, raio: 95 }, { x: W / 2 - sin(t * 1.7 + 1) * W * 0.32, y: 240, raio: 95 }]
       : f ? [{ x: f.x, y: ('y' in f && f.y) || 380, raio: f.certo ? 120 : 92 }] : [{ x: W / 2 + 132, y: 350, raio: 130 }, { x: W / 2, y: 330, raio: 150 }]
     luz.atualiza(W, 480, escuro, focos)
-    cortina.atualiza(suave(entre(t, 1.2, 2.5)), t, w, h - 17 * z, 30 * z)
+    cortina.atualiza(suave(entre(t, 1.2, 2.5)), t, w, 480 * z - 17, 30 * z)
     uma('abre', 1.2, 'cortina-abre')
     uma('anuncio', 0.5, 'rato-megafone')
     som.musica(t < fim ? 'final-suspense' : 'final-festa')
@@ -266,9 +268,9 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     tempo: () => t,
     /** Onde fica a cabeça de alguém na tela, para o balão. */
     cabeca(id: string) {
-      const z = app.screen.height / 480
       const o = onde(id)
-      return { x: o.x * z, y: (o.y - ALTURA * TAMANHO - 6) * z }
+      const daCoroa = coroa.visible && id === passos.at(-1)!.quem[0] ? 24 : 0
+      return { x: o.x * z, y: (o.y - ALTURA * TAMANHO - 6 - daCoroa) * z }
     },
     /** Direto para a festa. */
     pula: () => void (t = max(t, fim + 1.8)),

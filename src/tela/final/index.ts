@@ -6,7 +6,7 @@ import { calmo } from '../nucleo/ritmo.ts'
 import { reais } from '../nucleo/texto.ts'
 import { vestuario } from '../personagens/elenco.ts'
 import { criaRetrato } from '../personagens/retrato.ts'
-import { abreCerimonia } from './cerimonia.ts'
+import { abreCerimonia, PLACAR } from './cerimonia.ts'
 import { provoca } from './falas.ts'
 import { criaRoteiro } from './roteiro.ts'
 import './final.css'
@@ -52,7 +52,7 @@ export const tela: Tela = {
     }
     const relogio = setInterval(() => {
       const t = cerimonia?.tempo() ?? 0
-      if (t > roteiro.fim + 3.4) mostraPlacar()
+      if (t > roteiro.fim + PLACAR) mostraPlacar()
       while (proxima && t >= proxima.quando) {
         const { quem, texto, quando } = proxima
         proxima = falas.next().value

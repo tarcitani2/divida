@@ -22,6 +22,6 @@ export function* provoca({ passos, fim }: Roteiro, resultado: Resultado[]): Gene
     // o campeão fala mais que todo mundo
     const r = n % 4 === 0 ? resultado[0]! : resultado[1 + ((n * 3) % (resultado.length - 1))]!
     const lista = r.lugar === 1 ? falas.primeiro : r.lugar === 2 ? falas.segundoReclama : r.lugar === 3 && n % 3 ? falas.terceiroParaSegundo : falas.resto
-    yield { quando: fim + 2.6 + n * 1.3, quem: r.jogador, texto: um(lista, n * 5 + r.lugar) }
+    yield { quando: fim + 3.6 + n * 1.3, quem: r.jogador, texto: um(lista, n * 5 + r.lugar) }
   }
 }
