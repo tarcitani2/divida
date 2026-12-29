@@ -1,0 +1,70 @@
+/* Única dona de cor e medida. Tela provisória da Fase 1: legível, sem arte. */
+:root {
+  --fundo: #211a4d;
+  --painel: #160f30;
+  --papel: #f3ecff;
+  --destaque: #ffc23c;
+  --tinta: #1c1440;
+  --contorno: #cdbff0;
+  --vao: 12px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fundo); color: var(--papel); font: 17px/1.4 system-ui, sans-serif; }
+h1 { margin: 0 0 var(--vao); font-size: 28px; }
+h2 { margin: var(--vao) 0 4px; font-size: 17px; }
+button {
+  min-height: 44px; padding: 8px 18px; border: 2px solid var(--contorno); border-radius: 10px;
+  background: var(--painel); color: var(--papel); font: inherit; cursor: pointer;
+}
+button:hover:enabled { background: var(--papel); color: var(--tinta); }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+.botoes { display: flex; flex-wrap: wrap; gap: var(--vao); margin: var(--vao) 0; }
+
+#jogo { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+#jogo[data-tela='titulo'] h1 { margin-top: 15vh; font-size: 72px; }
+#jogo[data-tela='partida'] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 24px; max-width: none; height: 100vh; padding: 16px; }
+#jogo[data-tela='partida'] > * { overflow: auto; }
+@media (max-width: 800px) {
+  #jogo[data-tela='partida'] { display: flex; flex-direction: column-reverse; justify-content: flex-end; height: auto; }
+}
+#recado { position: fixed; inset: auto 0 0; margin: 0; padding: 12px 16px; background: var(--destaque); color: var(--tinta); text-align: center; }
+#recado:empty { display: none; }
+.alerta { padding: 12px; border: 2px solid var(--destaque); border-radius: 10px; }
+.versao { opacity: 0.8; }
+dialog { max-width: 560px; border: 2px solid var(--contorno); border-radius: 14px; background: var(--painel); color: var(--papel); }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog pre { max-height: 45vh; overflow: auto; font: inherit; white-space: pre-wrap; }
+progress { width: 100%; }
+
+.elenco { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--vao); }
+.personagem { border-left: 14px solid var(--cor); }
+.personagem[aria-pressed='true'] { background: var(--papel); color: var(--tinta); font-weight: bold; }
+
+.trilha ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.casa { display: flex; flex-direction: column; align-items: center; min-width: 48px; min-height: 48px; padding: 2px; border: 3px solid var(--cor-casa, var(--contorno)); border-radius: 8px; background: var(--painel); font-size: 15px; }
+.sorte { --cor-casa: #f2ae2e; }
+.aposta { --cor-casa: #e2434b; }
+.mista { --cor-casa: #9a62e0; }
+.reviravolta { --cor-casa: #20b39b; }
+.peoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.peao { display: inline-block; min-width: 22px; min-height: 18px; padding: 0 3px; border: 1px solid var(--papel); border-radius: 9px; background: var(--cor); color: #fff; font-size: 13px; line-height: 16px; text-align: center; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.placar { width: 100%; border-collapse: collapse; }
+.placar th, .placar td { padding: 6px; border-bottom: 1px solid #ffffff33; text-align: left; }
+.vez { background: #ffffff22; }
+.historia { padding-left: 32px; }
+
+.cor-azul { --cor: #2f6fdd; }
+.cor-vermelho { --cor: #d5303a; }
+.cor-verde { --cor: #2f9a4d; }
+.cor-amarelo { --cor: #d9a90f; }
+.cor-roxo { --cor: #8146c9; }
+.cor-laranja { --cor: #e47a1c; }
+.cor-rosa { --cor: #e261a4; }
+.cor-ciano { --cor: #21a7bd; }
+.cor-marrom { --cor: #86552f; }
+.cor-cinza { --cor: #7d8492; }
+.cor-lima { --cor: #85b521; }
+.cor-vinho { --cor: #7c1f3e; }
