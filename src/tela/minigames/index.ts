@@ -61,7 +61,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
   app.stage.addChild(cena, cortina.raiz)
   const montado = jogo.monta({ peca, pessoas, raiz: gente, largura, toca: (e, quem) => som.toca(e, quem ? { timbre: timbre(quem) } : {}) })
   const rotulos = pessoas.map(({ id }) => {
-    const e = new Text({ text: ctx.nome(id), resolution: 3, style: { fontFamily: 'Patrick Hand', fontSize: 15, fill: ctx.cor(id), stroke: { color: 0x160f30, width: 5, join: 'round' } } })
+    const e = new Text({ text: ctx.nome(id), resolution: 3, style: { fontFamily: 'Patrick Hand', fontSize: 15, fill: 0xfff6e6, stroke: { color: 0x160f30, width: 5, join: 'round' } } })
     e.anchor.set(0.5, 0)
     e.zIndex = 990
     gente.addChild(e)

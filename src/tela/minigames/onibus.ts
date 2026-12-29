@@ -20,7 +20,13 @@ export const onibus: Jogo<VistaOnibus> = {
   monta({ peca, pessoas, raiz, largura, toca }) {
     const n = pessoas.length
     const tamanho = n > 8 ? 0.78 : n > 5 ? 0.95 : 1.1
-    const raia = (i: number) => 378 + (i / Math.max(1, n - 1)) * 78
+    // em filas de quatro, desencontradas: mesmo empatados, todo rosto e todo nome aparecem
+    const filas = Math.ceil(n / 4)
+    const fila = (i: number) => Math.floor(i / 4)
+    const passo = Math.max(46, Math.min(66, largura * 0.06))
+    const raia = (i: number) => 444 - (filas - 1 - fila(i)) * 32 - (i % 4) * 4
+    const largada = (i: number) => 56 + ((i % 4) + (fila(i) % 2) / 2) * passo
+    const pista = largura - 232 - (56 + 3.5 * passo)
     const carro = new Sprite(peca('onibus'))
     const ponto = largura - 160
     carro.zIndex = 385
@@ -38,6 +44,7 @@ export const onibus: Jogo<VistaOnibus> = {
         barras.clear()
         let noChao = 0
         let vagas = 0
+        const vao = Math.min(62, 236 / Math.max(1, (vista?.corredores.filter((c) => c.chegou).length ?? 1) - 1))
         pessoas.forEach(({ id, boneco, minha }, i) => {
           const c = vista?.corredores.find((x) => x.id === id)
           const alvo = c?.pos ?? 0
@@ -50,14 +57,14 @@ export const onibus: Jogo<VistaOnibus> = {
             }
             // vai de carona no teto
             const k = Math.min(1, (t - subiu[i]!) / 0.5)
-            const vaga = { x: carro.x - 104 + vagas++ * (210 / Math.max(3, n - 1)), y: carro.y - 122 }
-            const porta = largura - 232
+            const vaga = { x: carro.x - 118 + vagas++ * vao, y: carro.y - 122 }
+            const porta = largada(i) + pista
             boneco.raiz.position.set(porta + (vaga.x - porta) * k, raia(i) + (vaga.y - raia(i)) * k - Math.sin(k * Math.PI) * 60)
             boneco.raiz.zIndex = 380
             boneco.faz(k < 1 ? 'cima' : i % 2 ? 'acena' : 'comemora', 'riso')
             return
           }
-          const x = 96 - i * (60 / n) + visto[i]! * (largura - 328)
+          const x = largada(i) + visto[i]! * pista
           boneco.raiz.position.set(x, raia(i))
           boneco.raiz.zIndex = raia(i)
           if (c?.caido) noChao++
