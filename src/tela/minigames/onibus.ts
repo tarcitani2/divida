@@ -38,7 +38,7 @@ export const onibus: Jogo<VistaOnibus> = {
         barras.clear()
         let noChao = 0
         let vagas = 0
-        pessoas.forEach(({ id, boneco }, i) => {
+        pessoas.forEach(({ id, boneco, minha }, i) => {
           const c = vista?.corredores.find((x) => x.id === id)
           const alvo = c?.pos ?? 0
           visto[i]! += (alvo - visto[i]!) * Math.min(1, dt * 9)
@@ -62,7 +62,7 @@ export const onibus: Jogo<VistaOnibus> = {
           boneco.raiz.zIndex = raia(i)
           if (c?.caido) noChao++
           boneco.faz(c?.caido ? 'caido' : fim >= 0 ? 'desespero' : vista ? 'anda' : 'torce', c?.corre ? 'oh' : undefined)
-          if (!c || fim >= 0) return
+          if (!c || !minha || fim >= 0) return
           const y = raia(i) - 121 * tamanho - 12
           barras.rect(x - 24, y - 1, 48, 9).fill(0x160f30).rect(x - 22, y + 1, 44 * c.folego, 5).fill(c.folego > 0.78 ? 0xe2434b : c.folego > 0.5 ? 0xffc23c : 0x59c27a)
         })

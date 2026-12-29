@@ -4,7 +4,7 @@ import { TEMPOS } from '../../contratos/tempos.ts'
 import { montaCenario } from '../nucleo/cenario.ts'
 import type { Minigame } from '../nucleo/conexao.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
-import { el } from '../nucleo/elementos.ts'
+import { comCor, el } from '../nucleo/elementos.ts'
 import type { Contexto } from '../nucleo/tela.ts'
 import { comSinal } from '../nucleo/texto.ts'
 import { criaBoneco } from '../personagens/boneco.ts'
@@ -75,7 +75,9 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
   const cartela = el('section', { className: 'cartela', ariaLabel: jogo.nome }, telinha, el('div', {}, el('h2', { textContent: jogo.nome }), el('p', { textContent: jogo.explica }), contagem))
   const relogio = el('div', { className: 'resta' }, el('i'))
   const controles = criaControles(jogo, meus, ctx)
-  const painel = el('div', { className: 'minigame' }, cartela, relogio, controles.raiz)
+  /** no fosso, quando os botões saem */
+  const premios = el('ol', { className: 'premios', hidden: true, ariaLabel: 'Prêmios' })
+  const painel = el('div', { className: 'minigame' }, cartela, relogio, controles.raiz, premios)
   painel.dataset.fase = 'explica'
   camada.append(painel)
   controles.libera(false)
@@ -111,13 +113,9 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     acabou = t
     som.musica(null)
     som.toca('fanfarra')
-    pessoas.forEach(({ id }, i) => {
-      const v = a.premios?.[id] ?? 0
-      rotulos[i]!.text = `${ctx.nome(id)}\n${v ? comSinal(v) : '—'}`
-      rotulos[i]!.style.align = 'center'
-      if (v) rotulos[i]!.style.fill = v > 0 ? 0x7be0a0 : 0xff8a8a
-      rotulos[i]!.style.fontSize = 21
-    })
+    const contas = pessoas.map(({ id }) => ({ id, v: a.premios?.[id] ?? 0 })).sort((x, y) => y.v - x.v)
+    premios.replaceChildren(...contas.map(({ id, v }) => comCor(el('li', {}, el('span', { textContent: ctx.nome(id) }), el('b', { className: v > 0 ? 'ganhou' : v < 0 ? 'perdeu' : '', textContent: v ? comSinal(v) : '—' })), ctx.cor(id))))
+    premios.hidden = false
     setTimeout(pronto, TEMPOS.placar)
   }
   const suave = (k: number) => Math.max(0, Math.min(1, k)) ** 2 * (3 - 2 * Math.max(0, Math.min(1, k)))
@@ -141,8 +139,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     montado.atualiza(vista, t, dt, fim)
     for (const [i, { boneco }] of pessoas.entries()) {
       boneco.atualiza(dt)
-      // quem saiu de cena correndo deixa o prêmio onde estava
-      if (fim < 1.4) rotulos[i]!.position.set(Math.max(50, Math.min(largura - 50, boneco.raiz.x)), Math.min(CHAO - 24, boneco.raiz.y + 3) + (fim >= 0 && boneco.raiz.y < 330 ? (i % 2) * 44 : 0))
+      rotulos[i]!.position.set(boneco.raiz.x, boneco.raiz.y + 3)
     }
     if (atual.fase === 'explica') {
       const falta = Math.max(0, larga - performance.now())
