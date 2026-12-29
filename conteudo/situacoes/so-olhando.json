@@ -1,0 +1,36 @@
+{
+  "id": "so-olhando",
+  "titulo": "Só olhando",
+  "fala": "Foram 14 visitas.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -350
+  },
+  "zonas": [],
+  "profissoes": [
+    "corretor"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "chave",
+        "movimento": "quica",
+        "x": 300,
+        "y": 390,
+        "escala": 2.2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "pensa",
+      "depois": "ombros",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "entrega-errada",
+  "titulo": "Entrega errada",
+  "fala": "O cliente é vegano, campeão.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -350
+  },
+  "zonas": [],
+  "profissoes": [
+    "motoboy"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "pastel",
+        "movimento": "cai-do-alto",
+        "x": 206,
+        "y": 190,
+        "escala": 2.2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "depois": "ombros",
+      "x": 200
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}

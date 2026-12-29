@@ -1,0 +1,36 @@
+{
+  "id": "formatou-tudo",
+  "titulo": "Formatou tudo",
+  "fala": "Tinha backup, né?",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -400
+  },
+  "zonas": [],
+  "profissoes": [
+    "tecnico"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "teclado",
+        "movimento": "explode",
+        "x": 280,
+        "y": 320,
+        "escala": 2.2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "raspa",
+      "susto": "desespero",
+      "depois": "ombros",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

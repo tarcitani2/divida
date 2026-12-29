@@ -1,0 +1,36 @@
+{
+  "id": "greve-de-ovo",
+  "titulo": "Greve de ovos",
+  "fala": "Elas querem vale-milho.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -300
+  },
+  "zonas": [],
+  "profissoes": [
+    "granjeiro"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "galinha",
+        "movimento": "persegue-ator",
+        "x": 300,
+        "y": 390,
+        "escala": 2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "depois": "raiva",
+      "x": 150
+    },
+    "som": {
+      "virada": "rato-tonto"
+    }
+  }
+}

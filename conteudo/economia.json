@@ -54,5 +54,21 @@
   },
   "pagamento": {
     "valor": 250
+  },
+  "propria": 0.25,
+  "minigame": {
+    "premios": [
+      500,
+      300,
+      150
+    ],
+    "castigo": -150,
+    "conta": {
+      "maioriaPagou": 150,
+      "pagou": -150,
+      "escapou": 300,
+      "pego": -350,
+      "todos": -300
+    }
   }
 }

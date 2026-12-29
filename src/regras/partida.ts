@@ -1,8 +1,9 @@
 import type { Conteudo } from '../contratos/conteudo.ts'
-import type { Acao, Acontecimento, Partida } from '../contratos/partida.ts'
+import type { Acao, Acontecimento, Partida, Premiacao } from '../contratos/partida.ts'
 import { opcoes, resolveCasa, resolveEscolha } from './casas.ts'
 import { movimenta } from './dinheiro.ts'
 import { jogadorDe, trechoDe, type Jogada } from './jogada.ts'
+import { salario } from './profissoes.ts'
 import { retira, sorteiaInteiro } from './sorteio.ts'
 
 type Resposta = { ok: true; partida: Partida; acontecimentos: Acontecimento[] } | { ok: false; motivo: string }
@@ -27,6 +28,7 @@ export function criaPartida(personagens: string[], semente: number, c: Conteudo)
     chegadas: [],
     votos: [],
     baralho: [],
+    minigames: 0,
     extrato: [],
   }
   const j: Jogada = { p, c, conectados: personagens, aconteceu: [] }
@@ -39,7 +41,7 @@ export function criaPartida(personagens: string[], semente: number, c: Conteudo)
 }
 
 /** Ação e partida entram; partida nova e acontecimentos saem. A recebida nunca muda. */
-export function aplica(partida: Partida, acao: Acao, c: Conteudo, conectados: string[]): Resposta {
+export function aplica(partida: Partida, acao: Acao | Premiacao, c: Conteudo, conectados: string[]): Resposta {
   const { etapa } = partida
   if (etapa.tipo === 'fim') return recusa('A partida já acabou.')
   const p: Partida = {
@@ -57,6 +59,14 @@ export function aplica(partida: Partida, acao: Acao, c: Conteudo, conectados: st
     if (!p.ordem.includes(acao.jogador)) return recusa('Quem não joga não vota.')
     p.votos = p.votos.filter((id) => id !== acao.jogador)
     if (acao.encerrar) p.votos.push(acao.jogador)
+    return pronta(j)
+  }
+
+  if (acao.tipo === 'premiar') {
+    if (etapa.tipo !== 'minigame') return recusa('Não há minigame agora.')
+    for (const id of p.ordem) if (acao.premios[id]) movimenta(j, id, 'minigame', acao.premios[id])
+    p.etapa = { tipo: 'girar' }
+    passaVez(j)
     return pronta(j)
   }
 
@@ -98,7 +108,7 @@ function anda(j: Jogada, passos: number) {
       eu.posicao = { trecho: trecho.segue[0]!, casa: -1 }
     }
     eu.posicao = { ...eu.posicao, casa: eu.posicao.casa + 1 }
-    if (trechoDe(c, eu.posicao.trecho).casas[eu.posicao.casa] === 'pagamento') movimenta(j, eu.id, 'pagamento', c.economia.pagamento.valor)
+    if (trechoDe(c, eu.posicao.trecho).casas[eu.posicao.casa] === 'pagamento') movimenta(j, eu.id, 'pagamento', salario(c, eu))
   }
   j.aconteceu.push({ tipo: 'andou', jogador: eu.id, posicao: eu.posicao })
   if (!resolveCasa(j)) passaVez(j)

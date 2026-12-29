@@ -17,7 +17,7 @@ const PLANOS: Record<string, { vai: number; giro: number; entra: number }> = {
 const REPETE = ['fundo', 'longe', 'perto']
 const LARGURA = 400
 
-export function montaCenario(cena: Cena, peca: Peca, esquerda: number, direita: number) {
+export function montaCenario(cena: Pick<Cena, 'cenario'>, peca: Peca, esquerda: number, direita: number) {
   const raiz = new Container()
   const vivos = cena.cenario.camadas.flatMap((c, fase) => {
     const plano = PLANOS[c.plano]

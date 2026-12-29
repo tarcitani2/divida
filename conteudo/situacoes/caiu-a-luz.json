@@ -1,0 +1,36 @@
+{
+  "id": "caiu-a-luz",
+  "titulo": "Caiu a luz",
+  "fala": "Canta no gogó, DJ!",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -400
+  },
+  "zonas": [],
+  "profissoes": [
+    "dj"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "vinil",
+        "movimento": "desmonta",
+        "x": 280,
+        "y": 330,
+        "escala": 2.4,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "danca",
+      "susto": "desespero",
+      "depois": "murcho",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

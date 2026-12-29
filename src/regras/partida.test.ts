@@ -143,11 +143,11 @@ describe('casas', () => {
     const p = cria(['azul', 'verde'], c)
     expect(jogador(age(p, gira, c).partida, p.vez).dinheiro).toBe(2750)
   })
-  test('profissão marca a-definir na primeira vez e vale como sorte na segunda', () => {
+  test('profissão é sorteada na primeira vez e vale como sorte na segunda', () => {
     const c = soCasas('profissao')
     const p = cria(['azul', 'verde'], c)
     const um = age(p, gira, c)
-    expect(jogador(um.partida, p.vez)).toMatchObject({ profissao: 'a-definir', dinheiro: 2000 })
+    expect(jogador(um.partida, p.vez)).toMatchObject({ profissao: expect.stringMatching(/^p\d+$/), dinheiro: 2000 })
     const dois = age(age(um.partida, gira, c).partida, gira, c)
     expect(dois.acontecimentos.some((a) => a.tipo === 'situacao')).toBe(true)
   })

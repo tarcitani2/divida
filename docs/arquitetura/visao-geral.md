@@ -32,7 +32,7 @@ src/
     personagens/   corpo, braços, poses
     ratos/         um esqueleto só; colorido no palco, silhueta no loading
     menus/         uma pasta por tela
-    minigames/     uma pasta por minigame
+    minigames/     um arquivo por minigame
     final/         cerimônia do pódio
     som/           única pasta que toca áudio
     loading/       uma cena por arquivo

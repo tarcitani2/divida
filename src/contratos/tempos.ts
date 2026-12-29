@@ -11,4 +11,7 @@ export const TEMPOS = {
   plateia: 4000,
   resultado: 4800,
   volta: 700,
+  // minigame
+  explica: 5200,
+  placar: 3800,
 } as const

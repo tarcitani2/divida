@@ -43,6 +43,7 @@ export function criaPeao(pecas: Spritesheet, textura: (id: string, cara: Cara) =
       conta.visible = andando
       numero.text = String(n ?? '')
     },
+    segura: boneco.segura,
     pousa: () => boneco.pancada(1.1),
     vez(sim: boolean) {
       seta.visible = sim

@@ -1,0 +1,14 @@
+{
+  "id": "cartorio",
+  "nome": "Funcionário de cartório",
+  "salario": 400,
+  "objeto": "carimbo",
+  "cenario": "sala",
+  "vantagem": {
+    "texto": "Carteira assinada, e só: o salário já é a vantagem",
+    "motivo": "mista",
+    "quando": "perde",
+    "fator": 0.9
+  },
+  "fala": "Faltou a cópia da cópia."
+}

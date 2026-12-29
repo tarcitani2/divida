@@ -5,7 +5,7 @@ const Chance = z.number().min(0).max(1)
 const PorFaixa = z.object({ baixo: Chance, meio: Chance, cima: Chance })
 const Intervalo = z.object({ de: Reais, ate: Reais })
 
-const TipoCasa = z.enum(['sorte', 'aposta', 'mista', 'reviravolta', 'pagamento', 'profissao'])
+const TipoCasa = z.enum(['sorte', 'aposta', 'mista', 'reviravolta', 'pagamento', 'profissao', 'minigame'])
 export type TipoCasa = z.infer<typeof TipoCasa>
 
 export const Mapa = z.object({
@@ -37,7 +37,16 @@ export const Economia = z.object({
   chegada: z.array(Reais),
   aposta: z.object({ seguro: Reais, arriscado: z.object({ chance: Chance, ganha: Reais, perde: Reais }) }),
   mista: z.object({ cauteloso: Intervalo, ousado: Intervalo }),
+  /** o de quem ainda não tem profissão */
   pagamento: z.object({ valor: Reais }),
+  /** chance de a casa de Sorte trazer o azar de ofício */
+  propria: Chance,
+  minigame: z.object({
+    /** do primeiro lugar em diante; o resto não ganha nada */
+    premios: z.array(Reais).min(1),
+    castigo: Reais,
+    conta: z.object({ maioriaPagou: Reais, pagou: Reais, escapou: Reais, pego: Reais, todos: Reais }),
+  }),
 })
 
 export const Personagem = z.object({ id: z.string(), nome: z.string(), cor: z.string() })
@@ -79,7 +88,25 @@ export const Situacao = z.object({
   fala: z.string(),
   tipo: z.literal('sorte'),
   efeito: z.object({ dinheiro: Reais }),
+  /** só sai para estas profissões; vazia vale para todos */
+  profissoes: z.array(z.string()).default([]),
   montagem: Montagem,
+})
+
+export const Profissao = z.object({
+  id: z.string(),
+  nome: z.string(),
+  salario: Reais.min(0),
+  /** peça que a pessoa passa a carregar */
+  objeto: z.string(),
+  cenario: z.string(),
+  vantagem: z.object({
+    texto: z.string(),
+    motivo: z.enum(['sorte', 'aposta', 'mista', 'reviravolta']),
+    quando: z.enum(['ganha', 'perde']),
+    fator: z.number().min(0).max(2),
+  }),
+  fala: z.string(),
 })
 
 export interface Conteudo {
@@ -87,4 +114,5 @@ export interface Conteudo {
   economia: z.infer<typeof Economia>
   personagens: Personagem[]
   situacoes: (Omit<z.infer<typeof Situacao>, 'montagem'> & { cena: Cena })[]
+  profissoes: (Omit<z.infer<typeof Profissao>, 'cenario'> & { cena: Cena })[]
 }

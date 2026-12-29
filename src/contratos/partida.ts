@@ -22,10 +22,11 @@ const Etapa = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('caminho'), passos: z.int().positive() }),
   z.object({ tipo: z.literal('aposta') }),
   z.object({ tipo: z.literal('mista') }),
+  z.object({ tipo: z.literal('minigame'), numero: z.int() }),
   z.object({ tipo: z.literal('fim') }),
 ])
 
-const Motivo = z.enum(['inicio', 'sorte', 'aposta', 'mista', 'reviravolta', 'pagamento', 'chegada', 'emprestimo'])
+const Motivo = z.enum(['inicio', 'sorte', 'aposta', 'mista', 'reviravolta', 'pagamento', 'chegada', 'emprestimo', 'minigame'])
 export type Motivo = z.infer<typeof Motivo>
 
 export const Partida = z.object({
@@ -39,6 +40,8 @@ export const Partida = z.object({
   chegadas: z.array(Id),
   votos: z.array(Id),
   baralho: z.array(Id),
+  /** quantos já saíram, para o rodízio */
+  minigames: z.int().default(0),
   extrato: z.array(z.object({ turno: z.int(), jogador: Id, motivo: Motivo, valor: Reais, divida: Reais })),
 })
 export type Partida = z.infer<typeof Partida>
@@ -54,7 +57,7 @@ export const Acontecimento = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('situacao'), jogador: Id, titulo: z.string(), fala: z.string(), valor: Reais, cena: Cena }),
   z.object({ tipo: z.literal('dinheiro'), jogador: Id, motivo: Motivo, valor: Reais }),
   z.object({ tipo: z.literal('emprestimo'), jogador: Id, valor: Reais, divida: Reais }),
-  z.object({ tipo: z.literal('profissao'), jogador: Id }),
+  z.object({ tipo: z.literal('profissao'), jogador: Id, profissao: Id, cena: Cena }),
   z.object({ tipo: z.literal('chegou'), jogador: Id, lugar: z.int() }),
   z.object({ tipo: z.literal('votacao') }),
   z.object({ tipo: z.literal('ausente'), jogador: Id }),
@@ -68,11 +71,16 @@ export const Acao = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('votar'), jogador: Id, encerrar: z.boolean() }),
 ])
 export type Acao = z.infer<typeof Acao>
+/** Só o servidor manda: o resultado do minigame que ele mesmo conduziu. */
+export interface Premiacao {
+  tipo: 'premiar'
+  premios: Record<string, number>
+}
 
 /** O que uma tela pode saber: sem semente, baralho nem extrato, e sem os totais alheios depois da primeira chegada. */
 export const Visao = z.object({
   turno: z.int(),
-  etapa: z.enum(['girar', 'caminho', 'aposta', 'mista', 'fim']),
+  etapa: z.enum(['girar', 'caminho', 'aposta', 'mista', 'minigame', 'fim']),
   vez: Id,
   jogadores: z.array(
     Jogador.pick({ id: true, profissao: true, posicao: true }).extend({

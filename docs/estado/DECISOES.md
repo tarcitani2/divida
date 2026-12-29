@@ -63,3 +63,6 @@ Só o que foi decidido. Uma linha cada. Mudou? Edite a linha e a data.
 | D57 | 29/12/2026 | O jogo se chama (Dí)vida; repositórios `divida`, público, e `divida-turma`, privado | G |
 | D58 | 29/12/2026 | As fases seguem uma atrás da outra sem consulta, com os valores provisórios; publicar, enviar ao GitHub e juntar na `main` continuam esperando o ok | G |
 | D22 | 28/12/2026 | Apertar tecla no loading não encurta o tempo dele | A |
+| D59 | 29/12/2026 | Azar de ofício é uma situação comum com filtro de profissão, e vantagem é um multiplicador de um tipo de casa: profissão nova é só um arquivo | IA |
+| D60 | 29/12/2026 | Minigame corre ao vivo no servidor, dez vezes por segundo, e entra na partida só como prêmio. Interrompido, recomeça da explicação | IA |
+| D61 | 29/12/2026 | Objeto de forma simples é pintado por programa, na mesma oficina da ilha | IA |

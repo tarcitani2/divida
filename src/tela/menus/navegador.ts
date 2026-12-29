@@ -1,4 +1,4 @@
-import type { Plateia } from '../nucleo/conexao.ts'
+import type { Minigame, Plateia } from '../nucleo/conexao.ts'
 import type { Contexto, Tela } from '../nucleo/tela.ts'
 
 /** Único que troca de tela: desmonta a atual, toca o loading e monta a próxima. */
@@ -25,6 +25,9 @@ export function criaNavegador(raiz: HTMLElement, telas: Tela[], loading: { esper
     },
     plateia(p: Plateia) {
       if (atual) atual.plateia?.(p)
+    },
+    brinca(m: Minigame) {
+      if (atual) atual.brinca?.(m)
     },
     atualiza() {
       if (atual) atual.atualiza?.()

@@ -1,7 +1,8 @@
 import type { Conteudo } from '../contratos/conteudo.ts'
-import type { Partida, Visao } from '../contratos/partida.ts'
+import type { Motivo, Partida, Visao } from '../contratos/partida.ts'
 import { faixa, movimenta } from './dinheiro.ts'
 import { jogadorDe, trechoDe, type Jogada } from './jogada.ts'
+import { ajusta, daProfissao } from './profissoes.ts'
 import { retira, sorteia, sorteiaInteiro } from './sorteio.ts'
 
 const fator = (p: Partida, c: Conteudo) => (trechoDe(c, jogadorDe(p, p.vez).posicao.trecho).dobro ? 2 : 1)
@@ -10,8 +11,9 @@ const fator = (p: Partida, c: Conteudo) => (trechoDe(c, jogadorDe(p, p.vez).posi
 export function opcoes(p: Partida, c: Conteudo): Visao['opcoes'] {
   const { aposta, mista } = c.economia
   const vezes = fator(p, c)
-  const opcao = (id: string, ...valores: number[]) => ({ id, dobro: vezes > 1, valores: valores.map((v) => v * vezes) })
-  switch (p.etapa.tipo) {
+  const { etapa } = p
+  const opcao = (id: string, ...valores: number[]) => ({ id, dobro: vezes > 1, valores: valores.map((v) => ajusta(c, jogadorDe(p, p.vez), etapa.tipo as Motivo, v * vezes)) })
+  switch (etapa.tipo) {
     case 'caminho':
       return trechoDe(c, jogadorDe(p, p.vez).posicao.trecho).segue.map((id) => ({ id, dobro: trechoDe(c, id).dobro, valores: [] }))
     case 'aposta':
@@ -40,11 +42,11 @@ export function resolveCasa(j: Jogada): boolean {
       return false
     case 'profissao':
       if (eu.profissao) sorte(j)
-      else {
-        eu.profissao = 'a-definir'
-        j.aconteceu.push({ tipo: 'profissao', jogador: eu.id })
-      }
+      else daProfissao(j)
       return false
+    case 'minigame':
+      j.p.etapa = { tipo: 'minigame', numero: j.p.minigames++ }
+      return true
     default: // pagamento já foi pago ao passar
       return false
   }
@@ -59,10 +61,13 @@ export function resolveEscolha(j: Jogada, casa: 'aposta' | 'mista', opcao: strin
 
 function sorte(j: Jogada) {
   const { p, c } = j
-  if (!p.baralho.length) p.baralho = c.situacoes.map((s) => s.id)
-  const id = retira(p, p.baralho)
-  const s = c.situacoes.find((x) => x.id === id)!
-  const valor = s.efeito.dinheiro * fator(p, c)
+  const eu = jogadorDe(p, p.vez)
+  const naMesa = () => c.situacoes.filter((s) => p.baralho.includes(s.id))
+  if (!naMesa().some((s) => !s.profissoes.length)) p.baralho = c.situacoes.map((s) => s.id)
+  const proprias = naMesa().filter((s) => s.profissoes.includes(eu.profissao ?? ''))
+  const s = retira(p, sorteia(p) < c.economia.propria && proprias.length ? proprias : naMesa().filter((x) => !x.profissoes.length))
+  p.baralho = p.baralho.filter((id) => id !== s.id)
+  const valor = ajusta(c, eu, 'sorte', s.efeito.dinheiro * fator(p, c))
   j.aconteceu.push({ tipo: 'situacao', jogador: p.vez, titulo: s.titulo, fala: s.fala, valor, cena: s.cena })
   movimenta(j, p.vez, 'sorte', valor)
 }
@@ -77,5 +82,5 @@ function reviravolta(j: Jogada) {
     sorteia(p) < chance
       ? Math.round(sorteiaInteiro(p, r.ganhoDe, r.ganhoAte) * (noFinal ? r.ganhoNoFinal : 1))
       : -Math.round(eu.dinheiro * (r.perdaDe + sorteia(p) * (r.perdaAte - r.perdaDe)))
-  movimenta(j, eu.id, 'reviravolta', valor)
+  movimenta(j, eu.id, 'reviravolta', ajusta(c, eu, 'reviravolta', valor))
 }

@@ -21,7 +21,7 @@ export function criaVez(ctx: Contexto) {
           'div',
           { className: 'dados' },
           el('strong', { textContent: ctx.nome(j.id) }),
-          el('span', { textContent: j.profissao ? 'Profissão a definir' : 'Sem profissão ainda' }),
+          el('span', { textContent: ctx.jogo.profissoes.find((x) => x.id === j.profissao)?.nome ?? 'Sem profissão ainda' }),
           el('b', { textContent: totais ? reais(totais.dinheiro) : 'R$ ???' }),
           ...(totais?.divida ? [el('small', { textContent: `deve ${reais(totais.divida)}` })] : []),
         ),

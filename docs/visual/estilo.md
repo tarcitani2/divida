@@ -43,6 +43,9 @@ São influências de clima, não modelos para copiar. Nada de personagem, cenár
 | Aposta | `#e2434b` |
 | Mista | `#9a62e0` |
 | Reviravolta | `#20b39b` |
+| Pagamento | `#4f9a48` |
+| Profissão | `#3f78b8` |
+| Minigame | `#e0609c` |
 
 **Escurecer sem apagar:** para levar uma cor à noite, aumente a saturação em 34%, multiplique o brilho por 0,87 e misture 13% de `#3a2ca0`. Não ponha filtro preto por cima.
 

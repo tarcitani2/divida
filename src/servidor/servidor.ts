@@ -72,6 +72,7 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
       sala: publica?.nome ?? null,
       temSenha: !!publica?.senha,
       mapa: conteudo.mapa,
+      profissoes: conteudo.profissoes.map(({ cena: _, ...p }) => p),
       turma: turma ? 'aberta' : existsSync(pacote) ? 'trancada' : 'sem',
       alerta: dono ? guarda.alerta : null,
     }) as const

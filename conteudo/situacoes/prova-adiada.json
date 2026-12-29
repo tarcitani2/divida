@@ -1,0 +1,36 @@
+{
+  "id": "prova-adiada",
+  "titulo": "Prova adiada",
+  "fala": "Mais um ano de apostila.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -300
+  },
+  "zonas": [],
+  "profissoes": [
+    "concurseiro"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "apostila",
+        "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 210,
+        "escala": 2.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "depois": "murcho",
+      "x": 204
+    },
+    "som": {
+      "virada": "pancada-papel"
+    }
+  }
+}

@@ -29,6 +29,7 @@ Grupos: cenario, construcao, movel, natureza, objeto, veiculo, efeito, teatro.
 
 ## Regras da peça
 
+- Peça pintada por programa (`pintada` no catálogo) muda em `ferramentas/arte/pecas/`, nunca no arquivo.
 - Texto nunca vem desenhado na arte; é escrito pelo jogo. Oito peças antigas têm texto e estão marcadas com `textoFixo`: troque quando puder.
 - Uma peça, uma coisa. Carro e fumaça são duas.
 - Fundo transparente, contorno do estilo, luz vinda de cima à esquerda.
@@ -36,7 +37,7 @@ Grupos: cenario, construcao, movel, natureza, objeto, veiculo, efeito, teatro.
 
 ## O que falta
 
-Meta provisória para a primeira versão: 8 cenários, 40 objetos, 12 móveis, 6 veículos. Hoje são 52 peças ao todo.
+Meta provisória para a primeira versão: 8 cenários, 40 objetos, 12 móveis, 6 veículos. Hoje são 70 peças ao todo.
 Mais úteis para começar: porta, janela, mesa, cama, celular, envelope, caixa de papelão, mala, panela, televisão, balcão, placa de rua, moto, ônibus, cadeira de plástico, churrasqueira.
 
 Criar uma: `docs/receitas/novo-asset.md`.

@@ -1,10 +1,11 @@
 import { z } from 'zod'
-import { Mapa, Personagem } from './conteudo.ts'
+import { Mapa, Personagem, Profissao } from './conteudo.ts'
+import { Gesto, Vista } from './minigame.ts'
 import { Turma } from './turma.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 5
+export const PROTOCOLO = 6
 
 const Id = z.string().max(40)
 const Nome = z.string().trim().min(1).max(24)
@@ -21,6 +22,7 @@ export const Pedido = z.discriminatedUnion('tipo', [
   // plateia: muda o show, nunca o resultado
   z.object({ tipo: z.literal('grita'), qual: z.enum(['zoar', 'ajudar']) }),
   z.object({ tipo: z.literal('pular') }),
+  z.object({ tipo: z.literal('gesto'), jogador: Id, gesto: Gesto }),
   /** toques no loading desde a última mensagem */
   z.object({ tipo: z.literal('embala'), toques: z.int().min(1).max(20) }),
   // daqui para baixo, só o dono da sala
@@ -60,6 +62,7 @@ export const Aviso = z.discriminatedUnion('tipo', [
     sala: z.string().nullable(),
     temSenha: z.boolean(),
     mapa: Mapa,
+    profissoes: z.array(Profissao.omit({ cenario: true })),
     /** o pacote dos amigos: não veio, espera a senha ou já abriu */
     turma: z.enum(['sem', 'trancada', 'aberta']),
     alerta: z.string().nullable(),
@@ -97,6 +100,15 @@ export const Aviso = z.discriminatedUnion('tipo', [
     final: z.enum(['neutro', 'zoado', 'ajudado']).nullable(),
     /** acabou antes da hora: a tela vai direto para o resultado */
     pulou: z.boolean(),
+  }),
+  z.object({
+    tipo: z.literal('minigame'),
+    qual: z.enum(['batata', 'onibus', 'racha']),
+    fase: z.enum(['explica', 'joga', 'acabou']),
+    /** milissegundos até a largada */
+    faltam: z.number(),
+    vista: Vista.nullable(),
+    premios: z.record(Id, z.int()).nullable(),
   }),
   /** embalo somado do loading, de 0 a 1 */
   z.object({ tipo: z.literal('embalo'), v: z.number() }),

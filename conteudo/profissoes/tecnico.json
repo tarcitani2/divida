@@ -1,0 +1,14 @@
+{
+  "id": "tecnico",
+  "nome": "Técnico de informática",
+  "salario": 280,
+  "objeto": "teclado",
+  "cenario": "sala",
+  "vantagem": {
+    "texto": "Desliga e liga de novo: na Mista, perde 40% a menos",
+    "motivo": "mista",
+    "quando": "perde",
+    "fator": 0.6
+  },
+  "fala": "Já tentou desligar e ligar?"
+}

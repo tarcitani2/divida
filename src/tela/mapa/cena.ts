@@ -12,7 +12,7 @@ import { criaPeao } from './peao.ts'
 const NUVENS = [[-780, -420, 1], [40, -470, 2], [620, -120, 3], [-560, 260, 2], [330, 420, 1]] as const
 
 /** A ilha desenhada, com a turma em cima. Só mostra: quem manda é o roteiro da partida. */
-export async function abreCena(app: Application, textura: Awaited<ReturnType<typeof vestuario>>) {
+export async function abreCena(app: Application, textura: Awaited<ReturnType<typeof vestuario>>, objeto: (id: string) => Texture | null) {
   const [pecas, chao] = await Promise.all([pecasDoMapa(), Promise.all(CHAO.map((c) => Assets.load<Texture>(c)))])
   const mundo = new Container()
   const pecasSoltas = new Container({ sortableChildren: true })
@@ -78,6 +78,7 @@ export async function abreCena(app: Application, textura: Awaited<ReturnType<typ
         }
         peao.poe(lugar)
         peao.falta(null)
+        peao.segura(objeto(id))
         peao.vez(id === p.vez && p.etapa !== 'fim')
       }
       segue(p.vez, false)

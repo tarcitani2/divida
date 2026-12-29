@@ -1,6 +1,15 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/tela/inicio.ts", "src/app/principal.ts", "src/app/ponte.ts", "ferramentas/*.{ts,mjs}", "ferramentas/{git,arte}/*.{mjs,cjs}", "src/**/*.test.ts"],
-  "ignoreDependencies": ["playwright"],
-  "project": ["src/**/*.ts", "ferramentas/**/*.{ts,mjs,cjs}"]
+  "entry": [
+    "src/tela/inicio.ts",
+    "src/app/principal.ts",
+    "src/app/ponte.ts",
+    "ferramentas/*.{ts,mjs}",
+    "ferramentas/{git,arte}/*.{mjs,cjs}",
+    "src/**/*.test.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "ferramentas/**/*.{ts,mjs,cjs}"
+  ]
 }

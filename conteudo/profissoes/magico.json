@@ -1,0 +1,14 @@
+{
+  "id": "magico",
+  "nome": "Mágico de festa",
+  "salario": 200,
+  "objeto": "cartola-coelho",
+  "cenario": "comercio",
+  "vantagem": {
+    "texto": "Some com a conta: na Sorte, prejuízo cai 30%",
+    "motivo": "sorte",
+    "quando": "perde",
+    "fator": 0.7
+  },
+  "fala": "O coelho é meu sócio."
+}

@@ -129,6 +129,7 @@ function liga(url: string, primeiraTela = 'titulo') {
     },
     aoGritar: navegador.plateia,
     aoEmbalar: loading.embala,
+    aoBrincar: navegador.brinca,
     aoRecado: ctx.recado,
     aoEncerrar: volta,
   })

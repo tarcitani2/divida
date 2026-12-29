@@ -2,6 +2,14 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.7.0 (29/12/2026)
+
+**Novo**
+- Doze profissões. Cada uma com salário, uma vantagem e um azar que só acontece com quem merece.
+- Você carrega o objeto do ofício o jogo inteiro. Sim, inclusive a galinha.
+- Três minigames com a mesa toda jogando: Batata quente, Pega o ônibus e Racha a conta. O último destrói amizades em nove segundos.
+- Casas com estrela na ilha. São os minigames. Não dá para fingir que não viu.
+
 ## 0.6.0 (29/12/2026)
 
 **Novo**

@@ -5,9 +5,11 @@ import type { Acontecimento } from '../contratos/partida.ts'
 import { TEMPOS } from '../contratos/tempos.ts'
 import { acaoSegura, aplica, criaPartida } from '../regras/partida.ts'
 import { acontecimentosVisiveis, visaoDe } from '../regras/visao.ts'
+import { ateACena, duracao } from './duracao.ts'
 import { criaEmbalo } from './embalo.ts'
 import type { Guarda, Salvo } from './guarda.ts'
 import { criaPlateia } from './plateia.ts'
+import { criaRodada } from './rodada.ts'
 
 export interface Tela {
   avisa(a: Aviso): void
@@ -41,6 +43,15 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   const plateia = criaPlateia((a) => pessoas.forEach((p) => p.tela.avisa(a)))
   const embalo = criaEmbalo((v) => pessoas.forEach((p) => p.tela.avisa({ tipo: 'embalo', v })))
 
+  const rodada = criaRodada(
+    conteudo.economia.minigame,
+    (a) => pessoas.forEach((p) => p.tela.avisa(a)),
+    (premios) => {
+      const r = aplica(partida!, { tipo: 'premiar', premios }, conteudo, conectados())
+      if (r.ok) muda(r)
+    },
+  )
+
   const conectado = (jogador: string) => pessoas.has(lugares[jogador]?.chave ?? '')
   const mexe = (p: Pessoa, jogador: string) =>
     lugares[jogador]?.chave === p.chave || (p.dono && !aberta && !conectado(jogador))
@@ -68,7 +79,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   const marcaPrazo = (aconteceu: Acontecimento[] = []) => {
     clearTimeout(relogio)
     vence = null
-    if (!aberta || momento !== 'partida' || !partida || partida.etapa.tipo === 'fim' || !pessoas.size) return
+    if (!aberta || momento !== 'partida' || !partida || ['fim', 'minigame'].includes(partida.etapa.tipo) || !pessoas.size) return
     const espera = PRAZO + duracao(aconteceu)
     vence = Date.now() + espera
     relogio = setTimeout(() => {
@@ -85,10 +96,18 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     if (outraEtapa) marcaPrazo(r.acontecimentos)
     grava()
     contaTodas(r.acontecimentos)
+    if (outraEtapa) cuidaDoMinigame(ateACena(r.acontecimentos))
+  }
+  /** O minigame só anda com alguém olhando. Interrompido, recomeça da explicação. */
+  const cuidaDoMinigame = (atraso = 0) => {
+    rodada.para()
+    if (momento !== 'partida' || partida?.etapa.tipo !== 'minigame' || !pessoas.size) return
+    const dividida = [...pessoas.values()].some((p) => partida!.ordem.filter((id) => mexe(p, id)).length > 1)
+    rodada.comeca(partida.etapa.numero, conectados, dividida, atraso + TEMPOS.explica)
   }
   const sobeAoPalco = (aconteceu: Acontecimento[]) => {
     plateia.encerra()
-    emCena = aconteceu.find((a) => a.tipo === 'situacao')?.jogador ?? null
+    emCena = aconteceu.find((a) => a.tipo === 'situacao' || a.tipo === 'profissao')?.jogador ?? null
     if (emCena) plateia.marca(ateACena(aconteceu) + TEMPOS.fecha + TEMPOS.monta)
   }
   const grava = () => {
@@ -114,7 +133,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     solta(p)
     pedidos.delete(p)
     pessoas.delete(p.chave)
-    if (!pessoas.size) marcaPrazo()
+    if (!pessoas.size) marcaPrazo(), rodada.para()
     contaTodas()
   }
 
@@ -160,6 +179,9 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         if (partida?.etapa.tipo === 'fim') return pulaFinal(p)
         if (emCena && mexe(p, emCena)) plateia.encerra()
         return
+      case 'gesto':
+        if (mexe(p, pedido.jogador)) rodada.gesto(pedido.jogador, pedido.gesto)
+        return
       case 'embala':
         return embalo.soma(pedido.toques, pessoas.size)
       case 'reivindicar': {
@@ -177,7 +199,8 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         if (pedido.tipo === 'retomar' && !partida) return 'Não há partida salva.'
         momento = pedido.tipo === 'nova' ? 'escolha' : 'partida'
         marcaPrazo()
-        return contaTodas()
+        contaTodas()
+        return cuidaDoMinigame()
       case 'comecar': {
         const falta = [...pessoas.values()].filter((x) => !pegou(x).length).map((x) => x.apelido)
         if (falta.length) return `Falta escolher: ${falta.join(', ')}.`
@@ -223,6 +246,9 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       pessoas.set(chave, p)
       if (pessoas.size === 1) marcaPrazo()
       contaTodas()
+      const emJogo = rodada.atual()
+      if (emJogo) tela.avisa(emJogo)
+      else if (pessoas.size === 1) cuidaDoMinigame()
       return {
         sai: () => sai(p),
         renomeia(nome: string) {
@@ -239,7 +265,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     abre(a: Aberta) {
       const antes = aberta
       aberta = a
-      if (!antes) marcaPrazo()
+      if (!antes) marcaPrazo(), cuidaDoMinigame()
       contaTodas()
     },
     fecha() {
@@ -260,18 +286,4 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       comecou: momento === 'partida',
     }),
   }
-}
-
-/** Quanto a tela leva para contar o que aconteceu: ninguém perde tempo de jogar vendo a animação. */
-function duracao(lista: Acontecimento[]) {
-  const ordem = lista.find((a) => a.tipo === 'ordem')
-  const depois = lista.some((a) => a.tipo === 'situacao')
-    ? TEMPOS.fecha + TEMPOS.monta + TEMPOS.plateia + TEMPOS.resultado + TEMPOS.volta
-    : ordem || lista.some((a) => a.tipo === 'dinheiro') ? TEMPOS.cartaz : 0
-  return ateACena(lista) + (ordem ? TEMPOS.loading + ordem.ordem.length * TEMPOS.nomeDaOrdem : 0) + depois
-}
-/** Da roleta até o peão parar. */
-function ateACena(lista: Acontecimento[]) {
-  const girou = lista.find((a) => a.tipo === 'girou')
-  return girou ? TEMPOS.giro + girou.valor * TEMPOS.passo : 0
 }

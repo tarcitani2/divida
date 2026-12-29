@@ -1,0 +1,14 @@
+{
+  "id": "pasteleiro",
+  "nome": "Dono de pastelaria",
+  "salario": 300,
+  "objeto": "pastel",
+  "cenario": "comercio",
+  "vantagem": {
+    "texto": "Bom de caixa: na Mista, ganho rende 30% a mais",
+    "motivo": "mista",
+    "quando": "ganha",
+    "fator": 1.3
+  },
+  "fala": "Vai um caldo de cana?"
+}

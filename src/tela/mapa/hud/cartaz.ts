@@ -17,7 +17,7 @@ export function criaCartaz(ctx: Contexto) {
       const total = lista.reduce((n, a) => (a.tipo === 'dinheiro' && a.motivo !== 'pagamento' ? n + a.valor : n), 0)
       raiz.replaceChildren(
         ...(situacao ? [el('h2', { textContent: situacao.titulo }), el('p', { textContent: `“${situacao.fala}”` })] : []),
-        ...lista.filter((a) => a.tipo !== 'situacao' && !(situacao && a.tipo === 'dinheiro' && a.motivo === 'sorte')).map((a) => el('p', { textContent: relata(a, ctx.nome) })),
+        ...lista.filter((a) => a.tipo !== 'situacao' && !(situacao && a.tipo === 'dinheiro' && a.motivo === 'sorte')).map((a) => el('p', { textContent: relata(a, ctx) })),
         ...(situacao ? [el('b', { className: total < 0 ? 'perdeu' : 'ganhou', textContent: comSinal(total) })] : []),
       )
       raiz.hidden = false

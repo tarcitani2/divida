@@ -1,0 +1,14 @@
+{
+  "id": "dj",
+  "nome": "DJ de casamento",
+  "salario": 250,
+  "objeto": "vinil",
+  "cenario": "sala",
+  "vantagem": {
+    "texto": "Sabe sair de fininho: na Aposta, perde 30% a menos",
+    "motivo": "aposta",
+    "quando": "perde",
+    "fator": 0.7
+  },
+  "fala": "Essa é pra dançar coladinho."
+}

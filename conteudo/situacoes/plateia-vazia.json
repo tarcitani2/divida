@@ -1,0 +1,36 @@
+{
+  "id": "plateia-vazia",
+  "titulo": "Plateia vazia",
+  "fala": "Sua mãe veio.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -450
+  },
+  "zonas": [],
+  "profissoes": [
+    "coach"
+  ],
+  "interna": false,
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "megafone",
+        "movimento": "treme",
+        "x": 280,
+        "y": 280,
+        "escala": 2.2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "soco",
+      "susto": "torce",
+      "depois": "murcho",
+      "x": 150
+    },
+    "som": {
+      "virada": "grilo"
+    }
+  }
+}

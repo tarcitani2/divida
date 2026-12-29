@@ -1,4 +1,4 @@
-import { Container, Graphics, MeshPlane, type Texture } from 'pixi.js'
+import { Container, Graphics, MeshPlane, Sprite, type Texture } from 'pixi.js'
 import type { Cara } from '../../contratos/turma.ts'
 import { mola } from '../nucleo/mola.ts'
 import { desenhaBraco } from './braco.ts'
@@ -11,6 +11,8 @@ const [COLUNAS, LINHAS] = [4, 10]
 const [QUADRIL, PESCOCO] = [0.38, 0.7]
 /** Rosto não estica nem achata mais que isto, para a pessoa continuar reconhecível. */
 const LIMITE = 0.08
+/** Objetos da profissão são pintados do tamanho da mão, com folga para ler de longe. */
+const NA_MAO = 0.92
 
 /** Quanto a coluna já entortou nesta altura: pernas firmes, tronco dobra, cabeça segue reta. */
 const entorta = (h: number) => {
@@ -26,7 +28,8 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
   const atras = new Graphics()
   const frente = new Graphics()
   const malha = new MeshPlane({ texture: textura(id, 'sorriso'), verticesX: COLUNAS, verticesY: LINHAS })
-  raiz.addChild(atras, malha, frente)
+  const objeto = new Sprite({ visible: false, scale: NA_MAO })
+  raiz.addChild(atras, malha, objeto, frente)
 
   let pose: NomeDaPose = inicial
   let fase = 0
@@ -71,6 +74,13 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
       caraFixa = cara
     },
     senta: (sim: boolean) => void (sentado = sim),
+    /** O que a pessoa carrega; nulo esvazia a mão. */
+    segura(t: Texture | null) {
+      objeto.visible = !!t
+      if (!t) return
+      objeto.texture = t
+      objeto.anchor.copyFrom(t.defaultAnchor ?? { x: 0.5, y: 0.5 })
+    },
     /** Onde está a mão da frente, na medida do boneco. */
     mao: () => mao,
     /** Tranco: amassa e treme. Positivo achata. */
@@ -96,6 +106,9 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
       desenha(atras, 0, true)
       const [x, y] = desenha(atras, 1, true)
       mao = { x: x + ombro, y }
+      // pendura na mão e não vira de cabeça para baixo com o braço
+      objeto.position.set(mao.x + 5, Math.min(mao.y, -20) - 2)
+      objeto.rotation = Math.sin(fase * 2.2) * 0.07 - raiz.rotation * 0.6
       desenha(alvo.frente ? frente : atras, 1, false)
       desenha(frente, 0, false)
     },

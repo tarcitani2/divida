@@ -55,6 +55,16 @@ for (const [arq, s] of situacoes) {
   for (const p of Object.values(m.som ?? {})) exige(sons.has(p), `${arq}: som "${p}" não existe`)
 }
 
+const profissoes = pasta('conteudo/profissoes')
+const oficios = unicos(profissoes.map(([, p]) => p), 'profissões')
+exige(oficios.size >= 12, 'profissões: precisa de 12, porque ninguém repete')
+for (const [arq, p] of profissoes) {
+  exige(pecas.has(p.objeto), `${arq}: peça "${p.objeto}" não existe`)
+  exige(idsCenario.has(p.cenario), `${arq}: cenário "${p.cenario}" não existe`)
+  exige(situacoes.some(([, s]) => s.profissoes.includes(p.id)), `${arq}: sem azar de ofício em conteudo/situacoes`)
+}
+for (const [arq, s] of situacoes) for (const p of s.profissoes) exige(oficios.has(p), `${arq}: profissão "${p}" não existe`)
+
 const mapa = le('conteudo/mapa.json')
 const TIPOS = ['sorte', 'aposta', 'mista', 'reviravolta', 'pagamento', 'profissao', 'minigame']
 const trechos = unicos(mapa.trechos, 'mapa')

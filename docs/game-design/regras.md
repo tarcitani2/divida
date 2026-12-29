@@ -24,9 +24,9 @@ Fonte única das regras. O que não está aqui está em `docs/estado/ABERTO.md`.
 | $ | Aposta | A pessoa escolhe entre o seguro e o arriscado |
 | ?! | Mista | Escolhe, e a sorte decide o tamanho do efeito |
 | ↻ | Reviravolta | Efeito maior, com peso para quem está atrás |
-| a definir | Dia de Pagamento | Paga o salário a quem para **ou só passa** por ele |
-| a definir | Profissão | Só nas primeiras casas; sorteia no palco |
-| a definir | Minigame | A mesa inteira joga. Ver `docs/game-design/minigames.md` |
+| R$ | Dia de Pagamento | Paga o salário a quem para **ou só passa** por ele |
+| maleta | Profissão | Só nas primeiras casas; sorteia no palco |
+| estrela | Minigame | A mesa inteira joga. Ver `docs/game-design/minigames.md` |
 
 ## Reviravolta
 
@@ -49,7 +49,7 @@ Fonte única das regras. O que não está aqui está em `docs/estado/ABERTO.md`.
 
 ## Profissão
 
-Sorteada no palco, nas primeiras casas do tabuleiro, nunca nos menus. No protótipo, a primeira parada de cada um já sorteia, sem repetir entre os jogadores. Quem já tem profissão e cai de novo numa casa dessas joga como Sorte. Como ninguém repete, a lista precisa de pelo menos 12. Depois de sorteada, muda valores e abre ou fecha situações durante a partida inteira, para o bem e para o mal.
+Sorteada no palco, na primeira parada de cada um, nunca nos menus e sem repetir entre os jogadores. Quem já tem profissão e cai de novo numa casa dessas joga como Sorte. Vale a partida inteira, para o bem e para o mal: muda o salário, mexe no valor de um tipo de casa e abre situações próprias. Ver `docs/game-design/profissoes.md`.
 
 ## Dinheiro e dívida
 

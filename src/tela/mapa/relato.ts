@@ -14,10 +14,11 @@ const MOTIVOS: Record<Motivo, string> = {
   pagamento: 'Dia de Pagamento',
   chegada: 'Bônus de chegada',
   emprestimo: 'Empréstimo',
+  minigame: 'Minigame',
 }
 
 /** Conta em palavras o que aconteceu. Nas próximas fases, vira cena. */
-export function relata(a: Acontecimento, nome: Contexto['nome']): string {
+export function relata(a: Acontecimento, { nome, jogo }: Contexto): string {
   switch (a.tipo) {
     case 'ordem':
       return `Ordem sorteada: ${a.ordem.map(nome).join(', ')}.`
@@ -33,8 +34,10 @@ export function relata(a: Acontecimento, nome: Contexto['nome']): string {
       return `${MOTIVOS[a.motivo]}: ${nome(a.jogador)} ${comSinal(a.valor)}.`
     case 'emprestimo':
       return `Faltou dinheiro: ${nome(a.jogador)} pegou ${reais(a.valor)} e deve ${reais(a.divida)}.`
-    case 'profissao':
-      return `${nome(a.jogador)} caiu em Profissão. Ela ainda não faz nada.`
+    case 'profissao': {
+      const p = jogo.profissoes.find((x) => x.id === a.profissao)!
+      return `${nome(a.jogador)} agora é ${p.nome}, com salário de ${reais(p.salario)}. ${p.vantagem.texto}.`
+    }
     case 'chegou':
       return `${nome(a.jogador)} chegou em ${a.lugar}º. Os totais ficam cobertos até o final.`
     case 'ausente':

@@ -1,0 +1,14 @@
+{
+  "id": "salva-vidas",
+  "nome": "Salva-vidas",
+  "salario": 270,
+  "objeto": "boia",
+  "cenario": "rua-noite",
+  "vantagem": {
+    "texto": "Nada contra a maré: Reviravolta ruim cai 30%",
+    "motivo": "reviravolta",
+    "quando": "perde",
+    "fator": 0.7
+  },
+  "fala": "Raso também afoga, hein."
+}

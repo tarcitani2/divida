@@ -1,43 +1,37 @@
 # Minigames
 
-**Decidido:** algumas casas do mapa são minigames, com a mesa inteira jogando ao mesmo tempo. **Em aberto:** quais serão.
+Treze casas da ilha são minigames: a mesa inteira joga ao mesmo tempo. **Os três são provisórios**, à espera de a turma jogar.
 
-## Para que servem
+## Os três
 
-A partida é longa e quase toda assistida. O minigame acorda a mesa: ninguém é plateia.
+| Jogo | Como é | Onde está o caos |
+|---|---|---|
+| **Batata quente** | A bomba passa de mão em mão. Aperte para jogar no vizinho; apertou antes de ela chegar, a mão trava por 1,2 s | Ninguém vê o tamanho do pavio |
+| **Pega o ônibus** | Segure para correr, solte para respirar. Fôlego cheio é tombo | O chão é diferente para cada um, a cada passo |
+| **Racha a conta** | Pagar ou fugir, em segredo | O garçom pega um fujão ao acaso; se todos fogem, todos pagam |
 
-## Regras provisórias
+Saem em rodízio, para não repetir. **Racha a conta** não entra quando duas pessoas ou mais dividem uma tela.
+
+## Regras
 
 | Item | Valor |
 |---|---|
-| Duração | 15 a 20 s, mais 3 s de explicação |
-| Controle | Uma tecla por pessoa, ou um toque |
-| Frequência | Cerca de um a cada uma ou duas rodadas |
-| Prêmio | Médio: menor que uma reviravolta, maior que uma casa comum |
-| Explicação | Uma frase e um rato demonstrando |
+| Duração | Até 16 s, mais 5 s de explicação com um rato demonstrando |
+| Controle | Um botão por pessoa: Espaço no online; A, F, J e L no mesmo PC |
+| Prêmio | R$ 500, 300 e 150 para os três primeiros. O último perde 150 |
+| Conta | Valores próprios, em `economia.json` |
 
-- Sempre um pouco de caos: quem é bom ganha mais vezes, não sempre.
-- Perder não tira muito dinheiro; o castigo é visual.
+- Quem é bom ganha mais vezes, não sempre. Perder custa pouco; o castigo é visual.
+- É a **única exceção** à regra de que quem está fora da vez não mexe no resultado.
+- Quem está desconectado fica de fora, sem prêmio nem castigo. Com menos de dois conectados, o jogo segue sem disputa.
 
-É a **única exceção** à regra de que quem está fora da vez não mexe no resultado. Zoar e Ajudar, nas cenas, continuam só visuais.
+## Como funciona
 
-## Tipos
+1. A regra de cada um fica em `src/regras/minigames/`, com o mesmo contrato: cria, gesto, passa o tempo, acabou, mostra e premia. Sem relógio e com sorteio de fora, para dar para testar.
+2. `src/servidor/rodada.ts` conduz ao vivo e conta o estado dez vezes por segundo. **O servidor decide.** O tamanho do pavio e a escolha secreta nunca vão para as telas.
+3. A tela só mostra: `src/tela/minigames/`, um arquivo por jogo, com cortina, explicação, botões e prêmios em comum.
+4. Nada depende de reflexo exato. A batata fica pelo menos 0,35 s em cada mão, para todas as telas verem.
 
-| Tipo | Como é |
-|---|---|
-| Todos contra todos | Cada um por si |
-| Um contra a mesa | Quem caiu na casa enfrenta o resto |
-| Dupla improvável | O primeiro e o último jogam juntos |
+## Para criar outro
 
-## Três sugestões para começar (não decididas)
-
-- **Batata quente:** a bomba passa de mão em mão; aperte para jogar no vizinho.
-- **Pega o ônibus:** segure para correr, solte para não tropeçar; quem chega primeiro senta.
-- **Racha a conta:** todos escondem uma escolha, pagar ou fugir. Se todo mundo fugir, a mesa toda paga.
-
-## Cuidados técnicos
-
-- O servidor decide. Nada que dependa de reflexo exato: a rede atrasa cada um de um jeito.
-- **Pense primeiro no online**, com uma tela por pessoa: é o modo principal, e permite escolha secreta.
-- No mesmo PC são até 4 pessoas, com uma tecla cada e toques curtos. Minigame de escolha secreta não sai no sorteio nesse modo.
-- Usa as mesmas peças, movimentos e poses das cenas. Um por pasta em `src/tela/minigames/`; a regra fica em `src/regras/minigames/`.
+Um arquivo na regra, uma vista em `src/contratos/minigame.ts`, um arquivo na tela e uma linha em cada `index.ts`. Ideias: um contra a mesa (quem caiu enfrenta o resto) e dupla improvável (o primeiro e o último jogam juntos).

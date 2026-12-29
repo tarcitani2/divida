@@ -10,6 +10,7 @@ const CASAS = {
   reviravolta: ['#20b39b', '↻'],
   pagamento: ['#4f9a48', 'R$'],
   profissao: ['#3f78b8', 'maleta'],
+  minigame: ['#e0609c', 'estrela'],
 }
 
 function maleta(g) {
@@ -17,6 +18,8 @@ function maleta(g) {
   risco(g, linhaReta([[-2.4, -3], [-2.4, -5.4], [2.4, -5.4], [2.4, -3]], false), { largura: 1.5, cor: '#fffaf0' })
   risco(g, linhaReta([[-5.5, 0.4], [5.5, 0.4]], false), { largura: 0.9, cor: '#1f4f7c' })
 }
+
+const estrela = (g) => papel(g, linhaReta(Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 2.9 : 6.8; return [Math.cos(a) * r, Math.sin(a) * r + 0.6] })), '#fffaf0', { largura: 1, crua: true, tremor: 0.1 })
 
 /** Ficha da casa, deitada no chão. */
 export function pintaCasa(g, tipo) {
@@ -27,6 +30,7 @@ export function pintaCasa(g, tipo) {
   g.save()
   g.scale(1, 0.8)
   if (simbolo === 'maleta') maleta(g)
+  else if (simbolo === 'estrela') estrela(g)
   else {
     escreve(g, simbolo, 0.6, 1.5, 15, 'rgba(20,10,50,.55)')
     escreve(g, simbolo, 0, 0.5, 15, '#fffaf0')

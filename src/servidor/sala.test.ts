@@ -193,7 +193,8 @@ describe('plateia', () => {
     const g = comeca()
     for (let turno = 1; ; turno++) {
       const { partida, acontecimentos } = g.dono.sala()
-      if (acontecimentos.some((a: any) => a.tipo === 'situacao')) return { ...g, quem: acontecimentos.find((a: any) => a.tipo === 'situacao').jogador }
+      const cena = acontecimentos.find((a: any) => a.cena)
+      if (cena) return { ...g, quem: cena.jogador }
       const joga = partida.vez === 'azul' ? g.dono : g.ana
       joga.pede({ tipo: 'jogar', turno: partida.turno, acao: partida.opcoes.length ? { tipo: 'escolher', opcao: partida.opcoes[0].id } : { tipo: 'girar' } })
     }
@@ -221,5 +222,59 @@ describe('plateia', () => {
     expect(finais(ator)).toHaveLength(0)
     ator.pede({ tipo: 'pular' })
     expect(finais(ator)).toHaveLength(1)
+  })
+})
+
+describe('minigame', () => {
+  const noMinigame = () => {
+    const { m, dono, ana } = comeca()
+    const salva = structuredClone(m.gravadas.at(-1)!)
+    salva.partida.etapa = { tipo: 'minigame', numero: 1 }
+    dono.sai()
+    ana.sai()
+    const novo = abre(salva)
+    return { m: novo, dono: novo.entra('dono', true), ana: novo.entra('ana') }
+  }
+  const visto = (g: Gente) => g.recebidos.findLast((a) => a.tipo === 'minigame')
+
+  test('todos jogam ao mesmo tempo, cada um só com o seu, e a vez passa com os prêmios', () => {
+    const { dono, ana } = noMinigame()
+    expect(visto(ana)).toMatchObject({ fase: 'explica' })
+    vi.advanceTimersByTime(TEMPOS.explica + 200)
+    ana.pede({ tipo: 'gesto', jogador: 'verde', gesto: 'aperta' })
+    ana.pede({ tipo: 'gesto', jogador: 'azul', gesto: 'aperta' })
+    vi.advanceTimersByTime(500)
+    const corre = Object.fromEntries(visto(dono).vista.corredores.map((c: any) => [c.id, c.corre]))
+    expect(corre).toEqual({ verde: true, azul: false })
+    const { turno } = dono.sala().partida
+    vi.advanceTimersByTime(20_000)
+    expect(dono.sala().partida.turno).toBe(turno + 1)
+    expect(dono.sala().acontecimentos.some((a: any) => a.motivo === 'minigame')).toBe(true)
+  })
+  test('sem ninguém conectado o minigame espera; quem volta recomeça da explicação', () => {
+    const { m, dono, ana } = noMinigame()
+    vi.advanceTimersByTime(TEMPOS.explica + 3000)
+    dono.sai()
+    ana.sai()
+    vi.advanceTimersByTime(60_000)
+    expect(m.gravadas).toHaveLength(0)
+    const [d, a] = [m.entra('dono', true), m.entra('ana')]
+    expect(visto(a)).toMatchObject({ fase: 'explica' })
+    vi.advanceTimersByTime(TEMPOS.explica + 25_000)
+    expect(d.sala().partida.etapa).not.toBe('minigame')
+  })
+  test('tela sozinha na sala aberta não ganha prêmio de graça', () => {
+    const { m, dono, ana } = noMinigame()
+    ana.sai()
+    vi.advanceTimersByTime(TEMPOS.explica + 25_000)
+    // a rodada começou com os dois; numa nova, com um só, ninguém leva nada
+    const salva = structuredClone(m.gravadas.at(-1)!)
+    salva.partida.etapa = { tipo: 'minigame', numero: 2 }
+    dono.sai()
+    const outro = abre(salva)
+    const so = outro.entra('dono', true)
+    vi.advanceTimersByTime(TEMPOS.explica + 25_000)
+    expect(so.sala().partida.etapa).not.toBe('minigame')
+    expect(so.recebidos.flatMap((a: any) => a.acontecimentos ?? []).some((a: any) => a.motivo === 'minigame')).toBe(false)
   })
 })

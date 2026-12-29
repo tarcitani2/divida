@@ -2,10 +2,10 @@ import 'pixi.js/unsafe-eval' // a política de segurança da página não deixa 
 import { Assets, Spritesheet, type SpritesheetData, type Texture } from 'pixi.js'
 import folhaDoMapa from '../../../arte/folhas/mapa.json' with { type: 'json' }
 import imagemDoMapa from '../../../arte/folhas/mapa.webp'
-import folhaDoPalco0 from '../../../arte/folhas/palco-0.json' with { type: 'json' }
-import imagemDoPalco0 from '../../../arte/folhas/palco-0.webp'
-import folhaDoPalco1 from '../../../arte/folhas/palco-1.json' with { type: 'json' }
-import imagemDoPalco1 from '../../../arte/folhas/palco-1.webp'
+
+// a oficina reparte as peças em quantas folhas precisar
+const dadosDoPalco = import.meta.glob<SpritesheetData>('../../../arte/folhas/palco-*.json', { eager: true, import: 'default' })
+const imagensDoPalco = import.meta.glob<string>('../../../arte/folhas/palco-*.webp', { eager: true, import: 'default' })
 
 Assets.setPreferences({ preferWorkers: false })
 
@@ -23,7 +23,7 @@ const abreFolha = async (imagem: string, dados: SpritesheetData) => {
 export const pecasDoMapa = umaVez(() => abreFolha(imagemDoMapa, folhaDoMapa))
 /** Cenários, móveis e objetos do palco. Devolve como pegar cada peça pelo id do catálogo. */
 export const pecasDoPalco = umaVez(async () => {
-  const folhas = await Promise.all([abreFolha(imagemDoPalco0, folhaDoPalco0), abreFolha(imagemDoPalco1, folhaDoPalco1)])
+  const folhas = await Promise.all(Object.entries(dadosDoPalco).map(([arquivo, dados]) => abreFolha(imagensDoPalco[arquivo.replace('.json', '.webp')]!, dados)))
   const texturas: Record<string, Texture> = Object.assign({}, ...folhas.map((f) => f.textures))
   return (id: string) => {
     // peça com várias versões, citada sem número, usa a primeira

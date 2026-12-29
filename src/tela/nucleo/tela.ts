@@ -1,5 +1,5 @@
 import type { Pedido } from '../../contratos/mensagens.ts'
-import type { BemVindo, Plateia, Sala } from './conexao.ts'
+import type { BemVindo, Minigame, Plateia, Sala } from './conexao.ts'
 
 export interface Contexto {
   jogo: BemVindo
@@ -28,5 +28,5 @@ export interface Tela {
   id: string
   /** mostra um loading ao entrar */
   loading?: boolean
-  monta(raiz: HTMLElement, ctx: Contexto): { atualiza?(): void; plateia?(p: Plateia): void; desmonta?(): void } | void
+  monta(raiz: HTMLElement, ctx: Contexto): { atualiza?(): void; plateia?(p: Plateia): void; brinca?(m: Minigame): void; desmonta?(): void } | void
 }

@@ -1,0 +1,14 @@
+{
+  "id": "concurseiro",
+  "nome": "Concurseiro",
+  "salario": 180,
+  "objeto": "apostila",
+  "cenario": "sala",
+  "vantagem": {
+    "texto": "Estudou o edital: aposta certa rende 40% a mais",
+    "motivo": "aposta",
+    "quando": "ganha",
+    "fator": 1.4
+  },
+  "fala": "Esse ano sai o edital."
+}

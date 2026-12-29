@@ -5,13 +5,15 @@ import mapa from '../../conteudo/mapa.json' with { type: 'json' }
 import personagens from '../../conteudo/personagens.json' with { type: 'json' }
 
 const cena = { cenario: { id: 'x', camadas: [{ peca: 'x', plano: 'fundo', x: 0, y: 0 }] }, objetos: [], ator: { antes: 'parado', susto: 'desespero', depois: 'murcho', x: 200 }, som: {} }
-const situacao = (id: string, dinheiro: number) => ({ id, titulo: id, fala: '', tipo: 'sorte' as const, efeito: { dinheiro }, cena })
+const situacao = (id: string, dinheiro: number, ...profissoes: string[]) => ({ id, titulo: id, fala: '', tipo: 'sorte' as const, efeito: { dinheiro }, profissoes, cena })
+const profissao = (i: number) => ({ id: `p${i}`, nome: `P${i}`, salario: 100 * i, objeto: 'x', fala: '', cena, vantagem: { texto: '', motivo: 'sorte' as const, quando: 'ganha' as const, fator: 1.5 } })
 
 export const conteudo: Conteudo = {
   mapa: Mapa.parse(mapa),
   economia: Economia.parse(economia),
   personagens,
   situacoes: [situacao('ganha', 1000), situacao('perde', -800), situacao('conta', -300)],
+  profissoes: Array.from({ length: 12 }, (_, i) => profissao(i + 1)),
 }
 
 /** Trilha de um tipo só, para testar uma casa por vez. A roleta anda sempre um. */

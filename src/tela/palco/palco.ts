@@ -1,23 +1,34 @@
 import { Container, Graphics, Sprite, Text, type Application, type Texture } from 'pixi.js'
-import type { Acontecimento } from '../../contratos/partida.ts'
+import type { Cena } from '../../contratos/conteudo.ts'
 import type { Cara } from '../../contratos/turma.ts'
 import { TEMPOS } from '../../contratos/tempos.ts'
 import { calmo } from '../nucleo/ritmo.ts'
-import { comSinal } from '../nucleo/texto.ts'
 import { criaBoneco } from '../personagens/boneco.ts'
 import { reacao } from '../personagens/jeitos.ts'
 import type { NomeDaPose } from '../personagens/poses/index.ts'
 import { som } from '../som/index.ts'
 import type { Humor } from './assento.ts'
 import { criaBaloes } from './baloes.ts'
-import { montaCenario } from './cenario.ts'
+import { montaCenario } from '../nucleo/cenario.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
 import { criaEquipe } from './equipe.ts'
 import { criaFinal, type Final } from './finais.ts'
 import { montaObjetos } from './objetos.ts'
 import { criaPlateia } from './plateia.ts'
 
-type Situacao = Extract<Acontecimento, { tipo: 'situacao' }>
+/** O que sobe ao palco: uma situação, ou a chegada da profissão. */
+export interface Ato {
+  jogador: string
+  titulo: string
+  fala: string
+  /** decide se é boa ou má notícia */
+  valor: number
+  /** o objeto da cena vai para a mão da pessoa na virada */
+  presente?: boolean
+  /** a segunda linha da placa, já escrita */
+  resultado: string
+  cena: Cena
+}
 const s = (ms: number) => ms / 1000
 const [MONTA, VIRADA, FIM] = [s(TEMPOS.monta), s(TEMPOS.plateia), s(TEMPOS.plateia + TEMPOS.resultado)]
 /** Escala do palco sobre 480 de altura: sobra o fosso da plateia. */
@@ -34,7 +45,9 @@ interface Opcoes {
   textura: (id: string, cara: Cara) => Texture
   cor: (id: string) => string
   jogadores: string[]
-  situacao: Situacao
+  ato: Ato
+  /** o que a pessoa carrega */
+  objeto: Texture | null
   semente: number
   /** o pano fechou: o mapa atrás pode sumir ou voltar */
   aoCobrir(coberto: boolean): void
@@ -44,8 +57,8 @@ interface Opcoes {
 }
 
 /** Uma cena inteira, do fechar ao abrir da cortina. Feita e desfeita a cada situação. */
-export function abrePalco({ app, camada, peca, textura, cor, jogadores, situacao, semente, aoCobrir, aoComecar, aoVirar }: Opcoes) {
-  const { cena, jogador, valor } = situacao
+export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, objeto, semente, aoCobrir, aoComecar, aoVirar }: Opcoes) {
+  const { cena, jogador, valor } = ato
   const raiz = new Container()
   const fosso = new Graphics()
   const miolo = new Container()
@@ -69,7 +82,9 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, situacao
   const ator = criaBoneco(jogador, textura)
   ator.raiz.scale.set(TAMANHO)
   ator.senta(objetos.leva)
-  const placa = criaPlaca(peca, situacao)
+  // mão ocupada pela cena não segura mais nada
+  if (!ato.presente && !objetos.leva && !cena.objetos.some((o) => o.movimento === 'gruda-na-mao')) ator.segura(objeto)
+  const placa = criaPlaca(peca, ato)
   miolo.addChild(cenario.raiz, objetos.atras, ator.raiz, objetos.frente, equipe.raiz, placa)
 
   let t = -MONTA - s(TEMPOS.fecha)
@@ -103,6 +118,10 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, situacao
     som.abreEspaco(8, 0.6)
     som.toca(cena.som.virada ?? 'pancada-mole', { peso: Math.min(1, Math.abs(valor) / 1000) })
     ator.pancada(valor < 0 ? 3 : -2)
+    if (ato.presente) {
+      objetos.frente.visible = false
+      ator.segura(objeto)
+    }
     const maos = plateia.publico.map((a) => ({ x: (a.em.x + a.mao().x * plateia.escala() - miolo.x) / z, y: CHAO + 20 }))
     fim = criaFinal(final!, peca, { x: ator.raiz.x, y: ator.raiz.y }, maos, esquerda, direita)
     miolo.addChildAt(fim.raiz, miolo.getChildIndex(placa))
@@ -169,7 +188,7 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, situacao
       if (saida < -0.6) baloes.atualiza(t, humor(), plateia.publico, plateia.escala(), w)
       if (k > 0.9 && !falou) {
         falou = true
-        baloes.ultima(situacao.fala, plateia.publico, plateia.escala(), w)
+        baloes.ultima(ato.fala, plateia.publico, plateia.escala(), w)
       }
     }
     if (saida >= s(TEMPOS.volta)) acabou()
@@ -205,7 +224,7 @@ const suave = (v: number) => {
   return k * k * (3 - 2 * k)
 }
 
-function criaPlaca(peca: (id: string) => Texture, { titulo, valor }: Situacao) {
+function criaPlaca(peca: (id: string) => Texture, { titulo, valor, resultado }: Ato) {
   const raiz = new Container({ x: 200, y: 102 })
   const texto = (t: string, y: number, fill: number) => {
     const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 21, fill } })
@@ -213,6 +232,6 @@ function criaPlaca(peca: (id: string) => Texture, { titulo, valor }: Situacao) {
     e.position.set(4, y)
     return e
   }
-  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -11, 0x1c1440), texto(comSinal(valor), 12, valor < 0 ? 0xc4303a : 0x1f6d4a))
+  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -11, 0x1c1440), texto(resultado, 12, valor < 0 ? 0xc4303a : 0x1f6d4a))
   return raiz
 }
