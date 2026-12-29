@@ -11,12 +11,12 @@ O identificador **não muda nunca mais**: é por ele que o Windows sabe que a ve
 
 | Peça | O que faz |
 |---|---|
-| `src/app/` | Abre a janela, liga o servidor quando a pessoa cria sala, procura salas na rede e cuida da atualização |
+| `src/app/` | Abre a janela, liga o servidor, procura salas na rede e cuida da atualização |
 | `src/tela/` | O jogo. Também abre num navegador comum, para quem entra por link e para a IA testar |
-| `src/servidor/` | Roda dentro do app de quem criou a sala |
+| `src/servidor/` | Roda dentro do app. Já entrega a tela do jogo para a janela, só neste PC |
 
 - A tela não toca no Node: `contextIsolation` e `sandbox` ligados, `nodeIntegration` desligado. Ela pede ao app por uma ponte pequena, com as funções listadas uma a uma.
-- A janela só carrega arquivos do próprio app. Link de fora abre no navegador da pessoa.
+- A janela só carrega o que o servidor do próprio app entrega, em `127.0.0.1` e numa porta livre. O servidor recusa página de outro site. Link de fora abre no navegador da pessoa.
 - `npm run dev` abre no navegador, sem o app: é o caminho rápido para construir e testar.
 
 ## Dois repositórios
@@ -40,7 +40,7 @@ Sem o pacote ou sem a senha, o jogo funciona com 12 bonecos genéricos. Entra na
 5. Sem internet ou com erro: segue o jogo, sem janela, e registra o motivo. Atualização nunca impede de jogar no que já está instalado.
 6. Versões diferentes na mesma sala: se o protocolo for outro, a pessoa vê o aviso e o botão de atualizar antes de entrar.
 
-Biblioteca: `electron-updater`, com `autoDownload` desligado e instalador NSIS, por usuário, sem pedir administrador. Leia a documentação da versão instalada antes de configurar: versões recentes podem exigir uma chave para assinar a lista de versões. Essa chave fica em `chaves/`, fora do Git, com cópia de segurança. **Perder a chave impede atualizar quem já instalou.**
+Biblioteca: `electron-updater`, com `autoDownload` desligado e instalador NSIS, por usuário, sem pedir administrador. A versão usada (6.8) **não pede chave** para assinar a lista de versões; o arquivo baixado é conferido por SHA-512. Ao trocar de versão grande, leia a documentação de novo: se passar a exigir, a chave fica em `chaves/`, fora do Git e com cópia, porque perdê-la impede atualizar quem já instalou.
 
 O Windows avisa "aplicativo desconhecido" na primeira instalação, porque certificado custa dinheiro. Explique isso no texto do download.
 
@@ -58,3 +58,5 @@ Publicou com defeito? Não apague: conserte e lance o próximo número.
 ## Testar de verdade
 
 Instale uma versão, publique outra maior e veja a janela aparecer, baixar, reabrir na nova e continuar a partida salva. Teste também sem internet e clicando em *Depois*. Rodar em modo de desenvolvimento não vale como teste.
+
+**Sem publicar nada:** instale a versão atual, monte a próxima com `npx electron-builder --win --publish never -c.extraMetadata.version=<número> -c.directories.output=<pasta>`, sirva essa pasta em HTTP e troque o `app-update.yml` da cópia instalada por `provider: generic` com esse endereço. Testa tudo, menos o GitHub.

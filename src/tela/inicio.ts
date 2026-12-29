@@ -1,3 +1,4 @@
+import './nucleo/validacao.ts'
 import type { Contexto } from './nucleo/tela.ts'
 import { conecta } from './nucleo/conexao.ts'
 import { tela as final } from './final/index.ts'

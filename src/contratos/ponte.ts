@@ -2,7 +2,7 @@
 export interface Ponte {
   /** Versão nova, ou nulo se não há, se falhou ou se a pessoa já pediu "Depois". */
   procuraAtualizacao(): Promise<{ versao: string; novidades: string } | null>
-  /** Baixa, instala e reabre. Só volta se der errado. */
+  /** Baixa, instala e reabre. Rejeita se der errado. */
   atualiza(aoProgresso: (porcento: number) => void): Promise<void>
   adiaAtualizacao(): void
 }

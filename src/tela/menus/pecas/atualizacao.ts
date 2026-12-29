@@ -1,5 +1,5 @@
 import { el } from '../../nucleo/elementos.ts'
-import type { Ponte } from '../../nucleo/ponte.ts'
+import type { Ponte } from '../../../contratos/ponte.ts'
 
 /** Janela de versão nova. Nada baixa sem a pessoa aceitar. */
 export function janelaDeAtualizacao(app: Ponte, nova: { versao: string; novidades: string }) {
