@@ -246,6 +246,6 @@ function criaPlaca(peca: (id: string) => Texture, { titulo, valor, resultado }: 
     e.position.set(4, y)
     return e
   }
-  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -11, 0x1c1440), texto(resultado, 12, valor < 0 ? 0xc4303a : 0x1f6d4a))
+  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -13, 0x1c1440), texto(resultado, 9, valor < 0 ? 0xc4303a : 0x1f6d4a))
   return raiz
 }

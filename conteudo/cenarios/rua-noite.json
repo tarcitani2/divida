@@ -2,8 +2,8 @@
   "id": "rua-noite",
   "camadas": [
     {"peca": "ceu-noite", "plano": "fundo", "x": 0, "y": 0},
-    {"peca": "lua", "plano": "ceu", "x": 322, "y": 146},
-    {"peca": "nuvem-1", "plano": "ceu", "x": 196, "y": 118},
+    {"peca": "lua", "plano": "ceu", "x": 364, "y": 146},
+    {"peca": "nuvem-1", "plano": "ceu", "x": 20, "y": 118},
     {"peca": "morros-longe", "plano": "longe", "x": 0, "y": 196},
     {"peca": "morros-perto", "plano": "perto", "x": 0, "y": 232},
     {"peca": "predio-janelas", "plano": "lados", "x": -62, "y": 322},

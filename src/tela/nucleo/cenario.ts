@@ -17,6 +17,12 @@ const PLANOS: Record<string, { vai: number; giro: number; entra: number }> = {
 const REPETE = ['fundo', 'longe', 'perto']
 const LARGURA = 400
 
+/** Onde fica a cópia `k` de um fundo. Cada uma invade a vizinha um tico: borda com borda deixa ver uma linha fina na emenda. */
+export function emenda(k: number, largura: number, folga = largura / LARGURA) {
+  const escala = (largura + folga * 2) / largura
+  return k % 2 ? { x: (k + 1) * largura + folga, escala: -escala } : { x: k * largura - folga, escala }
+}
+
 export function montaCenario(cena: Pick<Cena, 'cenario'>, peca: Peca, esquerda: number, direita: number) {
   const raiz = new Container()
   const vivos = cena.cenario.camadas.flatMap((c, fase) => {
@@ -32,7 +38,10 @@ export function montaCenario(cena: Pick<Cena, 'cenario'>, peca: Peca, esquerda: 
     if (c.plano === 'chao') return [poe(200 + (c.x - 200) * ((direita - esquerda) / LARGURA), (direita - esquerda + 90) / LARGURA)]
     if (!REPETE.includes(c.plano)) return [poe(c.x)]
     const lista = []
-    for (let k = Math.floor(esquerda / LARGURA); k * LARGURA < direita; k++) lista.push(k % 2 ? poe((k + 1) * LARGURA - c.x, -1) : poe(k * LARGURA + c.x))
+    for (let k = Math.floor(esquerda / LARGURA); k * LARGURA < direita; k++) {
+      const { x, escala } = emenda(k, LARGURA)
+      lista.push(poe(x + c.x * Math.sign(escala), escala))
+    }
     return lista
   })
   return {

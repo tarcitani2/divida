@@ -21,8 +21,8 @@ export function criaBaloes(semente: number, cor: (id: string) => string) {
   const vivos = new Set<HTMLElement>()
   const poe = (texto: string, a: Assento, k: number, w: number, grande: boolean) => {
     const b = comCor(el('p', { textContent: texto, className: grande ? 'fala final' : 'fala' }), cor(a.id))
-    // desencontra as alturas para um não cobrir o outro
-    const sobe = grande ? 158 : 128 + (n % 2) * 40
+    // rente à plateia, para não tapar quem está no palco; as alturas se desencontram
+    const sobe = grande ? 112 : 108 + (n % 2) * 40
     b.style.left = `${Math.max(90, Math.min(w - 90, a.em.x))}px`
     b.style.top = `${a.em.y - sobe * k}px`
     raiz.append(b)

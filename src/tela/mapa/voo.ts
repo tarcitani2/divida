@@ -2,6 +2,7 @@ import { Assets, Container, Graphics, PerspectiveMesh, Sprite, type Texture } fr
 import ilha from '../../../arte/folhas/ilha.json' with { type: 'json' }
 import planta from '../../../arte/folhas/planta.webp'
 import { pecasDoMapa, pecasDoPalco } from '../nucleo/arte.ts'
+import { emenda } from '../nucleo/cenario.ts'
 import { abreQuadro } from '../nucleo/quadro.ts'
 import { mola } from '../nucleo/mola.ts'
 import { calmo } from '../nucleo/ritmo.ts'
@@ -78,9 +79,10 @@ export async function abreVoo(raiz: HTMLElement) {
     ceu.children.forEach((s, i) => {
       if (s === lua) return
       const passo = ((i * larguraDoCeu - (angulo / (Math.PI * 2)) * larguraDoCeu * 12) % (larguraDoCeu * 12) + larguraDoCeu * 12) % (larguraDoCeu * 12)
-      s.setSize(larguraDoCeu + 3, alturaDoCeu)
-      s.scale.x = Math.abs(s.scale.x) * (i % 2 ? -1 : 1)
-      s.position.set(passo - larguraDoCeu * 2 + (i % 2 ? larguraDoCeu : 0), horizonte - alturaDoCeu * 0.64)
+      const { x, escala } = emenda(i % 2, larguraDoCeu)
+      s.setSize(larguraDoCeu, alturaDoCeu)
+      s.scale.x = Math.abs(s.scale.x) * escala
+      s.position.set(passo - larguraDoCeu * 2 + x - (i % 2) * larguraDoCeu, horizonte - alturaDoCeu * 0.64)
     })
     const naLua = ((2.2 - angulo) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI
     lua.position.set(cx + Math.tan(Math.max(-1.4, Math.min(1.4, naLua))) * foco, horizonte - h * 0.16)
