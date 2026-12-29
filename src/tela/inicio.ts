@@ -3,9 +3,10 @@ import { conecta } from './nucleo/conexao.ts'
 import { lembraApelido, meuApelido, minhaChave } from './nucleo/memoria.ts'
 import type { Contexto } from './nucleo/tela.ts'
 import { tela as final } from './final/index.ts'
-import { tela as partida } from './mapa/index.ts'
+import { tela as partida } from './partida.ts'
 import { menus } from './menus/index.ts'
 import { corDe, nomeDe, usaElenco } from './personagens/elenco.ts'
+import { som } from './som/index.ts'
 import { criaNavegador } from './menus/navegador.ts'
 
 const DAQUI = new URL('ws', location.href.replace(/^http/, 'ws')).href
@@ -82,6 +83,7 @@ function liga(url: string) {
       else if (sala.momento !== antes && DA_SALA.includes(raiz.dataset.tela!)) ctx.navega(sala.momento)
       else navegador.atualiza()
     },
+    aoGritar: navegador.plateia,
     aoRecado: ctx.recado,
     aoEncerrar: volta,
   })
@@ -89,4 +91,8 @@ function liga(url: string) {
 
 // o recado some quando a pessoa segue em frente
 raiz.addEventListener('click', () => ctx.recado(''), true)
+// todo botão de menu soa; na partida, quem soa é a ação
+addEventListener('click', ({ target }) => {
+  if (target instanceof Element && target.closest('button') && raiz.dataset.tela !== 'partida') som.toca(/^(Voltar|Sair|Agora não|Depois)/.test(target.closest('button')!.textContent) ? 'menu-volta' : 'menu-escolhe')
+})
 liga(DAQUI)

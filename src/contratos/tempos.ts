@@ -4,4 +4,10 @@ export const TEMPOS = {
   passo: 420,
   cartaz: 1900,
   nomeDaOrdem: 420,
+  // o palco, na ordem
+  fecha: 700,
+  monta: 2300,
+  plateia: 4000,
+  resultado: 4800,
+  volta: 700,
 } as const

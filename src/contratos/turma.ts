@@ -6,8 +6,7 @@ const Cor = z.string().regex(/^#[0-9a-f]{6}$/i)
 const Ponto = z.tuple([z.number(), z.number()])
 
 /** Caras que todo personagem tem na folha, como `<id>-<cara>`. */
-export const CARAS = ['sorriso', 'riso', 'oh', 'triste'] as const
-export type Cara = (typeof CARAS)[number]
+export type Cara = 'sorriso' | 'riso' | 'oh' | 'triste'
 
 /** O que o esqueleto precisa saber de cada um. Medidas em unidades: 121 é a altura de uma pessoa. */
 const Corpo = z.object({
@@ -23,6 +22,14 @@ const Corpo = z.object({
   barra: Cor.optional(),
   /** parte da altura, de cima para baixo, que aparece no retrato */
   busto: z.number().min(0.1).max(1),
+  /** a cabeça vista de trás, na plateia: raios, cachos e o que reconhece cada um */
+  nuca: z.object({
+    a: z.number(),
+    b: z.number(),
+    cachos: z.int().min(0),
+    fundo: z.number(),
+    marcas: z.array(z.enum(['tufo', 'raspado', 'brinco', 'capuz', 'bone', 'palha', 'cartola', 'coque', 'laco', 'fone', 'gorro', 'fios', 'coroa', 'moicano'])),
+  }),
 })
 export type Corpo = z.infer<typeof Corpo>
 

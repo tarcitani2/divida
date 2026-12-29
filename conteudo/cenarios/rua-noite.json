@@ -2,10 +2,18 @@
   "id": "rua-noite",
   "camadas": [
     {"peca": "ceu-noite", "plano": "fundo", "x": 0, "y": 0},
-    {"peca": "lua", "plano": "ceu", "x": 318, "y": 70},
-    {"peca": "morros-longe", "plano": "longe", "x": 0, "y": 200},
-    {"peca": "morros-perto", "plano": "perto", "x": 0, "y": 230},
-    {"peca": "rua", "plano": "chao", "x": 0, "y": 300},
-    {"peca": "poste", "plano": "meio", "x": 352, "y": 330}
+    {"peca": "lua", "plano": "ceu", "x": 322, "y": 146},
+    {"peca": "nuvem-1", "plano": "ceu", "x": 196, "y": 118},
+    {"peca": "morros-longe", "plano": "longe", "x": 0, "y": 196},
+    {"peca": "morros-perto", "plano": "perto", "x": 0, "y": 232},
+    {"peca": "predio-janelas", "plano": "lados", "x": -62, "y": 322},
+    {"peca": "sobrado", "plano": "lados", "x": -190, "y": 322},
+    {"peca": "padaria", "plano": "lados", "x": -318, "y": 322},
+    {"peca": "sobrado", "plano": "lados", "x": 462, "y": 322},
+    {"peca": "predio-janelas", "plano": "lados", "x": 590, "y": 322},
+    {"peca": "padaria", "plano": "lados", "x": 716, "y": 322},
+    {"peca": "predio-janelas", "plano": "meio", "x": 86, "y": 322},
+    {"peca": "rua", "plano": "chao", "x": 0, "y": 308},
+    {"peca": "poste", "plano": "meio", "x": 350, "y": 384}
   ]
 }

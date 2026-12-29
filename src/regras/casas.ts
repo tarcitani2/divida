@@ -62,8 +62,9 @@ function sorte(j: Jogada) {
   if (!p.baralho.length) p.baralho = c.situacoes.map((s) => s.id)
   const id = retira(p, p.baralho)
   const s = c.situacoes.find((x) => x.id === id)!
-  j.aconteceu.push({ tipo: 'situacao', jogador: p.vez, titulo: s.titulo, fala: s.fala })
-  movimenta(j, p.vez, 'sorte', s.efeito.dinheiro * fator(p, c))
+  const valor = s.efeito.dinheiro * fator(p, c)
+  j.aconteceu.push({ tipo: 'situacao', jogador: p.vez, titulo: s.titulo, fala: s.fala, valor, cena: s.cena })
+  movimenta(j, p.vez, 'sorte', valor)
 }
 
 function reviravolta(j: Jogada) {

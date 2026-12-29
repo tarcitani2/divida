@@ -1,0 +1,50 @@
+import falas from '../../../conteudo/falas/plateia.json' with { type: 'json' }
+import { comCor, el } from '../nucleo/elementos.ts'
+import type { Humor } from './assento.ts'
+
+const DE: Record<Humor, keyof typeof falas> = { papo: 'antes', atento: 'antes', tenso: 'tenso', zoado: 'zoado', ajudado: 'ajudado', neutro: 'neutro' }
+const [INTERVALO, DURA, JUNTOS] = [0.95, 2.1, 4]
+
+interface Assento {
+  id: string
+  em: { x: number; y: number }
+}
+
+/** Comentários da plateia. São texto de verdade, por cima do palco. */
+export function criaBaloes(semente: number, cor: (id: string) => string) {
+  const raiz = el('div', { className: 'baloes' })
+  let proximo = 0
+  let n = semente
+  let calou = false
+  const vivos = new Set<HTMLElement>()
+  const poe = (texto: string, a: Assento, k: number, w: number, grande: boolean) => {
+    const b = comCor(el('p', { textContent: texto, className: grande ? 'fala final' : 'fala' }), cor(a.id))
+    // desencontra as alturas para um não cobrir o outro
+    const sobe = grande ? 158 : 128 + (n % 2) * 40
+    b.style.left = `${Math.max(90, Math.min(w - 90, a.em.x))}px`
+    b.style.top = `${a.em.y - sobe * k}px`
+    raiz.append(b)
+    vivos.add(b)
+    const some = () => (b.remove(), vivos.delete(b))
+    setTimeout(some, grande ? 4000 : DURA * 1000)
+  }
+  return {
+    raiz,
+    atualiza(t: number, humor: Humor, publico: Assento[], k: number, w: number) {
+      if (calou || t < proximo || !publico.length || vivos.size >= JUNTOS) return
+      proximo = t + INTERVALO
+      const lista = falas[DE[humor]]
+      n++
+      poe(lista[n % lista.length]!, publico[(n * 2 + (n >> 2)) % publico.length]!, k, w, false)
+    },
+    /** A última é sempre a fala da casa, maior, e os outros se calam. */
+    ultima(texto: string, publico: Assento[], k: number, w: number) {
+      calou = true
+      for (const b of vivos) b.remove()
+      vivos.clear()
+      const a = publico[semente % publico.length]
+      if (a) poe(texto, a, k, w, true)
+    },
+    desmonta: () => raiz.remove(),
+  }
+}

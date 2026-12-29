@@ -8,10 +8,30 @@ import { recorta, tela } from './tinta.js'
 const ESCALA_DO_CHAO = 2
 const ESCALA_DA_FOLHA = 2.8
 const ESCALA_DOS_BONECOS = 3.2
+const ESCALA_DO_PALCO = 2
 const LADO = 2048
 const PLACAS = { largada: 'LARGADA', chegada: 'CHEGADA', centrao: 'CENTRÃO', praia: 'PRAIA', morro: 'MORRO', roca: 'ROÇA' }
 
 const abre = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error(src)); i.src = src })
+
+/** Reparte as peças em quantas folhas precisar. */
+function empacotaEmPaginas(pecas, nome, escala) {
+  const paginas = []
+  let lote = {}
+  const fecha = () => paginas.push(empacota(lote, `${nome}-${paginas.length}`, escala))
+  const lista = Object.entries(pecas).sort((a, b) => b[1].arte.height / b[1].escala - a[1].arte.height / a[1].escala)
+  for (const [id, p] of lista) {
+    try {
+      empacota({ ...lote, [id]: p }, nome, escala)
+    } catch {
+      fecha()
+      lote = {}
+    }
+    lote[id] = p
+  }
+  fecha()
+  return Object.fromEntries(paginas.map((p, i) => [`${nome}-${i}`, p]))
+}
 
 /** Junta as peças numa folha só, no formato de folha do PixiJS. */
 function empacota(pecas, nome, escala) {
@@ -46,10 +66,11 @@ window.pinta = async (mapa, catalogo, personagens) => {
   const trechos = trilha(mapa)
   const itens = espalha(trechos)
   const pecas = {}
-  for (const p of catalogo.filter((c) => c.id.startsWith('mapa-')))
+  const doPalco = {}
+  for (const p of catalogo)
     for (const [i, arquivo] of p.arquivos.entries()) {
       const arte = await abre(`../../../arte/${arquivo}`)
-      pecas[p.arquivos.length > 1 ? `${p.id}-${i + 1}` : p.id] = { arte, escala: arte.width / p.tamanho[0], ancora: p.ancora }
+      ;(p.id.startsWith('mapa-') ? pecas : doPalco)[p.arquivos.length > 1 ? `${p.id}-${i + 1}` : p.id] = { arte, escala: arte.width / p.tamanho[0], ancora: p.ancora }
     }
   Object.entries(PLACAS).forEach(([id, texto], i) => (pecas[`placa-${id}`] = placa(texto, i + 1)))
   for (const tipo of new Set(mapa.trechos.flatMap((t) => t.casas))) pecas[`casa-${tipo}`] = recorta([-15, -9, 15, 14], (g) => pintaCasa(g, tipo), { fio: 0.5, sombra: 0.5 })
@@ -69,10 +90,11 @@ window.pinta = async (mapa, catalogo, personagens) => {
   return {
     chao: pintaChao(trechos, mapa, ESCALA_DO_CHAO).map((c) => c.toDataURL('image/webp', 0.86)),
     folhas: {
+      ...empacotaEmPaginas(doPalco, 'palco', ESCALA_DO_PALCO),
       mapa: empacota(pecas, 'mapa', ESCALA_DA_FOLHA),
       bonecos: empacota(Object.fromEntries(personagens.flatMap(({ id, cor }) => CARAS.map((cara) => [`${id}-${cara}`, corpo(id, cor, cara)]))), 'bonecos', ESCALA_DOS_BONECOS),
     },
-    corpos: Object.fromEntries(personagens.map(({ id, cor }) => [id, medidasDoCorpo(cor)])),
+    corpos: Object.fromEntries(personagens.map(({ id, cor }) => [id, medidasDoCorpo(id, cor)])),
     ilha: {
       area: AREA,
       largada: lugar([...trechos[mapa.largada].linha[0], 0]),

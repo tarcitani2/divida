@@ -52,7 +52,8 @@ conteudo ← regras ← servidor → contratos ← tela
 ```
 
 - `regras` só importa `contratos` e recebe `conteudo` pronto.
-- `tela` nunca importa `regras` nem `servidor`.
+- `tela` nunca importa `regras` nem `servidor`. De fora de `src/`, lê só `arte/folhas/` e `conteudo/falas/`.
+- Quem junta mapa e palco é `src/tela/partida.ts`; quem junta as telas é `src/tela/inicio.ts`.
 - Dentro de `tela/`, quatro pastas são **de uso comum**: `nucleo`, `personagens`, `ratos` e `som`. Qualquer outra pode importar delas.
 - `mapa`, `palco`, `menus`, `loading`, `minigames` e `final` não importam umas das outras. Precisou? O pedaço comum sobe para uma das quatro.
 - Um teste percorre os `import` e falha se alguém furar isso.

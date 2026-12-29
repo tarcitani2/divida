@@ -15,6 +15,8 @@ const unicos = (lista, nome) => {
 
 const arte = le('arte/catalogo.json')
 const pecas = unicos(arte, 'arte')
+// peça com várias versões também atende por id-1, id-2…
+for (const p of arte) if (p.arquivos.length > 1) p.arquivos.forEach((_, i) => pecas.add(`${p.id}-${i + 1}`))
 const registrados = new Set(arte.flatMap((p) => p.arquivos))
 for (const p of arte) for (const a of p.arquivos) exige(existsSync(join(RAIZ, 'arte', a)), `arte "${p.id}": falta ${a}`)
 for (const g of readdirSync(join(RAIZ, 'arte/biblioteca')))
@@ -46,10 +48,10 @@ for (const [arq, s] of situacoes) {
   if (!m) { exige(s.cena, `${arq}: sem montagem e sem cena`); continue }
   exige(idsCenario.has(m.cenario), `${arq}: cenário "${m.cenario}" não existe`)
   for (const o of m.objetos) {
-    for (const p of [o.peca, o.depois]) exige(!p || pecas.has(p), `${arq}: peça "${p}" não existe`)
+    for (const p of [o.peca, o.depois, ...(o.rodas ?? []).map((r) => r.peca)]) exige(!p || pecas.has(p), `${arq}: peça "${p}" não existe`)
     exige(!o.movimento || movimentos.has(o.movimento), `${arq}: movimento "${o.movimento}" não existe`)
   }
-  for (const p of Object.values(m.ator)) exige(poses.has(p), `${arq}: pose "${p}" não existe`)
+  for (const p of Object.values(m.ator).filter((v) => typeof v === 'string')) exige(poses.has(p), `${arq}: pose "${p}" não existe`)
   for (const p of Object.values(m.som ?? {})) exige(sons.has(p), `${arq}: som "${p}" não existe`)
 }
 

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { Cena } from './conteudo.ts'
 
 const Id = z.string().max(40)
 const Reais = z.int()
@@ -50,7 +51,7 @@ export const Acontecimento = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('girou'), jogador: Id, valor: z.int() }),
   z.object({ tipo: z.literal('andou'), jogador: Id, posicao: Posicao }),
   z.object({ tipo: z.literal('escolheu'), jogador: Id, opcao: Id }),
-  z.object({ tipo: z.literal('situacao'), jogador: Id, titulo: z.string(), fala: z.string() }),
+  z.object({ tipo: z.literal('situacao'), jogador: Id, titulo: z.string(), fala: z.string(), valor: Reais, cena: Cena }),
   z.object({ tipo: z.literal('dinheiro'), jogador: Id, motivo: Motivo, valor: Reais }),
   z.object({ tipo: z.literal('emprestimo'), jogador: Id, valor: Reais, divida: Reais }),
   z.object({ tipo: z.literal('profissao'), jogador: Id }),

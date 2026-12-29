@@ -1,9 +1,10 @@
-import { Application, Assets, Container, Sprite, type Texture } from 'pixi.js'
+import { Assets, Container, Sprite, type Application, type Texture } from 'pixi.js'
 import { TEMPOS } from '../../contratos/tempos.ts'
 import type { Visao } from '../../contratos/partida.ts'
 import { pecasDoMapa } from '../nucleo/arte.ts'
 import { anima, calmo } from '../nucleo/ritmo.ts'
-import { vestuario } from '../personagens/elenco.ts'
+import type { vestuario } from '../personagens/elenco.ts'
+import { som } from '../som/index.ts'
 import { criaCamera } from './camera.ts'
 import { AREA, arruma, CHAO, ENFEITES, PONTE, type Lugar } from './ilha.ts'
 import { criaPeao } from './peao.ts'
@@ -11,14 +12,8 @@ import { criaPeao } from './peao.ts'
 const NUVENS = [[-780, -420, 1], [40, -470, 2], [620, -120, 3], [-560, 260, 2], [330, 420, 1]] as const
 
 /** A ilha desenhada, com a turma em cima. Só mostra: quem manda é o roteiro da partida. */
-export async function abreCena(raiz: HTMLElement, turma: string[]) {
-  const [pecas, textura, chao] = await Promise.all([pecasDoMapa(), vestuario(turma), Promise.all(CHAO.map((c) => Assets.load<Texture>(c)))])
-  const app = new Application()
-  await app.init({ background: '#1d4a8c', antialias: true, resolution: Math.min(2, devicePixelRatio), autoDensity: true, resizeTo: raiz })
-  app.canvas.setAttribute('role', 'img')
-  app.canvas.ariaLabel = 'Mapa da ilha com a trilha e a turma'
-  raiz.append(app.canvas)
-
+export async function abreCena(app: Application, textura: Awaited<ReturnType<typeof vestuario>>) {
+  const [pecas, chao] = await Promise.all([pecasDoMapa(), Promise.all(CHAO.map((c) => Assets.load<Texture>(c)))])
   const mundo = new Container()
   const pecasSoltas = new Container({ sortableChildren: true })
   const ceu = new Container()
@@ -50,6 +45,7 @@ export async function abreCena(raiz: HTMLElement, turma: string[]) {
   const peoes = new Map<string, ReturnType<typeof criaPeao>>()
   let t = 0
   app.ticker.add(({ deltaMS }) => {
+    if (!mundo.visible) return
     const s = Math.min(0.1, deltaMS / 1000)
     camera.atualiza(app.screen.width, app.screen.height, s)
     for (const p of peoes.values()) p.vive(calmo ? 1 : s)
@@ -99,12 +95,14 @@ export async function abreCena(raiz: HTMLElement, turma: string[]) {
           segue(id, true)
         })
         peao.pousa()
+        som.toca('passo-amigo')
         de = ate
       }
       peao.pula(0, 1)
       peao.falta(null)
     },
     reage: (id: string, valor: number) => peoes.get(id)?.reage(valor),
-    desmonta: () => app.destroy({ removeView: true }, { children: true }),
+    /** Atrás do pano, o mapa não precisa ser desenhado. */
+    aparece: (sim: boolean) => void (mundo.visible = sim),
   }
 }

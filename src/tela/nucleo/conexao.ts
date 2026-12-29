@@ -2,12 +2,14 @@ import { Aviso, FECHOU, PROTOCOLO, type Pedido } from '../../contratos/mensagens
 
 export type BemVindo = Extract<Aviso, { tipo: 'bem-vindo' }>
 type Elenco = Extract<Aviso, { tipo: 'elenco' }>
+export type Plateia = Extract<Aviso, { tipo: 'plateia' }>
 export type Sala = Extract<Aviso, { tipo: 'sala' }>
 
 interface Ouvinte {
   aoEntrar(b: BemVindo): void
   aoEscalar(e: Elenco): void
   aoMudar(s: Sala): void
+  aoGritar(p: Plateia): void
   aoRecado(texto: string): void
   /** acabou de vez: não adianta tentar de novo */
   aoEncerrar(motivo: string): void
@@ -41,6 +43,7 @@ export function conecta(url: string, ouvinte: Ouvinte) {
       const a = Aviso.parse(m)
       if (a.tipo === 'recusa') ouvinte.aoRecado(a.motivo)
       else if (a.tipo === 'sala') ouvinte.aoMudar(a)
+      else if (a.tipo === 'plateia') ouvinte.aoGritar(a)
       else if (a.tipo === 'elenco') ouvinte.aoEscalar(a)
       else {
         abriu = true

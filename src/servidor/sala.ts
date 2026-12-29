@@ -6,6 +6,7 @@ import { TEMPOS } from '../contratos/tempos.ts'
 import { acaoSegura, aplica, criaPartida } from '../regras/partida.ts'
 import { acontecimentosVisiveis, visaoDe } from '../regras/visao.ts'
 import type { Guarda, Salvo } from './guarda.ts'
+import { criaPlateia } from './plateia.ts'
 
 export interface Tela {
   avisa(a: Aviso): void
@@ -34,6 +35,9 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   let aberta: Aberta | null = null
   let relogio: NodeJS.Timeout | undefined
   let vence: number | null = null
+  /** quem está no palco agora */
+  let emCena: string | null = null
+  const plateia = criaPlateia((a) => pessoas.forEach((p) => p.tela.avisa(a)))
 
   const conectado = (jogador: string) => pessoas.has(lugares[jogador]?.chave ?? '')
   const mexe = (p: Pessoa, jogador: string) =>
@@ -75,9 +79,15 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   const muda = (r: Extract<ReturnType<typeof aplica>, { ok: true }>) => {
     const outraEtapa = r.partida.turno !== partida?.turno || r.partida.etapa !== partida.etapa
     partida = r.partida
+    if (outraEtapa) sobeAoPalco(r.acontecimentos)
     if (outraEtapa) marcaPrazo(r.acontecimentos)
     grava()
     contaTodas(r.acontecimentos)
+  }
+  const sobeAoPalco = (aconteceu: Acontecimento[]) => {
+    plateia.encerra()
+    emCena = aconteceu.find((a) => a.tipo === 'situacao')?.jogador ?? null
+    if (emCena) plateia.marca(ateACena(aconteceu) + TEMPOS.fecha + TEMPOS.monta)
   }
   const grava = () => {
     try {
@@ -131,6 +141,15 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         const r = aplica(partida, acao, conteudo, conectados())
         return r.ok ? muda(r) : r.motivo
       }
+      case 'grita': {
+        // quem está no palco não vota no próprio show; na tela dividida, aperta quem estiver perto
+        const outro = partida?.ordem.find((id) => id !== emCena && mexe(p, id))
+        if (emCena && outro) plateia.grita(p.id, outro, pedido.qual)
+        return
+      }
+      case 'pular':
+        if (emCena && mexe(p, emCena)) plateia.encerra()
+        return
       case 'reivindicar': {
         const { jogador } = pedido
         if (!partida?.ordem.includes(jogador)) return 'Esse lugar não existe nesta partida.'
@@ -232,10 +251,14 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
 
 /** Quanto a tela leva para contar o que aconteceu: ninguém perde tempo de jogar vendo a animação. */
 function duracao(lista: Acontecimento[]) {
-  const [girou, ordem] = [lista.find((a) => a.tipo === 'girou'), lista.find((a) => a.tipo === 'ordem')]
-  return (
-    (girou ? TEMPOS.giro + girou.valor * TEMPOS.passo : 0) +
-    (ordem ? ordem.ordem.length * TEMPOS.nomeDaOrdem : 0) +
-    (ordem || lista.some((a) => a.tipo === 'dinheiro') ? TEMPOS.cartaz : 0)
-  )
+  const ordem = lista.find((a) => a.tipo === 'ordem')
+  const depois = lista.some((a) => a.tipo === 'situacao')
+    ? TEMPOS.fecha + TEMPOS.monta + TEMPOS.plateia + TEMPOS.resultado + TEMPOS.volta
+    : ordem || lista.some((a) => a.tipo === 'dinheiro') ? TEMPOS.cartaz : 0
+  return ateACena(lista) + (ordem ? ordem.ordem.length * TEMPOS.nomeDaOrdem : 0) + depois
+}
+/** Da roleta até o peão parar. */
+function ateACena(lista: Acontecimento[]) {
+  const girou = lista.find((a) => a.tipo === 'girou')
+  return girou ? TEMPOS.giro + girou.valor * TEMPOS.passo : 0
 }

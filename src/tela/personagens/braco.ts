@@ -40,8 +40,8 @@ function mao(g: Graphics, [x, y]: Ponto, angulo: number, tipo: Mao, pele: string
   if (tipo !== 'aberta') for (const k of tipo === 'punho' ? [-1.7, 0, 1.7] : [-1.6, 0]) risca(g, [em([k, 3.4]), em([k + 0.1, 5.3])], 0.9, escurece(pele, 0.28))
 }
 
-/** Desenha um braço a partir dos ângulos. `borda` é só o fio lilás, que vai atrás de tudo. */
-export function desenhaBraco(g: Graphics, corpo: Corpo, lado: 0 | 1, bra: number, cot: number, tipo: Mao, borda: boolean) {
+/** Desenha um braço a partir dos ângulos e devolve onde ficou a mão. `borda` é só o fio lilás, que vai atrás de tudo. */
+export function desenhaBraco(g: Graphics, corpo: Corpo, lado: 0 | 1, bra: number, cot: number, tipo: Mao, borda: boolean): Ponto {
   const s = lado ? 1 : -1
   const ombro: Ponto = corpo.ombros[lado]
   const v = bra + cot
@@ -53,7 +53,8 @@ export function desenhaBraco(g: Graphics, corpo: Corpo, lado: 0 | 1, bra: number
   if (borda) {
     risca(g, [ombro, cotovelo, pulso], PULSO + 4.6, LILAS)
     risca(g, tecido, grossura + 4.6, LILAS)
-    return mao(g, pulso, s * v, tipo, pele, s, true)
+    mao(g, pulso, s * v, tipo, pele, s, true)
+    return pulso
   }
   const chapa = (p: Ponto[], w: number, cor: string, cap: 'round' | 'butt' = 'round') => {
     risca(g, p, w + 2.9, TINTA, cap)
@@ -71,4 +72,5 @@ export function desenhaBraco(g: Graphics, corpo: Corpo, lado: 0 | 1, bra: number
   risca(g, [alem(-grossura * 0.5), fim], grossura, escurece(manga, 0.28), 'butt')
   risca(g, junto([alem(-grossura * 0.5), fim], 0.75), grossura - 2, manga, 'butt')
   if (barra) risca(g, [alem(-2.6), fim], grossura, barra, 'butt')
+  return pulso
 }

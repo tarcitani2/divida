@@ -1,6 +1,7 @@
 import { TEMPOS } from '../../../contratos/tempos.ts'
 import { el } from '../../nucleo/elementos.ts'
 import { calmo, espera } from '../../nucleo/ritmo.ts'
+import { som } from '../../som/index.ts'
 import { criaRatoDaRoleta } from './rato-da-roleta.ts'
 
 const CORES = ['#f2ae2e', '#e2434b', '#20b39b', '#9a62e0', '#ee8a35', '#3f78b8']
@@ -27,6 +28,18 @@ function desenhaRoda() {
   })
   const pinos = Array.from({ length: 12 }, (_, i) => svg('circle', { cx: Math.sin((i * Math.PI) / 6) * 98, cy: Math.cos((i * Math.PI) / 6) * 98, r: 2.6, class: 'pino' }))
   return svg('g', { class: 'roda' }, svg('circle', { r: 101, class: 'aro' }), ...fatias, ...pinos)
+}
+
+/** Os pinos batendo no ponteiro, cada vez mais devagar. */
+async function estala(ms: number) {
+  const BATIDAS = 22
+  let antes = 0
+  for (let i = 1; i <= BATIDAS; i++) {
+    const agora = ms * (i / BATIDAS) ** 2.2
+    await espera(agora - antes)
+    antes = agora
+    som.toca('roleta-pino', { peso: 1 - i / BATIDAS })
+  }
 }
 
 /** É o próprio botão de jogar. Os valores são de 1 a 6, como em `conteudo/economia.json`. */
@@ -67,7 +80,8 @@ export function criaRoleta(aoGirar: () => void) {
       if (calmo) roda.animate(quadros, { duration: 1, fill: 'forwards' })
       else {
         roda.animate(quadros, { duration: TEMPOS.giro * 0.85, easing: 'cubic-bezier(.15,.6,.15,1)', fill: 'forwards' })
-        await espera(TEMPOS.giro * 0.85)
+        await estala(TEMPOS.giro * 0.85)
+        som.toca('roleta-para')
       }
       miolo.textContent = String(valor)
       if (!calmo) await espera(TEMPOS.giro * 0.15)

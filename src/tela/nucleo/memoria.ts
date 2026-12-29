@@ -1,13 +1,13 @@
 /** O que fica guardado neste aparelho. Sem armazenamento, vale só até fechar. */
 const solto = new Map<string, string>()
-const le = (nome: string) => {
+export const le = (nome: string) => {
   try {
     return localStorage.getItem(nome)
   } catch {
     return solto.get(nome) ?? null
   }
 }
-const grava = (nome: string, valor: string) => {
+export const grava = (nome: string, valor: string) => {
   try {
     localStorage.setItem(nome, valor)
   } catch {

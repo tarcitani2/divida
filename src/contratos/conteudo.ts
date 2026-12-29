@@ -43,17 +43,48 @@ export const Economia = z.object({
 export const Personagem = z.object({ id: z.string(), nome: z.string(), cor: z.string() })
 export type Personagem = z.infer<typeof Personagem>
 
+const Camada = z.object({ peca: z.string(), plano: z.string(), x: z.number(), y: z.number() })
+export const Cenario = z.object({ id: z.string(), camadas: z.array(Camada).min(1) })
+
+/** Um objeto de cena. O que tem `virada` é o que acontece aos 4 segundos. */
+const Objeto = z.object({
+  peca: z.string(),
+  /** outra peça que entra no lugar depois da virada */
+  depois: z.string().optional(),
+  movimento: z.string().optional(),
+  virada: z.boolean().default(false),
+  x: z.number().optional(),
+  y: z.number().optional(),
+  escala: z.number().default(1),
+  /** peças presas a esta, que rodam conforme ela anda */
+  rodas: z.array(z.object({ peca: z.string(), x: z.number(), y: z.number() })).default([]),
+  /** o ator vai dentro, neste ponto do objeto, com as pernas escondidas */
+  leva: z.object({ x: z.number(), y: z.number() }).optional(),
+})
+export type Objeto = z.infer<typeof Objeto>
+
+const Montagem = z.object({
+  cenario: z.string(),
+  objetos: z.array(Objeto),
+  ator: z.object({ antes: z.string(), susto: z.string(), depois: z.string(), x: z.number().default(200) }),
+  som: z.record(z.string(), z.string()).default({}),
+})
+/** A montagem pronta para a tela: o cenário já vem com as camadas. */
+export const Cena = Montagem.omit({ cenario: true }).extend({ cenario: Cenario })
+export type Cena = z.infer<typeof Cena>
+
 export const Situacao = z.object({
   id: z.string(),
   titulo: z.string(),
   fala: z.string(),
   tipo: z.literal('sorte'),
   efeito: z.object({ dinheiro: Reais }),
+  montagem: Montagem,
 })
 
 export interface Conteudo {
   mapa: Mapa
   economia: z.infer<typeof Economia>
   personagens: Personagem[]
-  situacoes: z.infer<typeof Situacao>[]
+  situacoes: (Omit<z.infer<typeof Situacao>, 'montagem'> & { cena: Cena })[]
 }

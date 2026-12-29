@@ -186,3 +186,40 @@ describe('quem some', () => {
     expect(m.gravadas).toHaveLength(1)
   })
 })
+
+describe('plateia', () => {
+  /** Joga até alguém cair numa casa com cena. */
+  const ateACena = () => {
+    const g = comeca()
+    for (let turno = 1; ; turno++) {
+      const { partida, acontecimentos } = g.dono.sala()
+      if (acontecimentos.some((a: any) => a.tipo === 'situacao')) return { ...g, quem: acontecimentos.find((a: any) => a.tipo === 'situacao').jogador }
+      const joga = partida.vez === 'azul' ? g.dono : g.ana
+      joga.pede({ tipo: 'jogar', turno: partida.turno, acao: partida.opcoes.length ? { tipo: 'escolher', opcao: partida.opcoes[0].id } : { tipo: 'girar' } })
+    }
+  }
+  const finais = (g: Gente) => g.recebidos.filter((m) => m.tipo === 'plateia' && m.final)
+
+  test('quem está em cena não vota no próprio show; os outros decidem o final', () => {
+    const { dono, ana, quem } = ateACena()
+    const [ator, publico] = quem === 'azul' ? [dono, ana] : [ana, dono]
+    vi.advanceTimersByTime(2 * TEMPOS.giro + 6 * TEMPOS.passo)
+    const abre = () => vi.advanceTimersByTime(300)
+    for (let i = 0; i < 40 && !finais(ana).length; i++) {
+      ator.pede({ tipo: 'grita', qual: 'ajudar' })
+      publico.pede({ tipo: 'grita', qual: 'zoar' })
+      abre()
+    }
+    expect(finais(ana)).toHaveLength(1)
+    expect(finais(ana)[0]).toMatchObject({ final: 'zoado', ajuda: 0 })
+    expect(finais(dono)).toEqual(finais(ana))
+  })
+  test('só quem está em cena pula', () => {
+    const { dono, ana, quem } = ateACena()
+    const [ator, publico] = quem === 'azul' ? [dono, ana] : [ana, dono]
+    publico.pede({ tipo: 'pular' })
+    expect(finais(ator)).toHaveLength(0)
+    ator.pede({ tipo: 'pular' })
+    expect(finais(ator)).toHaveLength(1)
+  })
+})

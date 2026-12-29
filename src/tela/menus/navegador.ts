@@ -1,3 +1,4 @@
+import type { Plateia } from '../nucleo/conexao.ts'
 import type { Contexto, Tela } from '../nucleo/tela.ts'
 
 /** Único que troca de tela: desmonta a atual e monta a próxima. */
@@ -14,6 +15,9 @@ export function criaNavegador(raiz: HTMLElement, telas: Tela[]) {
       if (raiz.dataset.tela !== id) return // a própria tela mandou para outra
       atual = montada
       raiz.querySelector<HTMLElement>('[autofocus]')?.focus()
+    },
+    plateia(p: Plateia) {
+      if (atual) atual.plateia?.(p)
     },
     atualiza() {
       if (atual) atual.atualiza?.()

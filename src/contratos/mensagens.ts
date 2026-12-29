@@ -4,7 +4,7 @@ import { Turma } from './turma.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 3
+export const PROTOCOLO = 4
 
 const Id = z.string().max(40)
 const Nome = z.string().trim().min(1).max(24)
@@ -18,6 +18,9 @@ export const Pedido = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('soltar'), personagem: Id }),
   z.object({ tipo: z.literal('jogar'), turno: z.int(), acao: Acao }),
   z.object({ tipo: z.literal('reivindicar'), jogador: Id }),
+  // plateia: muda o show, nunca o resultado
+  z.object({ tipo: z.literal('grita'), qual: z.enum(['zoar', 'ajudar']) }),
+  z.object({ tipo: z.literal('pular') }),
   // daqui para baixo, só o dono da sala
   z.object({ tipo: z.literal('abrir'), nome: Nome, senha: Senha }),
   z.object({ tipo: z.literal('fechar') }),
@@ -80,6 +83,18 @@ export const Aviso = z.discriminatedUnion('tipo', [
     prazo: z.number().nullable(),
     partida: Visao.nullable(),
     acontecimentos: z.array(Acontecimento),
+  }),
+  z.object({
+    tipo: z.literal('plateia'),
+    zoeira: z.int(),
+    ajuda: z.int(),
+    /** de quem foi o último toque, para o assento certo se mexer */
+    jogador: Id.nullable(),
+    qual: z.enum(['zoar', 'ajudar']).nullable(),
+    /** nulo enquanto ainda dá para apertar */
+    final: z.enum(['neutro', 'zoado', 'ajudado']).nullable(),
+    /** acabou antes da hora: a tela vai direto para o resultado */
+    pulou: z.boolean(),
   }),
   z.object({ tipo: z.literal('recusa'), motivo: z.string() }),
 ])

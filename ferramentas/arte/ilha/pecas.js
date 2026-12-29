@@ -130,4 +130,6 @@ export const corpo = (id, cor, cara) =>
     BOCA[cara](g)
   }, { sombra: 0.5 })
 /** O que o esqueleto precisa saber para pôr os braços. Medidas em unidades do esqueleto. */
-export const medidasDoCorpo = (cor) => ({ escala: UNIDADE, ombros: [[-8.5 * UNIDADE, -29 * UNIDADE], [8.5 * UNIDADE, -29 * UNIDADE]], manga: noite(tom(cor, -0.12)), pele: PELE, cobre: 1.6, grossura: 9.4, busto: 0.68 })
+const MARCAS = { azul: ['bone'], vermelho: [], verde: ['moicano'], amarelo: ['palha'], roxo: ['cartola'], laranja: ['coque'], rosa: ['laco'], ciano: ['fone'], marrom: ['gorro'], cinza: ['fios'], lima: ['coroa'], vinho: [] }
+const nuca = (id) => ({ a: 17, b: 19, cachos: id === 'vermelho' ? 9 : 0, fundo: id === 'vermelho' ? 0.24 : 0, marcas: MARCAS[id] })
+export const medidasDoCorpo = (id, cor) => ({ nuca: nuca(id), escala: UNIDADE, ombros: [[-8.5 * UNIDADE, -29 * UNIDADE], [8.5 * UNIDADE, -29 * UNIDADE]], manga: noite(tom(cor, -0.12)), pele: PELE, cobre: 1.6, grossura: 9.4, busto: 0.68 })

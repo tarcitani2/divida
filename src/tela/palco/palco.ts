@@ -1,0 +1,218 @@
+import { Container, Graphics, Sprite, Text, type Application, type Texture } from 'pixi.js'
+import type { Acontecimento } from '../../contratos/partida.ts'
+import type { Cara } from '../../contratos/turma.ts'
+import { TEMPOS } from '../../contratos/tempos.ts'
+import { calmo } from '../nucleo/ritmo.ts'
+import { comSinal } from '../nucleo/texto.ts'
+import { criaBoneco } from '../personagens/boneco.ts'
+import { reacao } from '../personagens/jeitos.ts'
+import type { NomeDaPose } from '../personagens/poses/index.ts'
+import { som } from '../som/index.ts'
+import type { Humor } from './assento.ts'
+import { criaBaloes } from './baloes.ts'
+import { montaCenario } from './cenario.ts'
+import { criaCortina } from './cortina.ts'
+import { criaEquipe } from './equipe.ts'
+import { criaFinal, type Final } from './finais.ts'
+import { montaObjetos } from './objetos.ts'
+import { criaPlateia } from './plateia.ts'
+
+type Situacao = Extract<Acontecimento, { tipo: 'situacao' }>
+const s = (ms: number) => ms / 1000
+const [MONTA, VIRADA, FIM] = [s(TEMPOS.monta), s(TEMPOS.plateia), s(TEMPOS.plateia + TEMPOS.resultado)]
+/** Escala do palco sobre 480 de altura: sobra o fosso da plateia. */
+const PALCO = 0.87
+const [CHAO, PES, TAMANHO] = [466, 405, 1.6]
+/** Se o final não chegar do servidor, a cena não espera para sempre. */
+const PACIENCIA = 3
+
+interface Opcoes {
+  app: Application
+  /** onde entram os balões */
+  camada: HTMLElement
+  peca: (id: string) => Texture
+  textura: (id: string, cara: Cara) => Texture
+  cor: (id: string) => string
+  jogadores: string[]
+  situacao: Situacao
+  semente: number
+  /** o pano fechou: o mapa atrás pode sumir ou voltar */
+  aoCobrir(coberto: boolean): void
+  /** a plateia já pode apertar */
+  aoComecar(): void
+  aoVirar(): void
+}
+
+/** Uma cena inteira, do fechar ao abrir da cortina. Feita e desfeita a cada situação. */
+export function abrePalco({ app, camada, peca, textura, cor, jogadores, situacao, semente, aoCobrir, aoComecar, aoVirar }: Opcoes) {
+  const { cena, jogador, valor } = situacao
+  const raiz = new Container()
+  const fosso = new Graphics()
+  const miolo = new Container()
+  const corte = new Graphics()
+  const cortina = criaCortina(peca)
+  const plateia = criaPlateia(jogadores, jogador)
+  const baloes = criaBaloes(semente, cor)
+  miolo.mask = corte
+  raiz.addChild(fosso, miolo, corte, cortina.raiz, plateia.raiz)
+  app.stage.addChild(raiz)
+  camada.append(baloes.raiz)
+
+  const z = (app.screen.height / 480) * PALCO
+  const [esquerda, direita] = [200 - app.screen.width / 2 / z, 200 + app.screen.width / 2 / z]
+  miolo.scale.set(z)
+  miolo.position.set(app.screen.width / 2 - 200 * z, 0)
+
+  const cenario = montaCenario(cena, peca, esquerda, direita)
+  const objetos = montaObjetos(cena.objetos, peca)
+  const equipe = criaEquipe(semente, esquerda, direita)
+  const ator = criaBoneco(jogador, textura)
+  ator.raiz.scale.set(TAMANHO)
+  ator.senta(objetos.leva)
+  const placa = criaPlaca(peca, situacao)
+  miolo.addChild(cenario.raiz, objetos.atras, ator.raiz, objetos.frente, equipe.raiz, placa)
+
+  let t = -MONTA - s(TEMPOS.fecha)
+  let final: Final | null = null
+  let fim: ReturnType<typeof criaFinal> | undefined
+  let coberto = false
+  let falou = false
+  let acabou = () => {}
+  const pronta = new Promise<void>((ok) => (acabou = ok))
+
+  const cobre = (sim: boolean) => {
+    if (sim !== coberto) {
+      aoCobrir(sim)
+      som.abafa(sim)
+    }
+    coberto = sim
+    miolo.visible = fosso.visible = plateia.raiz.visible = sim
+  }
+  const pose = (): [NomeDaPose, Cara?] => {
+    if (t < 1.1) return ['parado']
+    if (t < 2.4) return [cena.ator.antes as NomeDaPose]
+    if (t < VIRADA) return [cena.ator.susto as NomeDaPose, 'oh']
+    if (final === 'zoado') return [valor < 0 ? 'desespero' : 'ombros']
+    if (final === 'ajudado') return [reacao(jogador, 1)]
+    return [cena.ator.depois as NomeDaPose]
+  }
+  const humor = (): Humor => (t < 0 ? 'papo' : t < 2.2 ? 'atento' : t < VIRADA ? 'tenso' : final ?? 'neutro')
+
+  const vira = () => {
+    aoVirar()
+    som.abreEspaco(8, 0.6)
+    som.toca(cena.som.virada ?? 'pancada-mole', { peso: Math.min(1, Math.abs(valor) / 1000) })
+    ator.pancada(valor < 0 ? 3 : -2)
+    const maos = plateia.publico.map((a) => ({ x: (a.em.x + a.mao().x * plateia.escala() - miolo.x) / z, y: CHAO + 20 }))
+    fim = criaFinal(final!, peca, { x: ator.raiz.x, y: ator.raiz.y }, maos, esquerda, direita)
+    miolo.addChildAt(fim.raiz, miolo.getChildIndex(placa))
+  }
+
+  /** O que se ouve em cada momento, uma vez só. */
+  const trilha: [quando: number, evento: () => string][] = [
+    [-MONTA - s(TEMPOS.fecha), () => 'cortina-fecha'],
+    [-MONTA + 0.25, () => 'cortina-abre'],
+    [-1.1, () => 'voo-sobe'],
+    [-0.4, () => 'corda-range'],
+    [0.5, () => 'pancada-mole'],
+    [0.7, () => 'rato-tonto'],
+    [2.5, () => 'plateia-ooh'],
+    [VIRADA + 0.25, () => (valor < 0 ? 'dinheiro-perde' : valor >= 800 ? 'dinheiro-muito' : 'dinheiro-pouco')],
+    [VIRADA + 0.55, () => ({ zoado: 'plateia-riso', ajudado: 'plateia-palmas', neutro: 'grilo' })[final ?? 'neutro']],
+    [VIRADA + 0.6, () => ({ zoado: 'tomate', ajudado: 'confete', neutro: 'grilo' })[final ?? 'neutro']],
+    [FIM, () => 'cortina-fecha'],
+  ]
+  const quadro = ({ deltaMS }: { deltaMS: number }) => {
+    const dt = Math.min(0.05, deltaMS / 1000)
+    const antes = t
+    t += dt
+    // o final vem do servidor: sem ele, segura a respiração um pouco
+    if (t >= VIRADA && !final) {
+      if (t < VIRADA + PACIENCIA) t = Math.min(t, antes < VIRADA ? VIRADA - 0.001 : antes)
+      else final = 'neutro'
+    }
+    while (trilha[0] && t >= trilha[0][0]) {
+      const [quando, evento] = trilha.shift()!
+      if (t - quando < 0.3) som.toca(evento()) // pulou: o que ficou para trás não toca
+    }
+    const { width: w, height: h } = app.screen
+    const chao = CHAO * z
+    const k = t - VIRADA
+    if (antes < 0 && t >= 0 && !final) aoComecar()
+    if (antes < VIRADA && t >= VIRADA) vira()
+    const vibra = k > 0 && !calmo ? Math.sin(k * 26) * Math.exp(-k * 3.4) : 0
+    const falta = calmo ? 0 : 1 - suave((t + MONTA) / (MONTA - 0.25))
+
+    // cortina: fecha sobre o mapa, abre no palco e, no fim, o contrário
+    const saida = t - FIM
+    const aberta = t < -MONTA ? 1 - suave((t + MONTA + s(TEMPOS.fecha)) / s(TEMPOS.fecha)) : saida < 0 ? suave((t + MONTA - 0.3) / 1.1) : saida < s(TEMPOS.volta) / 2 ? 1 - suave(saida / (s(TEMPOS.volta) / 2)) : suave((saida * 1000) / (TEMPOS.volta / 2) - 1)
+    cobre(t >= -MONTA && saida < s(TEMPOS.volta) / 2)
+    // sobre o mapa, a cortina vai até embaixo; no palco, para nas tábuas
+    cortina.atualiza(aberta, t, w, coberto ? chao : h, coberto ? 58 * z * 0.6 : 0)
+    cortina.raiz.alpha = 1
+
+    if (coberto) {
+      fosso.clear().rect(0, chao, w, h - chao).fill(0x120c2e)
+      corte.clear().rect(0, 0, w, chao).fill(0)
+      cenario.atualiza(t, falta, vibra)
+      const [qual, cara] = pose()
+      ator.faz(qual, cara)
+      ator.atualiza(dt)
+      const mao = ator.mao()
+      const onde = objetos.atualiza(t, Math.min(1, Math.max(0, t / VIRADA)), falta, vibra, { x: ator.raiz.x + mao.x * TAMANHO, y: ator.raiz.y + mao.y * TAMANHO }, esquerda, direita, k > 0)
+      ator.raiz.position.set(onde ? onde.x : cena.ator.x, onde ? onde.y : PES)
+      equipe.atualiza(t, dt, final !== 'neutro')
+      fim?.atualiza(k)
+      placa.visible = k > 0
+      if (k > 0) placa.scale.set(calmo ? 1 : 1 + Math.exp(-k * 5) * Math.sin(k * 16) * 0.3)
+      plateia.atualiza(t, dt, humor(), w, h, miolo.x + ator.raiz.x * z)
+      if (saida < -0.6) baloes.atualiza(t, humor(), plateia.publico, plateia.escala(), w)
+      if (k > 0.9 && !falou) {
+        falou = true
+        baloes.ultima(situacao.fala, plateia.publico, plateia.escala(), w)
+      }
+    }
+    if (saida >= s(TEMPOS.volta)) acabou()
+  }
+  app.ticker.add(quadro)
+
+  return {
+    pronta,
+    toque: plateia.toque,
+    /** O servidor decidiu. Se veio antes da hora, alguém pulou: vai direto para a virada. */
+    decide(f: Final, pulou: boolean) {
+      final ??= f
+      if (pulou && t < VIRADA) t = Math.max(-MONTA + 0.01, VIRADA - 0.02)
+    },
+    /** Segundo "Pular": já se viu o resultado. */
+    encerra() {
+      if (t > VIRADA && t < FIM) t = FIM
+    },
+    desmonta() {
+      app.ticker.remove(quadro)
+      baloes.desmonta()
+      equipe.desmonta()
+      raiz.destroy({ children: true })
+      if (coberto) aoCobrir(false)
+      som.abafa(false)
+      acabou()
+    },
+  }
+}
+
+const suave = (v: number) => {
+  const k = Math.max(0, Math.min(1, v))
+  return k * k * (3 - 2 * k)
+}
+
+function criaPlaca(peca: (id: string) => Texture, { titulo, valor }: Situacao) {
+  const raiz = new Container({ x: 200, y: 102 })
+  const texto = (t: string, y: number, fill: number) => {
+    const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 21, fill } })
+    e.anchor.set(0.5)
+    e.position.set(4, y)
+    return e
+  }
+  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -11, 0x1c1440), texto(comSinal(valor), 12, valor < 0 ? 0xc4303a : 0x1f6d4a))
+  return raiz
+}

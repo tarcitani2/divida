@@ -2,6 +2,17 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.5.0 (29/12/2026)
+
+**Novo**
+- Casa de Sorte agora é teatro: cortina, cenário e três ratos montando tudo com a competência de sempre.
+- Quem não está em cena pode zoar ou ajudar por 4 segundos. Não muda um centavo do resultado, só a dignidade.
+- Tomate para quem perde, confete para quem é querido, grilo para quem não interessa a ninguém.
+- O jogo faz barulho. Está tudo gravado em estúdio nenhum: o computador inventa na hora.
+
+**Melhorou**
+- Dá para pular a cena com S. A dívida você não pula.
+
 ## 0.4.0 (29/12/2026)
 
 **Novo**

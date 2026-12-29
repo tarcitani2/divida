@@ -31,6 +31,8 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
   let pose: NomeDaPose = inicial
   let fase = 0
   let caraFixa: Cara | undefined
+  let sentado = false
+  let mao = { x: 0, y: 0 }
   const primeira = poses[pose](0)
   const braco = [0, 1].map((i) => ({ bra: mola(18, 0.42, primeira.bra[i]), cot: mola(20, 0.4, primeira.cot[i]) }))
   const tomba = mola(14, 0.4)
@@ -50,6 +52,8 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
         const h = -y / ALTURA
         // passada: um pé de cada vez sai do chão
         if (passo !== undefined && h < 0.2) y -= Math.max(0, Math.sin(passo) * (c < COLUNAS / 2 ? 1 : -1)) * 6
+        // sentado: as pernas somem atrás do que ele ocupa
+        if (sentado) y = Math.min(y, -QUADRIL * ALTURA)
         positions[i++] = x * sx + dobra * entorta(h)
         positions[i++] = y * sy
       }
@@ -66,6 +70,9 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
       pose = nova
       caraFixa = cara
     },
+    senta: (sim: boolean) => void (sentado = sim),
+    /** Onde está a mão da frente, na medida do boneco. */
+    mao: () => mao,
     /** Tranco: amassa e treme. Positivo achata. */
     pancada: (forca: number) => altura.empurra(-forca),
     atualiza(segundos: number) {
@@ -78,7 +85,7 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
       const dobra = curva.vai(alvo.curva ?? 0, segundos)
       deforma(sy, dobra, alvo.passo)
       raiz.rotation = alvo.deitado ? 1.5 : tomba.vai(alvo.tomba ?? 0, segundos) * 0.7
-      raiz.pivot.y = pulo.vai(alvo.pulo ?? 0, segundos)
+      raiz.pivot.y = pulo.vai(sentado ? 0 : (alvo.pulo ?? 0), segundos)
       atras.clear()
       frente.clear()
       // os ombros acompanham o tronco
@@ -87,7 +94,8 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
       const angulos = braco.map((b, i) => [b.bra.vai(alvo.bra[i]!, segundos), b.cot.vai(alvo.cot[i]!, segundos)] as const)
       const desenha = (g: Graphics, i: 0 | 1, borda: boolean) => desenhaBraco(g, corpo, i, ...angulos[i]!, alvo.mao?.[i] ?? 'punho', borda)
       desenha(atras, 0, true)
-      desenha(atras, 1, true)
+      const [x, y] = desenha(atras, 1, true)
+      mao = { x: x + ombro, y }
       desenha(alvo.frente ? frente : atras, 1, false)
       desenha(frente, 0, false)
     },

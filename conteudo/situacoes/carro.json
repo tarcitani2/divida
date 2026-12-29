@@ -16,7 +16,25 @@
         "peca": "carro",
         "depois": "carro-batido",
         "movimento": "entra-esquerda",
-        "virada": true
+        "x": 238,
+        "y": 404,
+        "leva": {
+          "x": -14,
+          "y": -2
+        },
+        "virada": true,
+        "rodas": [
+          {
+            "peca": "roda",
+            "x": -60,
+            "y": 2
+          },
+          {
+            "peca": "roda",
+            "x": 58,
+            "y": 2
+          }
+        ]
       }
     ],
     "ator": {

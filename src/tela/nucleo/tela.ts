@@ -1,5 +1,5 @@
 import type { Pedido } from '../../contratos/mensagens.ts'
-import type { BemVindo, Sala } from './conexao.ts'
+import type { BemVindo, Plateia, Sala } from './conexao.ts'
 
 export interface Contexto {
   jogo: BemVindo
@@ -22,5 +22,5 @@ export interface Contexto {
 /** Contrato de uma tela: monta e, a cada notícia do servidor, atualiza. */
 export interface Tela {
   id: string
-  monta(raiz: HTMLElement, ctx: Contexto): { atualiza?(): void; desmonta?(): void } | void
+  monta(raiz: HTMLElement, ctx: Contexto): { atualiza?(): void; plateia?(p: Plateia): void; desmonta?(): void } | void
 }

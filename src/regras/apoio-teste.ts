@@ -4,7 +4,8 @@ import economia from '../../conteudo/economia.json' with { type: 'json' }
 import mapa from '../../conteudo/mapa.json' with { type: 'json' }
 import personagens from '../../conteudo/personagens.json' with { type: 'json' }
 
-const situacao = (id: string, dinheiro: number) => ({ id, titulo: id, fala: '', tipo: 'sorte' as const, efeito: { dinheiro } })
+const cena = { cenario: { id: 'x', camadas: [{ peca: 'x', plano: 'fundo', x: 0, y: 0 }] }, objetos: [], ator: { antes: 'parado', susto: 'desespero', depois: 'murcho', x: 200 }, som: {} }
+const situacao = (id: string, dinheiro: number) => ({ id, titulo: id, fala: '', tipo: 'sorte' as const, efeito: { dinheiro }, cena })
 
 export const conteudo: Conteudo = {
   mapa: Mapa.parse(mapa),

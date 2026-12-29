@@ -11,7 +11,7 @@ Ficam em `src/tela/palco/movimentos/`, um por arquivo.
 | `cresce` | Aparece do nada com elástico | Sim, balões |
 | `treme` | Vibra e volta | Sim, em toda pancada |
 | `quica` | Bate no chão e perde força | Sim, moeda |
-| `caca-niquel` | Gira textos numa placa e para num | Sim, profissão |
+| `caca-niquel` | Gira textos numa placa e para num; entra na Fase 7 | Sim, profissão |
 | `pendurado` | Desce em cordas e balança | Sim, placa e nuvens |
 | `sobe-do-chao` | Brota pelo alçapão | Sim, pódio |
 | `desmonta` | Peças caem uma a uma | Não |
@@ -23,10 +23,10 @@ Ficam em `src/tela/palco/movimentos/`, um por arquivo.
 ## Contrato
 
 ```ts
-// p vai de 0 a 1 dentro do trecho; tranco é a energia da última pancada
-export const caiDoAlto: Movimento = (peca, p, { chao, tranco }) => ({ x, y, giro, sx, sy })
+// p vai de 0 a 1 até a virada e fica em 1; tranco é a energia da última pancada
+export const caiDoAlto: Movimento = (p, { x, y, tranco, t }) => ({ x, y, giro, sx, sy })
 ```
 
 - Movimento não desenha e não conhece a situação: devolve posição e deformação.
-- Pancada sempre avisa o som: `ctx.som('pancada', { peso: peca.peso })`.
+- O som da virada vem do campo `som.virada` da situação.
 - Precisou de um novo? Pergunte se três outras situações usariam. Se não, resolva dentro da cena.
