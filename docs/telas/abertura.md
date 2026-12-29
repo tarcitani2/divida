@@ -1,7 +1,7 @@
 # Abertura
 
 Duas vinhetas em silhueta, com os mesmos ratos e o mesmo motor dos loadings. Depois entra a tela de título.
-Referência funcionando: `turma/referencia/tudo-junto/loading/abertura/`.
+Código: `src/tela/loading/abertura/`, com o interruptor em `src/tela/loading/interruptor.ts`.
 
 | Vinheta | Dura | Piada |
 |---|---|---|

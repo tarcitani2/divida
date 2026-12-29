@@ -14,7 +14,7 @@ export function criaPausa(ctx: Contexto) {
       'div',
       { className: 'botoes' },
       el('button', { textContent: 'Continuar', autofocus: true, onclick: () => janela.close() }),
-      el('button', { textContent: ctx.jogo.dono ? 'Voltar ao título' : 'Sair da sala', onclick: () => (janela.close(), ctx.sai()) }),
+      el('button', { textContent: ctx.jogo.dono ? 'Voltar ao menu' : 'Sair da sala', onclick: () => (janela.close(), ctx.sai()) }),
     ),
     chamada,
     el('h3', { textContent: 'O que aconteceu' }),

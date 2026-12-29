@@ -35,7 +35,7 @@ Só o que foi decidido. Uma linha cada. Mudou? Edite a linha e a data.
 | D29 | 28/12/2026 | Final com suspense: 3º, 2º e por último o vencedor, com provocação e festa dos ratos | G |
 | D30 | 28/12/2026 | A parte sonora é prioridade e tem documentação própria | G |
 | D31 | 28/12/2026 | Abertura só em branco e preto; teclas dos ratos sem texto | G |
-| D32 | 28/12/2026 | Fundo do menu: drone em 360 graus sobre a ilha, sem personagens. Refazer com o mapa final só perto do lançamento | G |
+| D32 | 29/12/2026 | Fundo do menu: drone em 360 graus sobre a ilha, sem personagens. Usa as peças do próprio mapa e se atualiza com ele | G |
 | D33 | 28/12/2026 | Cursor do menu é uma seta em forma de focinho de rato, toda branca | G |
 | D34 | 28/12/2026 | Submenus seguem a mesma estética do menu | G |
 | D35 | 28/12/2026 | Com três jogadores no fim da trilha, a maioria pode votar para encerrar a partida | G |

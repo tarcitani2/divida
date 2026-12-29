@@ -17,7 +17,6 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 | Vozes dos amigos | Murmúrio genérico | Cada um grava 10 sons no celular |
 | Começo com som liberado | Interruptor de luz antes da abertura | Ver `docs/som/tecnica.md` |
 | Pular o final no online | Só se todos apertarem | Igual |
-| Empate no pódio | Sem regra visual | Dois no mesmo degrau |
 | Juros do empréstimo | 20%, cobrados uma vez, na hora do empréstimo | Igual, para a dívida não virar bola de neve |
 | Bônus de chegada | 1º R$ 1.000, 2º R$ 600, 3º R$ 300 | Calibrar com partidas simuladas |
 | Animação do sorteio da ordem | Lista simples, aparecendo um nome por vez | Definir com os menus |

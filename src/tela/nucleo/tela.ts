@@ -17,10 +17,16 @@ export interface Contexto {
   apresenta(apelido: string, senha: string): void
   /** sai da sala. O dono fecha a dele. */
   sai(): void
+  /** toca as vinhetas de novo */
+  abertura(): Promise<void>
+  /** reaplica letra e formato de tela */
+  formata(): void
 }
 
 /** Contrato de uma tela: monta e, a cada notícia do servidor, atualiza. */
 export interface Tela {
   id: string
+  /** mostra um loading ao entrar */
+  loading?: boolean
   monta(raiz: HTMLElement, ctx: Contexto): { atualiza?(): void; plateia?(p: Plateia): void; desmonta?(): void } | void
 }

@@ -1,0 +1,9 @@
+{
+  "terceiro": ["Bronze combina comigo.", "Deixei vocês ganharem.", "Pódio é pódio."],
+  "segundo": ["Tudo bem aí embaixo?", "Foi por pouco!", "Quase, quase."],
+  "primeiro": ["Quem paga a pizza?", "Aprende, turma.", "Autógrafo é depois.", "Alguém anota isso."],
+  "engano": ["EU SABIA! Eu s… ué?", "É MEU! É m… hein?"],
+  "terceiroParaSegundo": ["Desce daí, segundo!", "Vice é o pior lugar."],
+  "segundoReclama": ["A roleta tava viciada.", "Ano que vem é meu.", "Contaram errado."],
+  "resto": ["Quero recontagem!", "Cadê o VAR?", "Comprado!", "Foi sorte.", "Marmelada!", "Nem queria mesmo.", "Eu tava aquecendo.", "Me empresta R$ 50?"]
+}

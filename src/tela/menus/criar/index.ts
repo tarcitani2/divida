@@ -1,6 +1,7 @@
 import { el } from '../../nucleo/elementos.ts'
 import { meuApelido } from '../../nucleo/memoria.ts'
 import type { Tela } from '../../nucleo/tela.ts'
+import { botao, titulo, volta } from '../pecas/botao.ts'
 import { campo } from '../pecas/campo.ts'
 
 export const tela: Tela = {
@@ -13,7 +14,7 @@ export const tela: Tela = {
     const continua = campo('Continuar a partida salva', { type: 'checkbox', checked: true })
     const salva = partida && partida.etapa !== 'fim'
     raiz.append(
-      el('h1', { textContent: 'Criar sala' }),
+      titulo('Criar sala'),
       el(
         'form',
         {
@@ -32,7 +33,7 @@ export const tela: Tela = {
         el('p', { textContent: 'Sem senha, só dá para jogar na mesma rede. Para mandar o link pela internet, escolha uma.' }),
         ...(salva ? [continua.raiz] : []),
         el('p', { textContent: 'Na primeira vez, o Windows pergunta se o jogo pode usar a rede. Permita, senão ninguém consegue entrar.' }),
-        el('div', { className: 'botoes' }, el('button', { textContent: 'Abrir a sala' }), el('button', { type: 'button', textContent: 'Voltar', onclick: () => ctx.navega('titulo') })),
+        el('div', { className: 'pe' }, botao('Abrir a sala', () => {}, { type: 'submit' }), volta(() => ctx.navega('principal'))),
       ),
     )
   },

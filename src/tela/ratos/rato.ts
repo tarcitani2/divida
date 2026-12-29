@@ -61,13 +61,14 @@ export function criaRato(tipo: TipoDeRato) {
     return p
   }
 
-  function figura(p: Alvo, folga: number, t: number): Caminhos {
+  function figura(p: Alvo, folga: number, t: number, { gordo = 0, marreta }: Ajuste): Caminhos {
+    const incha = T.quadril * gordo * 4
     const corpo = new Path2D()
     const roupa = new Path2D()
     const dentes = new Path2D()
-    const H: Ponto = [p.hx, p.hy]
-    const C: Ponto = [p.cx, p.cy]
-    const D: Ponto = [p.nx, p.ny]
+    const H: Ponto = [p.hx, p.hy - incha]
+    const C: Ponto = [p.cx, p.cy - incha * 1.45]
+    const D: Ponto = [p.nx, p.ny - incha * 1.72]
     // rabo: onda que corre até a ponta e é arrastada pela velocidade
     const rabo = Array.from({ length: 10 }, (_, j): Ponto => {
       const k = j / 9
@@ -81,7 +82,7 @@ export function criaRato(tipo: TipoDeRato) {
       tubo(corpo, [[x - 2.6 * Math.cos(r), y - 1.9 - 2.6 * Math.sin(r)], [x + 7.4 * Math.cos(r), y - 1.7 + 7.4 * Math.sin(r)]], [2.1, 1.7], folga, 2)
     }
     // tronco inteiro numa coluna só: quadril, peito e cabeça
-    tubo(corpo, [H, C, D], [T.quadril, T.peito, T.cabeca], folga, 7)
+    tubo(corpo, [H, C, D], [T.quadril + incha, T.peito + incha * 0.12, T.cabeca], folga, 7)
     const [ca, sa] = [Math.cos(p.a), Math.sin(p.a)]
     const naCara = (l: number, h: number): Ponto => [D[0] + ca * l - sa * h, D[1] + sa * l + ca * h]
     const mole = limita((anguloAntes - p.a) * 20 - vel.y * 0.012, -6, 6)
@@ -105,15 +106,24 @@ export function criaRato(tipo: TipoDeRato) {
       tubo(corpo, [b, [b[0] + Math.cos(a) * l, b[1] + Math.sin(a) * l], [b[0] + Math.cos(a + p.e * 0.25) * l * 1.75, b[1] + Math.sin(a + p.e * 0.25) * l * 1.75]], [2.8, T.orelha[0] * z * 0.86, T.orelha[0] * z * 0.5], folga, 5)
     }
     // braços de borracha: esticam o quanto precisar
-    ;([[p.m1x, p.m1y], [p.m2x, p.m2y]] as Ponto[]).forEach((m, j) => {
+    ;([[p.m1x, p.m1y], [p.m2x, p.m2y]] as Ponto[]).forEach((alvo, j) => {
       const z = j ? -1 : 1
-      const q: Ponto = [C[0] + z * T.peito * 0.42, C[1] + 1]
+      // barrigão: as mãos ficam abanando do lado
+      const w0 = Math.min(1, incha / 12)
+      const m: Ponto = [alvo[0] + (z * (T.quadril + incha + 7) - alvo[0]) * w0, alvo[1] + (H[1] - (T.quadril + incha) * 0.5 + z * Math.sin(t * 19) * 4 - alvo[1]) * w0]
+      const q: Ponto = [C[0] + z * (T.peito * 0.42 + (incha > 3 ? incha * 0.4 : 0)), C[1] + 1 + (incha > 3 ? incha * 0.3 : 0)]
       const d = dobra(q, m, m[1] < q[1] ? -z : z, 19)
       const w = T.braco * limita(17 / (Math.hypot(m[0] - q[0], m[1] - q[1]) || 1), 0.72, 1.15)
       tubo(corpo, [q, d, m], [w * 1.35, w, w * 0.85], folga, 5)
       const a = Math.atan2(m[1] - d[1], m[0] - d[0])
       circulo(corpo, m, 2.5 + folga)
       for (const f of [-0.75, 0, 0.75]) tubo(corpo, [m, [m[0] + Math.cos(a + f) * 4.8, m[1] + Math.sin(a + f) * 4.8]], [1.2, 0.95], folga, 1)
+      if (marreta && !j) {
+        const b = Math.atan2(m[1] - C[1], m[0] - C[0])
+        const em = (l: number, h: number): Ponto => [m[0] + Math.cos(b) * l - Math.sin(b) * h, m[1] + Math.sin(b) * l + Math.cos(b) * h]
+        poligono(corpo, [em(-6, -1.4 - folga), em(18, -1.4 - folga), em(18, 1.4 + folga), em(-6, 1.4 + folga)])
+        poligono(corpo, [em(15 - folga, -9 - folga), em(25 + folga, -9 - folga), em(25 + folga, 9 + folga), em(15 - folga, 9 + folga)])
+      }
     })
     veste(roupa, p, folga, t, H, C, naCara)
     return { corpo, roupa, dentes, olho: naCara(4, -3.4), nariz }
@@ -143,9 +153,10 @@ export function criaRato(tipo: TipoDeRato) {
   }
 
   return {
-    /** `silhueta` = [cor, cor do vão entre figuras]. `t` em segundos; `dt` desde o último quadro. */
-    desenha(g: CanvasRenderingContext2D, x: number, y: number, escala: number, qual: PoseDoRato, t: number, dt: number, { lado = 1, silhueta, ajuste = {} }: { lado?: 1 | -1; silhueta?: [string, string]; ajuste?: Ajuste } = {}) {
-      const p = anima(x, y, escala, qual, t, dt, lado, ajuste)
+    /** `mundo` é onde ele está de verdade, se quem chama girou ou moveu o papel: a velocidade sai daí.
+     *  `silhueta` = [cor, cor do vão entre figuras]. `t` em segundos; `dt` desde o último quadro. */
+    desenha(g: CanvasRenderingContext2D, x: number, y: number, escala: number, qual: PoseDoRato, t: number, dt: number, { lado = 1, silhueta, ajuste = {}, mundo = [x, y] }: { lado?: 1 | -1; silhueta?: [string, string]; ajuste?: Ajuste; mundo?: Ponto } = {}) {
+      const p = anima(...mundo, escala, qual, t, dt, lado, ajuste)
       const noAr = qual === 'voa' || qual === 'pula'
       g.save()
       g.translate(x, y)
@@ -164,7 +175,7 @@ export function criaRato(tipo: TipoDeRato) {
       g.rotate(-a)
       g.scale(sy ** -0.52, sy)
       if (noAr) g.translate(0, 25)
-      const [borda, cheia] = [figura(p, silhueta ? 2.2 : 1.7, t), figura(p, 0, t)]
+      const [borda, cheia] = [figura(p, silhueta ? 2.2 : 1.7, t, ajuste), figura(p, 0, t, ajuste)]
       anguloAntes = p.a
       const pinta = (cor: string, ...lista: Path2D[]) => {
         g.fillStyle = cor

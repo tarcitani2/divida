@@ -21,6 +21,9 @@ export interface Ajuste {
   f?: number
   mx?: number
   my?: number
+  /** 0 a 1: barriga que incha */
+  gordo?: number
+  marreta?: boolean
 }
 type PoseDeRato = (t: number, d: number, o: Ajuste) => Alvo
 

@@ -149,7 +149,7 @@ describe('partida', () => {
 })
 
 describe('quem some', () => {
-  const ORDEM_NA_TELA = 2 * TEMPOS.nomeDaOrdem + TEMPOS.cartaz
+  const ORDEM_NA_TELA = TEMPOS.loading + 2 * TEMPOS.nomeDaOrdem + TEMPOS.cartaz
   const some = (g: { daVez: Gente; fora: Gente }) => g.fora.sala()
   test('45 segundos sem agir: o jogo joga e conta que foi ele', () => {
     const g = comeca()

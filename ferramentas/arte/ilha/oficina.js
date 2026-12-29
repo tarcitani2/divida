@@ -1,5 +1,5 @@
 // Pinta tudo e devolve imagens e medidas. Quem grava os arquivos é ferramentas/arte/pinta-ilha.cjs.
-import { AREA, pintaChao } from './chao.js'
+import { pintaChao, pintaPlanta } from './chao.js'
 import { espalha } from './enfeites.js'
 import { paraTela, trilha } from './forma.js'
 import { CARAS, corpo, medidasDoCorpo, pintaCasa, placa, vaoDaPassarela } from './pecas.js'
@@ -87,8 +87,11 @@ window.pinta = async (mapa, catalogo, personagens) => {
     const [x, y] = paraTela(...c)
     return { x, y, ordem: c[1], alta: c[2] > 3 }
   }
+  const chao = pintaChao(trechos, mapa, ESCALA_DO_CHAO)
+  const planta = pintaPlanta(trechos, mapa, LADO)
   return {
-    chao: pintaChao(trechos, mapa, ESCALA_DO_CHAO).map((c) => c.toDataURL('image/webp', 0.86)),
+    chao: chao.partes.map((c) => c.toDataURL('image/webp', 0.86)),
+    planta: planta.inteiro.toDataURL('image/webp', 0.84),
     folhas: {
       ...empacotaEmPaginas(doPalco, 'palco', ESCALA_DO_PALCO),
       mapa: empacota(pecas, 'mapa', ESCALA_DA_FOLHA),
@@ -96,7 +99,8 @@ window.pinta = async (mapa, catalogo, personagens) => {
     },
     corpos: Object.fromEntries(personagens.map(({ id, cor }) => [id, medidasDoCorpo(id, cor)])),
     ilha: {
-      area: AREA,
+      area: chao.area,
+      planta: planta.area,
       largada: lugar([...trechos[mapa.largada].linha[0], 0]),
       chegada: lugar(depoisDoFim(mapa.trechos.find((t) => !t.segue.length).id, trechos)),
       trechos: Object.fromEntries(Object.entries(trechos).map(([id, t]) => [id, t.casas.map(lugar)])),

@@ -3,10 +3,12 @@ import { comCor, el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
 import { elenco } from '../../personagens/elenco.ts'
 import { criaRetrato } from '../../personagens/retrato.ts'
+import { botao, titulo, volta } from '../pecas/botao.ts'
 import { gente } from './gente.ts'
 
 export const tela: Tela = {
   id: 'escolha',
+  loading: true,
   monta(raiz, ctx) {
     const olha = (personagem: string | null) => () => ctx.sala.aberta && ctx.pede({ tipo: 'olhar', personagem })
     const botoes = elenco().map(({ id, nome, cor }) => {
@@ -20,7 +22,7 @@ export const tela: Tela = {
           onfocus: olha(id),
         },
         criaRetrato(id).raiz,
-        nome,
+        el('span', { textContent: nome }),
         marca,
       )
       comCor(b, cor)
@@ -28,13 +30,13 @@ export const tela: Tela = {
     })
     const chamada = el('div')
     const mesa = el('div')
-    const comecar = el('button', { textContent: 'Começar', onclick: () => ctx.pede({ tipo: 'comecar' }) })
-    const sair = el('button', { onclick: () => ctx.sai() })
+    const comecar = botao('Começar', () => ctx.pede({ tipo: 'comecar' }))
+    const sair = volta(() => ctx.sai(), ctx.sala.aberta || !ctx.jogo.dono ? 'Sair da sala' : 'Voltar')
     raiz.append(
-      el('h1', { textContent: 'Quem joga?' }),
+      titulo('Quem joga?'),
       el('p', { textContent: ctx.jogo.dono ? 'Escolha um. Se dividir este PC, escolha até 4.' : 'Escolha um. Quem começa é o dono da sala.' }),
       el('div', { className: 'elenco', onmouseleave: olha(null) }, ...botoes.map(({ b }) => b)),
-      el('div', { className: 'botoes' }, ...(ctx.jogo.dono ? [comecar] : []), sair),
+      el('div', { className: 'pe' }, ...(ctx.jogo.dono ? [comecar] : []), sair),
       mesa,
       chamada,
     )
@@ -49,7 +51,6 @@ export const tela: Tela = {
         marca.textContent = quem && aberta ? quem.apelido : olhando.map((p) => `${p.apelido}?`).join(' ')
       }
       const pegos = pessoas.reduce((n, p) => n + p.pegou.length, 0)
-      sair.textContent = aberta ? 'Sair da sala' : 'Voltar'
       comecar.disabled = pegos < 2 || pessoas.some((p) => !p.pegou.length)
       mesa.replaceChildren(...(aberta ? [gente(ctx)] : [el('p', { textContent: `${pegos} na mesa` })]))
       // só refaz se mudou: o link demora, e a pessoa pode estar com o convite fechado

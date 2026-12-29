@@ -31,6 +31,7 @@ const ANIMADOS = ['ordem', 'girou', 'andou', 'escolheu', 'chegou', 'fim']
 
 export const tela: Tela = {
   id: 'partida',
+  loading: true,
   monta(raiz, ctx) {
     const jogar = (acao: { tipo: 'girar' } | { tipo: 'escolher'; opcao: string }) => {
       libera(null)

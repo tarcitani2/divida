@@ -1,5 +1,8 @@
-/** Quem pediu "reduzir movimento" no sistema vê o resultado sem a animação. */
-export const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
+import { preferencia } from './preferencias.ts'
+
+const pedido = preferencia('movimento')
+/** Quem pediu "reduzir movimento", no sistema ou no jogo, vê o resultado sem a animação. Vale desde a abertura da página. */
+export const calmo = pedido === 'do sistema' ? matchMedia('(prefers-reduced-motion: reduce)').matches : pedido === 'reduzido'
 
 export const espera = (ms: number) => new Promise<void>((ok) => setTimeout(ok, document.hidden ? 0 : ms))
 

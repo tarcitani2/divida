@@ -2,6 +2,18 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.6.0 (29/12/2026)
+
+**Novo**
+- Abertura com dois letreiros montados por ratos. Um deles usa marreta como ferramenta de precisão.
+- Um drone dá voltas na ilha atrás do menu. Ninguém autorizou o voo.
+- Nove telas de carregamento que não carregam nada. Em três delas, apertar teclas sem parar também não ajuda, mas distrai.
+- Cerimônia final com holofote, suspense e pódio. O jogo pode anunciar a pessoa errada antes. De propósito.
+- Configurações: volume, tamanho da letra, formato da tela e um jeito de desligar os loadings, para quem não tem coração.
+
+**Melhorou**
+- Nos menus, o cursor virou um focinho de rato. Ele morde o que você escolhe.
+
 ## 0.5.0 (29/12/2026)
 
 **Novo**

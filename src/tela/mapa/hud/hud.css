@@ -1,5 +1,5 @@
 /* Medida: --u vale 1px numa tela de 720 de altura. O HUD cresce com a altura, nunca com a largura. */
-#jogo[data-tela='partida'] { position: fixed; inset: 0; max-width: none; padding: 0; overflow: hidden; --u: min(100vh / 720, 100vw / 1120); --sombra: 0 0 0 calc(var(--u) * 3) var(--traco), 0 0 0 calc(var(--u) * 5) var(--contorno); }
+#jogo[data-tela='partida'] { overflow: hidden; --sombra: 0 0 0 calc(var(--u) * 3) var(--traco), 0 0 0 calc(var(--u) * 5) var(--contorno); }
 .mapa { position: absolute; inset: 0; }
 .mapa canvas { display: block; }
 .hud { position: absolute; inset: 0; pointer-events: none; font-size: calc(var(--u) * 18); }
@@ -9,7 +9,7 @@
 .hud kbd { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; border-radius: 5px; background: var(--papel); color: var(--tinta); font: inherit; font-size: calc(var(--u) * 16); box-shadow: 0 0 0 2px var(--traco); }
 
 .varal { position: absolute; inset: 0 calc(var(--u) * 80) auto calc(var(--u) * 130); display: flex; justify-content: center; gap: calc(var(--u) * 10); margin: 0; padding: calc(var(--u) * 12) 0 0; list-style: none; }
-.varal::before { content: ''; position: fixed; inset: calc(var(--u) * 12) 0 auto; height: calc(var(--u) * 4); background: #e9dcc0; box-shadow: 0 0 0 calc(var(--u) * 1.6) var(--traco); }
+.varal::before { content: ''; position: absolute; inset: calc(var(--u) * 12) -100vw auto; height: calc(var(--u) * 4); background: #e9dcc0; box-shadow: 0 0 0 calc(var(--u) * 1.6) var(--traco); }
 .varal li { position: relative; flex: 0 1 calc(var(--u) * 116); min-width: 0; display: flex; flex-direction: column; align-items: center; transform-origin: top; transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
 .varal li::before { content: ''; position: absolute; top: calc(var(--u) * -7); z-index: 1; width: calc(var(--u) * 8); height: calc(var(--u) * 18); border: 2px solid var(--traco); border-radius: 2px; background: #e9b86a; }
 .varal canvas { flex: none; width: calc(var(--u) * 72); margin-bottom: calc(var(--u) * -4); }
@@ -67,9 +67,9 @@ li.perdeu { animation: sacode 0.5s; }
 .pontos i { position: absolute; width: calc(var(--u) * 9); height: calc(var(--u) * 9); border: 1.5px solid var(--traco); border-radius: 50%; background: var(--cor); translate: -50% -50%; }
 .pontos [data-vez='true'] { z-index: 1; scale: 1.7; }
 .minimapa kbd { position: absolute; top: -8px; left: -8px; }
-@media (min-aspect-ratio: 205/100) { .minimapa { width: calc(var(--u) * 260); } }
+:root[data-largo] .minimapa { width: calc(var(--u) * 260); }
 
-.escolhas { position: absolute; left: 50%; bottom: calc(var(--u) * 34); translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: calc(var(--u) * 20); width: max-content; max-width: 60vw; }
+.escolhas { position: absolute; left: 50%; bottom: calc(var(--u) * 34); translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: calc(var(--u) * 20); width: max-content; max-width: calc(var(--jw) * 0.6); }
 .escolhas p { flex: 1 0 100%; margin: 0; font-size: calc(var(--u) * 28); text-align: center; text-shadow: 0 0 6px var(--traco), 2px 2px 0 var(--traco), -2px -2px 0 var(--traco), 2px -2px 0 var(--traco), -2px 2px 0 var(--traco); }
 .placa { position: relative; display: grid; gap: 2px; min-height: 44px; padding: calc(var(--u) * 10) calc(var(--u) * 26); border: 0; border-radius: 5px; background: #e0b071; color: var(--traco); box-shadow: var(--sombra); }
 .placa strong { font-size: calc(var(--u) * 26); font-weight: normal; line-height: 1; }
@@ -95,12 +95,10 @@ li.perdeu { animation: sacode 0.5s; }
 .pausa { width: min(640px, 92vw); max-height: 86vh; }
 .pausa .historia { max-height: 30vh; overflow: auto; }
 
-@keyframes entra { from { transform: scale(0.7) rotate(-3deg); opacity: 0; } }
 @keyframes sobe { from { transform: translateY(0) scale(0.6); } 15% { transform: translateY(6px) scale(1.1); } to { transform: translateY(26px); opacity: 0; } }
 @keyframes pula { 30% { transform: translateY(-8px) rotate(3deg); } }
 @keyframes sacode { 20%, 60% { transform: rotate(-5deg); } 40%, 80% { transform: rotate(5deg); } }
-@media (max-aspect-ratio: 1/1) {
-  #jogo[data-tela='partida'] { --u: min(100vh / 900, 100vw / 620); }
+:root[data-em-pe] {
   .varal { inset: calc(var(--u) * 56) 8px auto; flex-wrap: wrap; }
   .varal::before { display: none; }
   .ingresso { bottom: calc(var(--u) * 270); }

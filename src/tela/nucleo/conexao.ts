@@ -10,6 +10,7 @@ interface Ouvinte {
   aoEscalar(e: Elenco): void
   aoMudar(s: Sala): void
   aoGritar(p: Plateia): void
+  aoEmbalar(v: number): void
   aoRecado(texto: string): void
   /** acabou de vez: não adianta tentar de novo */
   aoEncerrar(motivo: string): void
@@ -44,6 +45,7 @@ export function conecta(url: string, ouvinte: Ouvinte) {
       if (a.tipo === 'recusa') ouvinte.aoRecado(a.motivo)
       else if (a.tipo === 'sala') ouvinte.aoMudar(a)
       else if (a.tipo === 'plateia') ouvinte.aoGritar(a)
+      else if (a.tipo === 'embalo') ouvinte.aoEmbalar(a.v)
       else if (a.tipo === 'elenco') ouvinte.aoEscalar(a)
       else {
         abriu = true

@@ -18,6 +18,7 @@ app.whenReady().then(async () => {
   await w.loadFile(join(__dirname, 'ilha', 'oficina.html'))
   const r = await w.webContents.executeJavaScript(`pinta(${JSON.stringify(le('conteudo/mapa.json'))}, ${JSON.stringify(le('arte/catalogo.json'))}, ${JSON.stringify(le('conteudo/personagens.json'))})`)
   mkdirSync(SAIDA, { recursive: true })
+  grava('planta.webp', r.planta)
   r.chao.forEach((url, i) => grava(`chao-${i}.webp`, url))
   r.folhas.bonecos.dados.corpos = r.corpos
   for (const [nome, { imagem, dados }] of Object.entries(r.folhas)) {

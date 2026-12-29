@@ -1,7 +1,4 @@
 .palco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.fala { position: absolute; z-index: 1; margin: 0; padding: calc(var(--u) * 4) calc(var(--u) * 12); border-bottom: calc(var(--u) * 4) solid var(--cor); border-radius: calc(var(--u) * 8); background: var(--papel); color: var(--tinta); font-size: calc(var(--u) * 19); white-space: nowrap; box-shadow: 0 0 0 calc(var(--u) * 2.5) var(--traco); translate: -50% -100%; animation: entra 0.3s cubic-bezier(0.2, 1.8, 0.5, 1); }
-.fala::after { content: ''; position: absolute; top: 100%; left: 50%; width: calc(var(--u) * 16); height: calc(var(--u) * 11); margin-top: calc(var(--u) * 3); background: var(--traco); clip-path: polygon(0 0, 100% 0, 50% 100%); translate: -50%; }
-.fala.final { z-index: 2; font-size: calc(var(--u) * 28); }
 .torcida { position: absolute; inset: 0; }
 .torcida button { pointer-events: auto; touch-action: manipulation; user-select: none; }
 .torcida kbd { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; border-radius: 5px; background: var(--papel); color: var(--tinta); font: inherit; font-size: calc(var(--u) * 16); box-shadow: 0 0 0 2px var(--traco); }

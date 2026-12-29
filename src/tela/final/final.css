@@ -1,0 +1,12 @@
+.cerimonia, .falas { position: absolute; inset: 0; }
+.cerimonia canvas { display: block; }
+.falas { pointer-events: none; overflow: hidden; }
+#jogo[data-tela='final'] { overflow: hidden; }
+.placar-final { position: absolute; inset: calc(var(--u) * 74) auto auto calc(var(--u) * 74); padding: calc(var(--u) * 12) calc(var(--u) * 24); border-radius: 8px; background: #0d0826e0; animation: entra 0.5s var(--pula); }
+:root[data-em-pe] .placar-final { left: 50%; translate: -50%; }
+.placar-final ol { display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, auto); gap: 2px calc(var(--u) * 30); margin: 0; padding: 0; list-style: none; }
+.placar-final li { display: grid; grid-template-columns: 2em calc(var(--u) * 40) minmax(5em, auto) 1fr; align-items: center; gap: 0 10px; font-size: calc(var(--u) * 22); }
+.placar-final .retrato { width: 100%; }
+.placar-final b { font-weight: 400; text-align: right; }
+.placar-final small { grid-column: 3 / 5; color: #ff8a8a; font-size: calc(var(--u) * 15); line-height: 1; }
+.placar-final .botoes { justify-content: center; margin-bottom: 0; }

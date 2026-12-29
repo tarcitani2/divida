@@ -2,6 +2,7 @@ import type { SalaAchada } from '../../../contratos/ponte.ts'
 import { PROTOCOLO } from '../../../contratos/mensagens.ts'
 import { el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
+import { botao, titulo, volta } from '../pecas/botao.ts'
 import { campo } from '../pecas/campo.ts'
 import { enderecoDaSala } from './endereco.ts'
 
@@ -29,7 +30,7 @@ export const tela: Tela = {
       )
     const codigo = campo('Código ou link', { required: true, autocomplete: 'off', autofocus: true })
     raiz.append(
-      el('h1', { textContent: 'Procurar sala' }),
+      titulo('Procurar sala'),
       ...(window.app ? [lista] : [el('p', { textContent: 'O navegador não enxerga as salas da rede. Use o código ou o link.' })]),
       el(
         'form',
@@ -42,7 +43,7 @@ export const tela: Tela = {
           },
         },
         codigo.raiz,
-        el('div', { className: 'botoes' }, el('button', { textContent: 'Entrar' }), el('button', { type: 'button', textContent: 'Voltar', onclick: () => ctx.navega('titulo') })),
+        el('div', { className: 'pe' }, botao('Entrar', () => {}, { type: 'submit' }), volta(() => ctx.navega('principal'))),
       ),
     )
     mostra([])

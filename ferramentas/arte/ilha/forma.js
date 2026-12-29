@@ -1,8 +1,10 @@
 // A forma da ilha, em unidades de trilha. Só geometria: serve para pintar e para conferir.
 // Plano (a, b): a anda para a direita, b para baixo. Distância aqui é a mesma em qualquer direção; na tela, b encolhe.
 
+/** Vista de cima, para o voo do menu: sem inclinação nem altura. */
+export const vista = { planta: false }
 /** Do plano da ilha para a tela, com altura h. */
-export const paraTela = (a, b, h = 0) => [a * 14.142, b * 8.485 - h]
+export const paraTela = (a, b, h = 0) => (vista.planta ? [a * 14.142, b * 14.142] : [a * 14.142, b * 8.485 - h])
 /** Quanto a trilha encolhe em relação ao rascunho abaixo. As peças não mudam de tamanho. */
 const ESCALA = 0.86
 /** Altura da passarela no meio do caminho. */

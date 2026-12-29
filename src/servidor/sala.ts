@@ -5,6 +5,7 @@ import type { Acontecimento } from '../contratos/partida.ts'
 import { TEMPOS } from '../contratos/tempos.ts'
 import { acaoSegura, aplica, criaPartida } from '../regras/partida.ts'
 import { acontecimentosVisiveis, visaoDe } from '../regras/visao.ts'
+import { criaEmbalo } from './embalo.ts'
 import type { Guarda, Salvo } from './guarda.ts'
 import { criaPlateia } from './plateia.ts'
 
@@ -38,6 +39,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   /** quem está no palco agora */
   let emCena: string | null = null
   const plateia = criaPlateia((a) => pessoas.forEach((p) => p.tela.avisa(a)))
+  const embalo = criaEmbalo((v) => pessoas.forEach((p) => p.tela.avisa({ tipo: 'embalo', v })))
 
   const conectado = (jogador: string) => pessoas.has(lugares[jogador]?.chave ?? '')
   const mexe = (p: Pessoa, jogador: string) =>
@@ -97,6 +99,13 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       pessoas.forEach((p) => p.dono && p.tela.avisa({ tipo: 'recusa', motivo: 'Não deu para salvar no disco. O jogo segue, mas não feche o app.' }))
     }
   }
+  /** A cerimônia final só pula se todos os conectados quiserem. */
+  const queremPular = new Set<Pessoa>()
+  const pulaFinal = (p: Pessoa) => {
+    queremPular.add(p)
+    if ([...pessoas.values()].some((x) => !queremPular.has(x))) return
+    pessoas.forEach((x) => x.tela.avisa({ tipo: 'plateia', zoeira: 0, ajuda: 0, jogador: null, qual: null, final: 'neutro', pulou: true }))
+  }
   const solta = (p: Pessoa) => pegou(p).forEach((id) => escolhas.delete(id))
   const doId = (id: string) => [...pessoas.values()].find((p) => p.id === id)
 
@@ -148,8 +157,11 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         return
       }
       case 'pular':
+        if (partida?.etapa.tipo === 'fim') return pulaFinal(p)
         if (emCena && mexe(p, emCena)) plateia.encerra()
         return
+      case 'embala':
+        return embalo.soma(pedido.toques, pessoas.size)
       case 'reivindicar': {
         const { jogador } = pedido
         if (!partida?.ordem.includes(jogador)) return 'Esse lugar não existe nesta partida.'
@@ -174,6 +186,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         lugares = Object.fromEntries([...escolhas].map(([id, x]) => [id, { chave: x.chave, apelido: x.apelido }]))
         escolhas.clear()
         pedidos.clear()
+        queremPular.clear()
         momento = 'partida'
         partida = null // zera a comparação de etapa: o prazo começa agora
         return muda(r)
@@ -255,7 +268,7 @@ function duracao(lista: Acontecimento[]) {
   const depois = lista.some((a) => a.tipo === 'situacao')
     ? TEMPOS.fecha + TEMPOS.monta + TEMPOS.plateia + TEMPOS.resultado + TEMPOS.volta
     : ordem || lista.some((a) => a.tipo === 'dinheiro') ? TEMPOS.cartaz : 0
-  return ateACena(lista) + (ordem ? ordem.ordem.length * TEMPOS.nomeDaOrdem : 0) + depois
+  return ateACena(lista) + (ordem ? TEMPOS.loading + ordem.ordem.length * TEMPOS.nomeDaOrdem : 0) + depois
 }
 /** Da roleta até o peão parar. */
 function ateACena(lista: Acontecimento[]) {

@@ -4,7 +4,7 @@ import { Turma } from './turma.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 4
+export const PROTOCOLO = 5
 
 const Id = z.string().max(40)
 const Nome = z.string().trim().min(1).max(24)
@@ -21,6 +21,8 @@ export const Pedido = z.discriminatedUnion('tipo', [
   // plateia: muda o show, nunca o resultado
   z.object({ tipo: z.literal('grita'), qual: z.enum(['zoar', 'ajudar']) }),
   z.object({ tipo: z.literal('pular') }),
+  /** toques no loading desde a última mensagem */
+  z.object({ tipo: z.literal('embala'), toques: z.int().min(1).max(20) }),
   // daqui para baixo, só o dono da sala
   z.object({ tipo: z.literal('abrir'), nome: Nome, senha: Senha }),
   z.object({ tipo: z.literal('fechar') }),
@@ -96,6 +98,8 @@ export const Aviso = z.discriminatedUnion('tipo', [
     /** acabou antes da hora: a tela vai direto para o resultado */
     pulou: z.boolean(),
   }),
+  /** embalo somado do loading, de 0 a 1 */
+  z.object({ tipo: z.literal('embalo'), v: z.number() }),
   z.object({ tipo: z.literal('recusa'), motivo: z.string() }),
 ])
 export type Aviso = z.infer<typeof Aviso>

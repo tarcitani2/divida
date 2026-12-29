@@ -1,14 +1,16 @@
 // O chão: mar, ilha, terreno de cada zona e a trilha com as casas. Sai dividido em quatro.
-import { curva, paraTela, ZONAS } from './forma.js'
+import { curva, paraTela, vista, ZONAS } from './forma.js'
 import { caixa, caminho, CONTORNO, enche, noite, papel, retangulo, risco, sorteio, tela, treme } from './tinta.js'
 import { pintaCasa } from './pecas.js'
 
 const VOLTA = Math.PI * 2
 /** Folga de mar em volta da ilha. */
 const MAR = [330, 230]
+/** No voo, só o bastante para a espuma: o resto do mar é do próprio voo. */
+const MAR_DA_PLANTA = [70, 70]
 const BARRANCO = 16
 
-export const terreno = ZONAS.map(({ centro, raio }, i) => {
+const fazTerreno = () => ZONAS.map(({ centro, raio }, i) => {
   const r = sorteio(i * 9 + 3)
   const beira = Array.from({ length: 13 }, (_, n) => {
     const t = (n / 13) * VOLTA
@@ -17,9 +19,12 @@ export const terreno = ZONAS.map(({ centro, raio }, i) => {
   })
   return curva(beira, true, 2.5)
 })
-const [x0, y0, x1, y1] = caixa(terreno.flat())
 /** Área pintada, em pixels do mapa: x, y, largura, altura. */
-export const AREA = [Math.floor(x0 - MAR[0]), Math.floor(y0 - MAR[1]), Math.ceil(x1 - x0 + MAR[0] * 2), Math.ceil(y1 - y0 + MAR[1] * 2)]
+const areaDe = (terreno) => {
+  const [x0, y0, x1, y1] = caixa(terreno.flat())
+  const [mx, my] = vista.planta ? MAR_DA_PLANTA : MAR
+  return [Math.floor(x0 - mx), Math.floor(y0 - my), Math.ceil(x1 - x0 + mx * 2), Math.ceil(y1 - y0 + my * 2)]
+}
 
 const DETALHE = {
   centrao: (g, x, y, k) => risco(g, [[x - 6, y], [x, y - 3.6], [x + 6, y]], { largura: 0.9, cor: '#a59cb4', semente: k }),
@@ -29,11 +34,11 @@ const DETALHE = {
 }
 const QUANTOS = { centrao: 230, praia: 800, morro: 160, roca: 240 }
 
-function pintaMar(g) {
-  const [X, Y, W, H] = AREA
-  papel(g, retangulo(X, Y, W, H), '#1d4a8c', { largura: 0, crua: true, semente: 2, tremor: 0 })
+function pintaMar(g, terreno, [X, Y, W, H]) {
+  if (vista.planta) enche(g, retangulo(X, Y, W, H), '#1d4a8c')
+  else papel(g, retangulo(X, Y, W, H), '#1d4a8c', { largura: 0, crua: true, semente: 2, tremor: 0 })
   const r = sorteio(8)
-  for (let i = 0; i < 650; i++) {
+  for (let i = 0; i < (vista.planta ? 0 : 650); i++) {
     const [a, b] = [X + r() * W, Y + r() * H]
     risco(g, [[a - 8, b], [a - 4, b - 3], [a, b], [a + 4, b - 3], [a + 8, b]], { largura: 1.5, cor: i % 3 ? '#4f8fc0' : '#2f7c9b', semente: i })
   }
@@ -47,9 +52,9 @@ function pintaMar(g) {
     }
 }
 
-function pintaTerra(g) {
-  for (const t of terreno) papel(g, t.map(([x, y]) => [x, y + BARRANCO]), '#a57a48', { largura: 2.4, semente: 3 })
-  for (const t of terreno)
+function pintaTerra(g, terreno) {
+  if (!vista.planta) for (const t of terreno) papel(g, t.map(([x, y]) => [x, y + BARRANCO]), '#a57a48', { largura: 2.4, semente: 3 })
+  if (!vista.planta) for (const t of terreno)
     t.forEach(([x, y], i) => i % 5 === 0 && risco(g, [[x, y + 2], [x + (i % 2 ? 1.6 : -1.6), y + 9], [x, y + 15]], { largura: 1, cor: '#6f4726', semente: i }))
   ZONAS.forEach(({ id, cor }, i) => {
     const t = terreno[i]
@@ -96,26 +101,44 @@ function pintaTrilha(g, trechos, mapa) {
       if (trechos[id].alta) return
       g.save()
       g.translate(...paraTela(...trechos[id].casas[i]))
+      if (vista.planta) g.scale(1, 12.6 / 7.8) // de cima, a ficha é redonda
       pintaCasa(g, tipo)
       g.restore()
     })
   }
 }
 
-/** Devolve as quatro partes do chão. */
-export function pintaChao(trechos, mapa, escala) {
-  const [X, Y, W, H] = AREA
+function pintaTudo(trechos, mapa, escala) {
+  const terreno = fazTerreno()
+  const area = areaDe(terreno)
+  const [X, Y, W, H] = area
   const inteiro = tela(W * escala, H * escala)
   const g = inteiro.getContext('2d')
   g.scale(escala, escala)
   g.translate(-X, -Y)
-  pintaMar(g)
-  pintaTerra(g)
+  pintaMar(g, terreno, area)
+  pintaTerra(g, terreno)
   pintaTrilha(g, trechos, mapa)
+  return { inteiro, area }
+}
+
+/** O chão do jogo, em quatro partes, e a área que ele cobre. */
+export function pintaChao(trechos, mapa, escala) {
+  const { inteiro, area } = pintaTudo(trechos, mapa, escala)
   const [w, h] = [Math.ceil(inteiro.width / 2), Math.ceil(inteiro.height / 2)]
-  return [0, 1, 2, 3].map((i) => {
+  const partes = [0, 1, 2, 3].map((i) => {
     const parte = tela(w, h)
     parte.getContext('2d').drawImage(inteiro, -(i % 2) * w, -(i >> 1) * h)
     return parte
   })
+  return { partes, area }
+}
+
+/** A ilha vista de cima, para o voo do menu. */
+export function pintaPlanta(trechos, mapa, largura) {
+  vista.planta = true
+  const area = areaDe(fazTerreno())
+  const { inteiro } = pintaTudo(trechos, mapa, largura / area[2])
+  vista.planta = false
+  return { inteiro, area }
 }
