@@ -1,0 +1,38 @@
+{
+  "id": "tesouro",
+  "tipo": "reviravolta",
+  "lado": "ganha",
+  "titulo": "Tesouro no quintal",
+  "fala": "Era só pra enterrar o lixo.",
+  "variacoes": [
+    {
+      "titulo": "Cofre do antigo dono",
+      "fala": "Ele que venha buscar."
+    },
+    {
+      "titulo": "Petróleo",
+      "fala": "Era graxa. Mas compraram."
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "cofre",
+        "movimento": "sobe-do-chao",
+        "x": 296,
+        "y": 402,
+        "escala": 1.4,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "soco",
+      "susto": "cima",
+      "x": 130
+    },
+    "som": {
+      "virada": "dinheiro-muito"
+    }
+  }
+}

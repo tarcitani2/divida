@@ -38,8 +38,8 @@ describe('o que a tela recebe', () => {
     const giro = aplica(nova, { tipo: 'girar' }, c, nova.ordem)
     if (!giro.ok) throw new Error(giro.motivo)
     expect(visaoDe(giro.partida, [], c).opcoes).toEqual([
-      { id: 'seguro', dobro: true, valores: [400] },
-      { id: 'arriscado', dobro: true, valores: [1800, -1000] },
+      { id: 'seguro', texto: 'calmo', dobro: true, valores: [400] },
+      { id: 'arriscado', texto: 'doido', dobro: true, valores: [1800, -1000] },
     ])
   })
 })

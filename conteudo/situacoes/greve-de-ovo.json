@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -300
   },
-  "zonas": [],
   "profissoes": [
     "granjeiro"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Galo atrasado",
+      "fala": "Cantou ao meio-dia.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
   "montagem": {
     "cenario": "rua-noite",
     "objetos": [

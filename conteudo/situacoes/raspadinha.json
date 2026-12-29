@@ -6,9 +6,22 @@
   "efeito": {
     "dinheiro": 1000
   },
-  "zonas": [],
-  "profissoes": [],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Raspadinha da sorte",
+      "fala": "Raspou até o balcão.",
+      "efeito": {
+        "dinheiro": 300
+      }
+    },
+    {
+      "titulo": "Quase premiada",
+      "fala": "Faltou um limãozinho.",
+      "efeito": {
+        "dinheiro": -50
+      }
+    }
+  ],
   "montagem": {
     "cenario": "comercio",
     "objetos": [

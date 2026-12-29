@@ -1,0 +1,38 @@
+{
+  "id": "erro-do-banco",
+  "tipo": "reviravolta",
+  "lado": "ganha",
+  "titulo": "Erro a seu favor",
+  "fala": "O banco que lute.",
+  "variacoes": [
+    {
+      "titulo": "Processo ganho",
+      "fala": "Nem lembrava desse processo."
+    },
+    {
+      "titulo": "Juros ao contrário",
+      "fala": "O gerente chorou, você também."
+    }
+  ],
+  "montagem": {
+    "cenario": "escritorio",
+    "objetos": [
+      {
+        "peca": "dinheiro",
+        "movimento": "explode",
+        "x": 290,
+        "y": 320,
+        "escala": 2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "cima",
+      "x": 140
+    },
+    "som": {
+      "virada": "dinheiro-muito"
+    }
+  }
+}

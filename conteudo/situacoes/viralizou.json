@@ -1,0 +1,38 @@
+{
+  "id": "viralizou",
+  "tipo": "reviravolta",
+  "lado": "ganha",
+  "titulo": "Viralizou dormindo",
+  "fala": "Três milhões viram você babar.",
+  "variacoes": [
+    {
+      "titulo": "Ronco famoso",
+      "fala": "Virou toque de celular."
+    },
+    {
+      "titulo": "Cochilo premiado",
+      "fala": "Testador de colchão, quem diria."
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "cama",
+        "movimento": "treme",
+        "x": 300,
+        "y": 404,
+        "escala": 1.15,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "cima",
+      "x": 130
+    },
+    "som": {
+      "virada": "fanfarra"
+    }
+  }
+}

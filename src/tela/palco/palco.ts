@@ -4,7 +4,7 @@ import type { Cara } from '../../contratos/turma.ts'
 import { TEMPOS } from '../../contratos/tempos.ts'
 import { calmo } from '../nucleo/ritmo.ts'
 import { criaBoneco } from '../personagens/boneco.ts'
-import { reacao } from '../personagens/jeitos.ts'
+import { reacao, timbre } from '../personagens/jeitos.ts'
 import type { NomeDaPose } from '../personagens/poses/index.ts'
 import { som } from '../som/index.ts'
 import type { Humor } from './assento.ts'
@@ -25,6 +25,8 @@ export interface Ato {
   valor: number
   /** o objeto da cena vai para a mão da pessoa na virada */
   presente?: boolean
+  /** citação do tema depois do resultado */
+  vinheta: string
   /** a segunda linha da placa, já escrita */
   resultado: string
   cena: Cena
@@ -109,12 +111,13 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     if (t < VIRADA) return [cena.ator.susto as NomeDaPose, 'oh']
     if (final === 'zoado') return [valor < 0 ? 'desespero' : 'ombros']
     if (final === 'ajudado') return [reacao(jogador, 1)]
-    return [cena.ator.depois as NomeDaPose]
+    return [(cena.ator.depois as NomeDaPose | undefined) ?? reacao(jogador, valor)]
   }
   const humor = (): Humor => (t < 0 ? 'papo' : t < 2.2 ? 'atento' : t < VIRADA ? 'tenso' : final ?? 'neutro')
 
   const vira = () => {
     aoVirar()
+    som.musica(null)
     som.abreEspaco(8, 0.6)
     som.toca(cena.som.virada ?? 'pancada-mole', { peso: Math.min(1, Math.abs(valor) / 1000) })
     ator.pancada(valor < 0 ? 3 : -2)
@@ -129,6 +132,7 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
 
   /** O que se ouve em cada momento, uma vez só. */
   const trilha: [quando: number, evento: () => string][] = [
+    [2.4, () => 'amigo-susto'],
     [-MONTA - s(TEMPOS.fecha), () => 'cortina-fecha'],
     [-MONTA + 0.25, () => 'cortina-abre'],
     [-1.1, () => 'voo-sobe'],
@@ -136,11 +140,14 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     [0.5, () => 'pancada-mole'],
     [0.7, () => 'rato-tonto'],
     [2.5, () => 'plateia-ooh'],
+    [VIRADA + 0.12, () => (valor < 0 ? 'amigo-dor' : 'amigo-ganhou')],
     [VIRADA + 0.25, () => (valor < 0 ? 'dinheiro-perde' : valor >= 800 ? 'dinheiro-muito' : 'dinheiro-pouco')],
     [VIRADA + 0.55, () => ({ zoado: 'plateia-riso', ajudado: 'plateia-palmas', neutro: 'grilo' })[final ?? 'neutro']],
     [VIRADA + 0.6, () => ({ zoado: 'tomate', ajudado: 'confete', neutro: 'grilo' })[final ?? 'neutro']],
+    [VIRADA + 1.5, () => ato.vinheta],
     [FIM, () => 'cortina-fecha'],
   ]
+  trilha.sort(([a], [b]) => a - b)
   const quadro = ({ deltaMS }: { deltaMS: number }) => {
     const dt = Math.min(0.05, deltaMS / 1000)
     const antes = t
@@ -152,12 +159,16 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     }
     while (trilha[0] && t >= trilha[0][0]) {
       const [quando, evento] = trilha.shift()!
-      if (t - quando < 0.3) som.toca(evento()) // pulou: o que ficou para trás não toca
+      if (t - quando < 0.3) som.toca(evento(), { timbre: timbre(jogador) }) // pulou: o que ficou para trás não toca
     }
     const { width: w, height: h } = app.screen
     const chao = CHAO * z
     const k = t - VIRADA
-    if (antes < 0 && t >= 0 && !final) aoComecar()
+    if (antes < 0 && t >= 0) {
+      som.abafa(false)
+      som.musica(final ? null : 'palco-tensao')
+      if (!final) aoComecar()
+    }
     if (antes < VIRADA && t >= VIRADA) vira()
     const vibra = k > 0 && !calmo ? Math.sin(k * 26) * Math.exp(-k * 3.4) : 0
     const falta = calmo ? 0 : 1 - suave((t + MONTA) / (MONTA - 0.25))
@@ -197,7 +208,10 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
 
   return {
     pronta,
-    toque: plateia.toque,
+    toque(id: string, qual: 'zoar' | 'ajudar') {
+      plateia.toque(id)
+      som.toca(qual === 'zoar' ? 'amigo-zoa' : 'amigo-torce', { timbre: timbre(id), peso: 0.3 })
+    },
     /** O servidor decidiu. Se veio antes da hora, alguém pulou: vai direto para a virada. */
     decide(f: Final, pulou: boolean) {
       final ??= f

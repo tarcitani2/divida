@@ -1,0 +1,46 @@
+{
+  "id": "bolso",
+  "tipo": "sorte",
+  "titulo": "Dinheiro no bolso",
+  "fala": "Do inverno de 2019.",
+  "efeito": {
+    "dinheiro": 150
+  },
+  "variacoes": [
+    {
+      "titulo": "Cofrinho quebrado",
+      "fala": "Era do seu irmão.",
+      "efeito": {
+        "dinheiro": 300
+      }
+    },
+    {
+      "titulo": "Moeda rara",
+      "fala": "Suja valia mais.",
+      "efeito": {
+        "dinheiro": 500
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "dinheiro",
+        "movimento": "sobe-do-chao",
+        "x": 290,
+        "y": 360,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "cima",
+      "x": 150
+    },
+    "som": {
+      "virada": "dinheiro-muito"
+    }
+  }
+}

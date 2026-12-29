@@ -8,6 +8,7 @@ import { el } from '../nucleo/elementos.ts'
 import type { Contexto } from '../nucleo/tela.ts'
 import { comSinal } from '../nucleo/texto.ts'
 import { criaBoneco } from '../personagens/boneco.ts'
+import { timbre } from '../personagens/jeitos.ts'
 import { criaRato } from '../ratos/rato.ts'
 import { som } from '../som/index.ts'
 import { batata } from './batata.ts'
@@ -58,7 +59,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
   cena.addChild(cenario.raiz, gente, fosso)
   cena.visible = false
   app.stage.addChild(cena, cortina.raiz)
-  const montado = jogo.monta({ peca, pessoas, raiz: gente, largura, toca: (e) => som.toca(e) })
+  const montado = jogo.monta({ peca, pessoas, raiz: gente, largura, toca: (e, quem) => som.toca(e, quem ? { timbre: timbre(quem) } : {}) })
   const rotulos = pessoas.map(({ id }) => {
     const e = new Text({ text: ctx.nome(id), resolution: 3, style: { fontFamily: 'Patrick Hand', fontSize: 15, fill: ctx.cor(id), stroke: { color: 0x160f30, width: 5, join: 'round' } } })
     e.anchor.set(0.5, 0)
@@ -92,6 +93,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     coberto = sim
     cena.visible = sim
     aoCobrir(sim)
+    som.abafa(sim)
   }
   const conta = (a: Minigame) => {
     atual = a
@@ -100,9 +102,14 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     painel.dataset.fase = a.fase
     cartela.hidden = a.fase !== 'explica'
     controles.libera(a.fase === 'joga')
-    if (a.fase === 'joga') som.toca('apito')
+    if (a.fase === 'joga') {
+      som.abafa(false)
+      som.musica('minigame')
+      som.toca('apito')
+    }
     if (a.fase !== 'acabou') return
     acabou = t
+    som.musica(null)
     som.toca('fanfarra')
     pessoas.forEach(({ id }, i) => {
       const v = a.premios?.[id] ?? 0
@@ -165,6 +172,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
       cena.destroy({ children: true })
       cortina.raiz.destroy({ children: true })
       if (coberto) aoCobrir(false)
+      som.abafa(false)
       pronto()
     },
   }

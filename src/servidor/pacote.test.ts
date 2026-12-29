@@ -6,6 +6,7 @@ const turma: Turma = {
   personagens: [{ id: 'fulano', nome: 'Fulano', cor: '#112233' }],
   folha: { frames: {}, meta: { image: '', scale: '1', size: { w: 1, h: 1 } }, corpos: {} },
   imagem: 'AAAA',
+  situacoes: [],
 }
 const SENHA = 'cinco palavras soltas de teste'
 

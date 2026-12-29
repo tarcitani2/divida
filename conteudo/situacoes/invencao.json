@@ -1,0 +1,38 @@
+{
+  "id": "invencao",
+  "tipo": "reviravolta",
+  "lado": "ganha",
+  "titulo": "Invenção maluca",
+  "fala": "Ninguém sabe pra que serve. Vendeu.",
+  "variacoes": [
+    {
+      "titulo": "Patente esquecida",
+      "fala": "Você inventou o quê?"
+    },
+    {
+      "titulo": "Foguete caseiro",
+      "fala": "A agência espacial ligou."
+    }
+  ],
+  "montagem": {
+    "cenario": "cozinha",
+    "objetos": [
+      {
+        "peca": "foguete",
+        "movimento": "vai-embora",
+        "x": 292,
+        "y": 400,
+        "escala": 1.35,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "soco",
+      "susto": "cima",
+      "x": 140
+    },
+    "som": {
+      "virada": "voo-sobe"
+    }
+  }
+}

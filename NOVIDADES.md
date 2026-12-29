@@ -2,6 +2,19 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.8.0 (29/12/2026)
+
+**Novo**
+- 53 jeitos de ganhar ou perder dinheiro, com 147 textos. A vida ainda ganha de vocês em criatividade.
+- Apostas e escolhas agora têm história: negócio do primo, corrida de tartaruga, reforma em casa. Escolha com calma. Vai dar errado do mesmo jeito.
+- Reviravoltas no palco, com meteoro, golpe e tesouro no quintal.
+- Música. Cada região da ilha tem a sua, e a banda descansa de vez em quando, porque também é gente.
+- Cada personagem ganhou uma voz sem palavras. Diz mais que muita reunião.
+- Botão de desligar o som na pausa, para quem não tem ouvido para arte.
+
+**Melhorou**
+- Situação repetida volta com outro texto.
+
 ## 0.7.0 (29/12/2026)
 
 **Novo**

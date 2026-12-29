@@ -1,0 +1,58 @@
+{
+  "id": "truco",
+  "tipo": "aposta",
+  "titulo": "Mesa de truco",
+  "pergunta": "Pediram truco. E agora?",
+  "opcoes": [
+    "Servir a mesa",
+    "Pedir seis"
+  ],
+  "seguro": "Gorjeta não blefa.",
+  "ganhou": "Ele correu com a boa na mão!",
+  "perdeu": "Ele não correu.",
+  "variacoes": [
+    {
+      "titulo": "Baralho marcado",
+      "pergunta": "O quatro está com um risco.",
+      "opcoes": [
+        "Vender o baralho",
+        "Usar o risco"
+      ],
+      "seguro": "Vendeu com risco e tudo.",
+      "ganhou": "O risco era seu amigo!",
+      "perdeu": "O risco era ketchup."
+    },
+    {
+      "titulo": "Paciência",
+      "pergunta": "Aposta que fecha em três minutos?",
+      "opcoes": [
+        "Marcar o tempo",
+        "Apostar que fecha"
+      ],
+      "seguro": "O relógio ganhou por você.",
+      "ganhou": "Dois e cinquenta e nove!",
+      "perdeu": "Faltou um ás. No chão."
+    }
+  ],
+  "montagem": {
+    "cenario": "boteco",
+    "objetos": [
+      {
+        "peca": "carta",
+        "movimento": "cresce",
+        "x": 298,
+        "y": 290,
+        "escala": 1.8,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "x": 150
+    },
+    "som": {
+      "virada": "martelada"
+    }
+  }
+}

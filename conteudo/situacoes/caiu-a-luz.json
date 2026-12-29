@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -400
   },
-  "zonas": [],
   "profissoes": [
     "dj"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Pediram a mesma",
+      "fala": "Sete vezes a mesma música.",
+      "efeito": {
+        "dinheiro": -250
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [

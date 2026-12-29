@@ -1,0 +1,55 @@
+{
+  "id": "rodizio",
+  "tipo": "mista",
+  "titulo": "Rodízio de pizza",
+  "pergunta": "Fazer valer cada centavo?",
+  "opcoes": [
+    "Três fatias",
+    "Até fechar"
+  ],
+  "ganhou": "O dono pagou pra você parar!",
+  "perdeu": "Quem parou foi você.",
+  "variacoes": [
+    {
+      "titulo": "Pizza gigante",
+      "pergunta": "Quem comer inteira não paga.",
+      "opcoes": [
+        "Pedir ajuda",
+        "Encarar sozinho"
+      ],
+      "ganhou": "Nome na parede e prêmio!",
+      "perdeu": "A borda venceu."
+    },
+    {
+      "titulo": "Pizzaria própria",
+      "pergunta": "O forno do vizinho está à venda.",
+      "opcoes": [
+        "Assar em casa",
+        "Comprar o forno"
+      ],
+      "ganhou": "Virou point do bairro!",
+      "perdeu": "O forno só faz carvão."
+    }
+  ],
+  "montagem": {
+    "cenario": "boteco",
+    "objetos": [
+      {
+        "peca": "pizza",
+        "movimento": "cresce",
+        "x": 298,
+        "y": 290,
+        "escala": 1.8,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}

@@ -9,9 +9,6 @@
   "fala": "Vencido desde quando?",
   "tipo": "sorte",
   "efeito": { "dinheiro": -300 },
-  "zonas": [],
-  "profissoes": [],
-  "interna": false,
   "variacoes": [{ "titulo": "Boleto do vizinho", "fala": "E você pagou?", "efeito": { "dinheiro": -200 } }],
   "montagem": { }
 }
@@ -22,4 +19,4 @@
 4. Confira texto e limites em `docs/game-design/situacoes.md`.
 5. Rode `node ferramentas/confere-acervo.mjs` e veja os três finais.
 
-Lista vazia em `zonas` ou `profissoes` significa "todas".
+Aposta, mista e reviravolta têm outros campos: copie um arquivo do mesmo tipo, como `primo.json`, `reforma.json` ou `golpe.json`. Sem `ator.depois`, cada um reage do seu jeito ao resultado.

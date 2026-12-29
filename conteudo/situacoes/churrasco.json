@@ -1,0 +1,58 @@
+{
+  "id": "churrasco",
+  "tipo": "aposta",
+  "titulo": "Espetinho",
+  "pergunta": "Dá pra vender na calçada?",
+  "opcoes": [
+    "Vender só a farofa",
+    "Acender a brasa"
+  ],
+  "seguro": "Farofa não dá prejuízo.",
+  "ganhou": "Fila até a esquina!",
+  "perdeu": "Choveu na brasa.",
+  "variacoes": [
+    {
+      "titulo": "Churrasco de domingo",
+      "pergunta": "Vinte pessoas confirmaram.",
+      "opcoes": [
+        "Cobrar por cabeça",
+        "Garantir a picanha"
+      ],
+      "seguro": "Vieram seis. Pagaram vinte.",
+      "ganhou": "Pagaram e lavaram a louça!",
+      "perdeu": "Vieram quarenta."
+    },
+    {
+      "titulo": "Molho secreto",
+      "pergunta": "O molho é da sua família.",
+      "opcoes": [
+        "Vender a receita velha",
+        "Abrir uma fábrica"
+      ],
+      "seguro": "Faltou sal, mas pagaram.",
+      "ganhou": "Vendeu até o pote!",
+      "perdeu": "O segredo era lavar o pote."
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "churrasqueira",
+        "movimento": "explode",
+        "x": 300,
+        "y": 402,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "fumaca-pof"
+    }
+  }
+}

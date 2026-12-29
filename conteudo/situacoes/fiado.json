@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -450
   },
-  "zonas": [],
   "profissoes": [
     "pasteleiro"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Óleo caro",
+      "fala": "O pastel virou artigo de luxo.",
+      "efeito": {
+        "dinheiro": -300
+      }
+    }
+  ],
   "montagem": {
     "cenario": "comercio",
     "objetos": [

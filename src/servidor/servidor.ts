@@ -7,7 +7,7 @@ import { PROTOCOLO, type Aberta, type Pedido } from '../contratos/mensagens.ts'
 import type { Turma } from '../contratos/turma.ts'
 import { anuncia, enderecosDaRede } from './anuncio.ts'
 import { entrega } from './arquivos.ts'
-import { leConteudo } from './conteudo.ts'
+import { leConteudo, preparaInternas } from './conteudo.ts'
 import { deCasa, recebeConexoes } from './entrada.ts'
 import { abreGuarda } from './guarda.ts'
 import { abrePacote } from './pacote.ts'
@@ -44,6 +44,7 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
 
   const pacote = join(raiz, 'turma.pacote')
   const genericos = conteudo.personagens
+  const publicas = conteudo.situacoes
   let turma: Turma | null = null
   const elenco = () => ({ tipo: 'elenco', personagens: conteudo.personagens, turma: turma && { folha: turma.folha, imagem: turma.imagem } }) as const
   const destranca = async (senha: string) => {
@@ -51,6 +52,11 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
     if (!turma) return false
     const amigos = turma.personagens
     conteudo.personagens = [...amigos, ...genericos.filter((g) => !amigos.some((a) => a.id === g.id))].slice(0, ELENCO)
+    try {
+      conteudo.situacoes = [...publicas, ...preparaInternas(raiz, turma.situacoes)]
+    } catch (erro) {
+      console.error(`Sem as piadas internas: ${erro}`)
+    }
     cofre?.guarda(senha)
     sala.trocaElenco(elenco())
     return true

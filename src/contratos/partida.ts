@@ -20,8 +20,7 @@ export type Jogador = z.infer<typeof Jogador>
 const Etapa = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('girar') }),
   z.object({ tipo: z.literal('caminho'), passos: z.int().positive() }),
-  z.object({ tipo: z.literal('aposta') }),
-  z.object({ tipo: z.literal('mista') }),
+  z.object({ tipo: z.enum(['aposta', 'mista']), situacao: Id, versao: z.int().min(0) }),
   z.object({ tipo: z.literal('minigame'), numero: z.int() }),
   z.object({ tipo: z.literal('fim') }),
 ])
@@ -40,8 +39,10 @@ export const Partida = z.object({
   chegadas: z.array(Id),
   votos: z.array(Id),
   baralho: z.array(Id),
+  /** a última variação que saiu de cada situação */
+  versoes: z.record(Id, z.int()),
   /** quantos já saíram, para o rodízio */
-  minigames: z.int().default(0),
+  minigames: z.int(),
   extrato: z.array(z.object({ turno: z.int(), jogador: Id, motivo: Motivo, valor: Reais, divida: Reais })),
 })
 export type Partida = z.infer<typeof Partida>
@@ -88,7 +89,9 @@ export const Visao = z.object({
       totais: z.object({ dinheiro: Reais, divida: Reais, patrimonio: Reais }).nullable(),
     }),
   ),
-  opcoes: z.array(z.object({ id: Id, dobro: z.boolean(), valores: z.array(Reais) })),
+  /** o caso que a pessoa precisa decidir */
+  pergunta: z.object({ titulo: z.string(), texto: z.string() }).nullable(),
+  opcoes: z.array(z.object({ id: Id, dobro: z.boolean(), valores: z.array(Reais), texto: z.string().optional() })),
   /** quem quer encerrar; nulo enquanto a votação não abriu */
   votacao: z.array(Id).nullable(),
   resultado: z.array(Resultado).nullable(),

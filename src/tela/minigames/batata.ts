@@ -57,7 +57,7 @@ export const batata: Jogo<VistaBatata> = {
           const onde = cabeca(pessoas.findIndex((p) => p.id === vista.fora.at(-1)))
           estouro.position.set(onde.x, onde.y + 50)
           toca('martelada')
-          toca('plateia-ooh')
+          toca('amigo-dor', vista.fora.at(-1))
         }
         if (qual >= 0 && qual !== dono) {
           if (dono < 0) acesa = t

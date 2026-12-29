@@ -19,7 +19,8 @@ interface Kit {
   /** onde a cena desenha; o que tem zIndex maior fica na frente */
   raiz: Container
   largura: number
-  toca(evento: string): void
+  /** `quem` dá o tom da voz */
+  toca(evento: string, quem?: string): void
 }
 /** Um minigame na tela. Só mostra: quem decide é o servidor, dez vezes por segundo. */
 export interface Jogo<V extends Vista = Vista> {

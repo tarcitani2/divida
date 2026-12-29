@@ -2,7 +2,9 @@ import { convite } from '../../nucleo/convite.ts'
 import { comCor, el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
 import { elenco } from '../../personagens/elenco.ts'
+import { timbre } from '../../personagens/jeitos.ts'
 import { criaRetrato } from '../../personagens/retrato.ts'
+import { som } from '../../som/index.ts'
 import { botao, titulo, volta } from '../pecas/botao.ts'
 import { gente } from './gente.ts'
 
@@ -17,7 +19,11 @@ export const tela: Tela = {
         'button',
         {
           className: 'personagem',
-          onclick: () => ctx.pede({ tipo: b.ariaPressed === 'true' ? 'soltar' : 'pegar', personagem: id }),
+          onclick() {
+            const solta = b.ariaPressed === 'true'
+            if (!solta) som.toca('amigo-nome', { timbre: timbre(id) })
+            ctx.pede({ tipo: solta ? 'soltar' : 'pegar', personagem: id })
+          },
           onmouseenter: olha(id),
           onfocus: olha(id),
         },

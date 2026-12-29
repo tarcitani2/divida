@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -600
   },
-  "zonas": [],
   "profissoes": [
     "influencer"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Perdeu seguidores",
+      "fala": "Eram robôs, mas doeu.",
+      "efeito": {
+        "dinheiro": -350
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [

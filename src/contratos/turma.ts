@@ -53,5 +53,7 @@ export const Turma = z.object({
   folha: Folha,
   /** WebP em base64 */
   imagem: z.string(),
+  /** piadas internas, no mesmo formato de `conteudo/situacoes/` */
+  situacoes: z.array(z.unknown()).default([]),
 })
 export type Turma = z.infer<typeof Turma>

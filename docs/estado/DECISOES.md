@@ -66,3 +66,5 @@ Só o que foi decidido. Uma linha cada. Mudou? Edite a linha e a data.
 | D59 | 29/12/2026 | Azar de ofício é uma situação comum com filtro de profissão, e vantagem é um multiplicador de um tipo de casa: profissão nova é só um arquivo | IA |
 | D60 | 29/12/2026 | Minigame corre ao vivo no servidor, dez vezes por segundo, e entra na partida só como prêmio. Interrompido, recomeça da explicação | IA |
 | D61 | 29/12/2026 | Objeto de forma simples é pintado por programa, na mesma oficina da ilha | IA |
+| D62 | 29/12/2026 | Toda casa que mexe com dinheiro sobe ao palco. Aposta e Mista perguntam no mapa e encenam depois da escolha | IA |
+| D63 | 29/12/2026 | Música gerada na hora, com uma camada por zona no mesmo tom: sem arquivo, sem licença e sem peso | IA |

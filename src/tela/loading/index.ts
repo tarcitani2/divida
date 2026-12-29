@@ -35,6 +35,7 @@ export function criaLoading(tela: HTMLCanvasElement, aoBater: () => void) {
       if (modo === 'nunca' || calmo) return
       const interativo = modo === 'apertar' || (modo === 'alternar' && !apertou)
       apertou = interativo
+      som.musica('loading')
       const cena = sorteia(interativo ? [...interativas, ...cenas] : cenas, semente)
       await mostra({
         cena,

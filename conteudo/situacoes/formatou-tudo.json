@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -400
   },
-  "zonas": [],
   "profissoes": [
     "tecnico"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Era a tomada",
+      "fala": "E cobrou a visita. Devolve.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [

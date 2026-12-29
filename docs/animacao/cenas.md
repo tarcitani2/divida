@@ -16,6 +16,7 @@ A cena padrão é **montada, não programada**: o arquivo da situação diz quai
 }
 ```
 
+- Sem `ator.depois`, a pessoa reage do jeito dela, conforme ganhou ou perdeu.
 - `x` e `y` dizem onde a peça descansa. `escala` aumenta; `depois` troca a peça na virada; `rodas` prende peças que giram; `leva` põe o ator dentro.
 - Sem `movimento`, o objeto fica atrás do ator; com ele, na frente. `ator.x` muda o lugar do ator.
 - `cenario`: um arquivo de `conteudo/cenarios/`. `peca`: id do catálogo. `movimento`: ver `docs/animacao/movimentos.md`.

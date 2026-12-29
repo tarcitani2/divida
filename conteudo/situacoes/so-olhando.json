@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -350
   },
-  "zonas": [],
   "profissoes": [
     "corretor"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Vista para o muro",
+      "fala": "O anúncio dizia mar.",
+      "efeito": {
+        "dinheiro": -250
+      }
+    }
+  ],
   "montagem": {
     "cenario": "comercio",
     "objetos": [

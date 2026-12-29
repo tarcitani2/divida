@@ -6,6 +6,8 @@ export interface Fogao {
   n: number
   tom: number
   peso: number
+  /** voz de quem fala: 0 é a mais grave, 1 a mais aguda */
+  timbre: number
   ruido: AudioBuffer
 }
 export type Receita = (f: Fogao) => void

@@ -37,7 +37,7 @@ Grupos: cenario, construcao, movel, natureza, objeto, veiculo, efeito, teatro.
 
 ## O que falta
 
-Meta provisória para a primeira versão: 8 cenários, 40 objetos, 12 móveis, 6 veículos. Hoje são 70 peças ao todo.
-Mais úteis para começar: porta, janela, mesa, cama, celular, envelope, caixa de papelão, mala, panela, televisão, balcão, placa de rua, moto, ônibus, cadeira de plástico, churrasqueira.
+Hoje são 103 peças e 8 cenários: comércio, rua, sala, cozinha, escritório, boteco, praia e quintal.
+Mais úteis agora: hospital, escola, estádio, ponto de ônibus, ventilador, bola, violão, gato.
 
 Criar uma: `docs/receitas/novo-asset.md`.

@@ -29,6 +29,8 @@ const trechos: Record<string, Lugar[]> = ilha.trechos
 export const lugarDa = ({ trecho, casa }: Jogador['posicao']): Lugar => (casa < 0 ? ilha.largada : trechos[trecho]![casa]!)
 export const lugarDe = (j: Jogador): Lugar => (j.chegou ? ilha.chegada : lugarDa(j.posicao))
 export const CHEGADA: Lugar = ilha.chegada
+/** Em que zona da ilha a pessoa está. */
+export const zonaDe = ({ posicao: { trecho, casa } }: Jogador) => (ilha.zonas as Record<string, string[]>)[trecho]?.[Math.max(0, casa)] ?? 'centrao'
 
 /** Vários na mesma casa: quem está na vez na frente, os outros em fileiras atrás. */
 const FILEIRAS = [[0, 6], [-22, 0], [22, 0], [-11, -13], [11, -13], [-33, -13], [33, -13], [-22, -26], [22, -26], [0, -26], [-44, -26], [44, -26]] as const

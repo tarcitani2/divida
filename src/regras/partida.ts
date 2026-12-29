@@ -28,6 +28,7 @@ export function criaPartida(personagens: string[], semente: number, c: Conteudo)
     chegadas: [],
     votos: [],
     baralho: [],
+    versoes: {},
     minigames: 0,
     extrato: [],
   }
@@ -50,6 +51,7 @@ export function aplica(partida: Partida, acao: Acao | Premiacao, c: Conteudo, co
     chegadas: [...partida.chegadas],
     votos: [...partida.votos],
     baralho: [...partida.baralho],
+    versoes: { ...partida.versoes },
     extrato: [...partida.extrato],
   }
   const j: Jogada = { p, c, conectados, aconteceu: [] }
@@ -82,7 +84,7 @@ export function aplica(partida: Partida, acao: Acao | Premiacao, c: Conteudo, co
   if (!opcoes(p, c).some((o) => o.id === acao.opcao)) return recusa('Essa escolha não existe agora.')
   j.aconteceu.push({ tipo: 'escolheu', jogador: p.vez, opcao: acao.opcao })
   if (etapa.tipo === 'aposta' || etapa.tipo === 'mista') {
-    resolveEscolha(j, etapa.tipo, acao.opcao)
+    resolveEscolha(j, etapa, acao.opcao)
     p.etapa = { tipo: 'girar' }
     passaVez(j)
   } else if (etapa.tipo === 'caminho') {

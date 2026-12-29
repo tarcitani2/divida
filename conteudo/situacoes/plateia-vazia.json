@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -450
   },
-  "zonas": [],
   "profissoes": [
     "coach"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Frase errada",
+      "fala": "Era de um biscoito da sorte.",
+      "efeito": {
+        "dinheiro": -250
+      }
+    }
+  ],
   "montagem": {
     "cenario": "comercio",
     "objetos": [

@@ -13,7 +13,7 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 | 12 placares na tela do celular | Varal encolhido | Mostrar vizinhos da vez e abrir o resto |
 | Quais minigames ficam | Batata quente, Pega o ônibus e Racha a conta | Jogar os três com a turma antes de fazer outros |
 | Como as primeiras casas dão a profissão | Primeira parada de cada um sorteia, sem repetir | Igual: as seis primeiras casas já são de profissão |
-| Tema musical | Ré, fá, lá, sol sustenido, lá; já toca no menu | Ouvir e aprovar antes das outras faixas |
+| Música | Sete faixas sobre o tema ré, fá, lá, sol sustenido, lá | Ouvir e aprovar; trocar o tema muda todas de uma vez, em `partitura.ts` |
 | Vozes dos amigos | Murmúrio genérico | Cada um grava 10 sons no celular |
 | Começo com som liberado | Interruptor de luz antes da abertura | Ver `docs/som/tecnica.md` |
 | Pular o final no online | Só se todos apertarem | Igual |
@@ -22,5 +22,5 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 | Animação do sorteio da ordem | Lista simples, aparecendo um nome por vez | Definir com os menus |
 | Votação para encerrar | Mais da metade dos conectados; quem não vota conta como não | Igual |
 | Senha da turma, para o pacote cifrado | Nenhuma; sem ela o instalador sai só com genéricos | A pessoa escolhe uma frase de 5 palavras ou mais e roda `npm run empacota` |
-| Personalidade, falas e história de cada um | Falas neutras, iguais para todos | A pessoa manda um áudio por amigo; precisa até a Fase 5 |
+| Personalidade, falas e história de cada um | Falas neutras, iguais para todos | A pessoa manda um áudio por amigo; as piadas internas já têm lugar em `turma/situacoes/` |
 | Consulta de marca do nome no INPI | Não feita | Fazer antes de divulgar para fora da turma |

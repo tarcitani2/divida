@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -300
   },
-  "zonas": [],
   "profissoes": [
     "concurseiro"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Gabarito trocado",
+      "fala": "Era a prova do ano passado.",
+      "efeito": {
+        "dinheiro": -250
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [

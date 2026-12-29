@@ -1,0 +1,38 @@
+{
+  "id": "vazou-tudo",
+  "tipo": "reviravolta",
+  "lado": "perde",
+  "titulo": "Vazou tudo",
+  "fala": "O encanador também chorou.",
+  "variacoes": [
+    {
+      "titulo": "Cano estourado",
+      "fala": "Agora tem piscina."
+    },
+    {
+      "titulo": "Infiltração",
+      "fala": "O vizinho mandou abraço. E a conta."
+    }
+  ],
+  "montagem": {
+    "cenario": "cozinha",
+    "objetos": [
+      {
+        "peca": "chuveiro",
+        "movimento": "explode",
+        "x": 280,
+        "y": 220,
+        "escala": 1.9,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "desespero",
+      "susto": "desespero",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

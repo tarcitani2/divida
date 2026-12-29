@@ -6,9 +6,22 @@
   "efeito": {
     "dinheiro": -300
   },
-  "zonas": [],
-  "profissoes": [],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Boleto do vizinho",
+      "fala": "E você pagou?",
+      "efeito": {
+        "dinheiro": -200
+      }
+    },
+    {
+      "titulo": "Boleto surpresa",
+      "fala": "Esse nem ele conhecia.",
+      "efeito": {
+        "dinheiro": -450
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [

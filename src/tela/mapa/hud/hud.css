@@ -70,7 +70,10 @@ li.perdeu { animation: sacode 0.5s; }
 :root[data-largo] .minimapa { width: calc(var(--u) * 260); }
 
 .escolhas { position: absolute; left: 50%; bottom: calc(var(--u) * 34); translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: calc(var(--u) * 20); width: max-content; max-width: calc(var(--jw) * 0.6); }
-.escolhas p { flex: 1 0 100%; margin: 0; font-size: calc(var(--u) * 28); text-align: center; text-shadow: 0 0 6px var(--traco), 2px 2px 0 var(--traco), -2px -2px 0 var(--traco), 2px -2px 0 var(--traco), -2px 2px 0 var(--traco); }
+.pergunta { flex: 1 0 100%; }
+.escolhas h2 { color: var(--destaque); font-size: calc(var(--u) * 38); }
+.escolhas p { font-size: calc(var(--u) * 26); }
+.escolhas h2, .escolhas p { margin: 0; line-height: 1.15; text-align: center; text-shadow: 0 0 6px var(--traco), 2px 2px 0 var(--traco), -2px -2px 0 var(--traco), 2px -2px 0 var(--traco), -2px 2px 0 var(--traco); }
 .placa { position: relative; display: grid; gap: 2px; min-height: 44px; padding: calc(var(--u) * 10) calc(var(--u) * 26); border: 0; border-radius: 5px; background: #e0b071; color: var(--traco); box-shadow: var(--sombra); }
 .placa strong { font-size: calc(var(--u) * 26); font-weight: normal; line-height: 1; }
 .placa kbd { position: absolute; top: -12px; left: -12px; }

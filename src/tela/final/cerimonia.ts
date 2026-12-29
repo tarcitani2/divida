@@ -4,7 +4,7 @@ import type { Cara } from '../../contratos/turma.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
 import { ALTURA, criaBoneco } from '../personagens/boneco.ts'
 import { elenco } from '../personagens/elenco.ts'
-import { reacao } from '../personagens/jeitos.ts'
+import { reacao, timbre } from '../personagens/jeitos.ts'
 import type { NomeDaPose } from '../personagens/poses/index.ts'
 import { criaRato, type TipoDeRato } from '../ratos/rato.ts'
 import { som } from '../som/index.ts'
@@ -187,10 +187,10 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
   }
 
   const soou = new Set<string>()
-  const uma = (chave: string, quando: number, evento: string) => {
+  const uma = (chave: string, quando: number, evento: string, quem?: string) => {
     if (t < quando || soou.has(chave)) return
     soou.add(chave)
-    if (t - quando < 0.4) som.toca(evento)
+    if (t - quando < 0.4) som.toca(evento, quem ? { timbre: timbre(quem) } : {})
   }
   const quadro = ({ deltaMS }: { deltaMS: number }) => {
     const dt = min(0.05, deltaMS / 1000)
@@ -248,7 +248,12 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     luz.atualiza(W, 480, escuro, focos)
     cortina.atualiza(suave(entre(t, 1.2, 2.5)), t, w, h - 17 * z, 30 * z)
     uma('abre', 1.2, 'cortina-abre')
+    uma('anuncio', 0.5, 'rato-megafone')
+    som.musica(t < fim ? 'final-suspense' : 'final-festa')
     for (const p of passos) {
+      uma(`fala${p.lugar}`, p.inicio, 'rato-megafone')
+      uma(`nome${p.lugar}`, p.acha + 0.1, 'amigo-nome', p.quem[0])
+      if (p.engano) uma('nome-errado', p.engano.acha, 'amigo-nome', p.engano.quem)
       uma(`rufo${p.lugar}`, p.acha - 0.8, 'rufo-tum')
       if (p.engano) uma('engano', p.engano.acha + 1.2, 'menu-erro')
       uma(`salto${p.lugar}`, p.salto, 'voo-sobe')

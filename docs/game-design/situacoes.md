@@ -10,7 +10,7 @@ Situação é o que acontece numa casa: um texto curto, um resultado e uma cena 
 | Fala final | Até 6 palavras, tom de amigo: "Vencido desde quando?" |
 | Efeito | Um valor, ou duas opções com valor e chance |
 | Montagem | Cenário, objetos, movimentos, poses e som, tudo já existente se possível |
-| Filtro | Zona, profissão ou posição em que pode sair |
+| Filtro | `profissoes`: lista de quem pode receber; vazia vale para todos |
 
 ## Como escrever uma boa
 
@@ -25,23 +25,38 @@ Situação é o que acontece numa casa: um texto curto, um resultado e uma cena 
 - Sem marca real, político ou pessoa de fora da turma.
 - Piada interna sobre alguém só entra com o ok de quem é o alvo.
 
-## Quantas precisamos
+## Tipos
+
+| Tipo | O que o arquivo traz | Quem dá o valor |
+|---|---|---|
+| `sorte` | Título, fala e efeito | O arquivo |
+| `aposta` | Título, pergunta, dois botões e três falas: `seguro`, `ganhou`, `perdeu` | `economia.json` |
+| `mista` | O mesmo, sem `seguro` | `economia.json` |
+| `reviravolta` | Título, fala e `lado`: `ganha` ou `perde` | `economia.json` |
+
+Em Aposta e Mista, a pergunta e os botões aparecem no mapa, com os valores; a cena vem depois da escolha, com a fala do resultado.
+
+## Quantas temos
 
 Uma partida de 4 pessoas tem cerca de 115 paradas; uma de 12, cerca de 350. **Repetição é o maior risco do jogo.**
 
-- Meta para a primeira noite com a turma: **40 situações**, cada uma com pelo menos 2 variações.
-- Variação usa a mesma montagem e troca título, fala e valor, no campo `variacoes`. Custa quase nada.
+| Tipo | Gerais | Textos |
+|---|---|---|
+| Sorte | 16 | 48 |
+| Aposta | 9 | 27 |
+| Mista | 8 | 24 |
+| Reviravolta | 8 | 24 |
+
+- `variacoes` usa a mesma montagem e troca o texto. Toda situação geral tem pelo menos duas.
+- Cada tipo tem o próprio baralho: nada volta antes de a lista do tipo rodar. Ao voltar, sai a próxima variação.
 - Outra forma barata: mesma piada com outro cenário, objeto ou final.
-- Antes de repetir, o sorteio roda a lista inteira; ao repetir, escolhe a variação que ainda não saiu.
 
 ## Ordem de uso
 
-As internas da turma têm prioridade no sorteio. Quando acabam, entram as normais. Nenhuma se repete na partida antes de a lista rodar inteira.
+1. Uma em cada quatro vezes, o azar de ofício de quem está na vez, se ainda não saiu.
+2. As internas da turma, até acabarem.
+3. As gerais, ao acaso.
 
-## As três do protótipo
+## Piadas internas
 
-| Título | Efeito | Fala |
-|---|---|---|
-| Bateu o carro | −R$ 800 | Era só ter freado, campeão. |
-| Raspadinha premiada | +R$ 1.000 | Agora lembra de mim, né? |
-| Boleto vencido | −R$ 300 | Vencido desde quando? |
+Ficam em `turma/situacoes/`, no mesmo formato, e entram no pacote com `npm run empacota`. Usam os cenários e as peças públicas. **Só entram com o ok de quem é o alvo**, e nunca são citadas aqui.

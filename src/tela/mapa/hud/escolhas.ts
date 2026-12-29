@@ -10,7 +10,6 @@ const NOMES: Record<string, [nome: string, explica: string]> = {
   cauteloso: ['Cauteloso', ''],
   ousado: ['Ousado', ''],
 }
-const PERGUNTA: Partial<Record<Visao['etapa'], string>> = { caminho: 'Por onde?', aposta: 'Aposta', mista: 'Quanto de coragem?' }
 const TECLAS = ['←', '→']
 
 export const nomeDaOpcao = (id: string) => NOMES[id]?.[0] ?? id
@@ -24,13 +23,13 @@ export function criaEscolhas(aoEscolher: (opcao: string) => void) {
       raiz.hidden = !p?.opcoes.length
       if (!p?.opcoes.length) return
       raiz.replaceChildren(
-        el('p', { textContent: PERGUNTA[p.etapa] ?? '' }),
-        ...p.opcoes.map(({ id, dobro, valores }, i) => {
+        p.pergunta ? el('div', { className: 'pergunta' }, el('h2', { textContent: p.pergunta.titulo }), el('p', { textContent: p.pergunta.texto })) : el('div', { className: 'pergunta' }, el('h2', { textContent: 'Por onde?' })),
+        ...p.opcoes.map(({ id, dobro, valores, texto: nome }, i) => {
           const texto = valores.length ? valores.map(comSinal).join(p.etapa === 'mista' ? ' a ' : ' ou ') : NOMES[id]?.[1]
           return el(
             'button',
             { className: `placa lado-${i}`, onclick: () => aoEscolher(id) },
-            el('strong', { textContent: nomeDaOpcao(id) }),
+            el('strong', { textContent: nome ?? nomeDaOpcao(id) }),
             el('span', { textContent: `${texto ?? ''}${dobro && valores.length ? ', em dobro' : ''}` }),
             el('kbd', { textContent: TECLAS[i] ?? '' }),
           )

@@ -1,0 +1,23 @@
+{
+  "id": "boteco",
+  "camadas": [
+    {
+      "peca": "parede-boteco",
+      "plano": "fundo",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "peca": "mesa",
+      "plano": "meio",
+      "x": -60,
+      "y": 392
+    },
+    {
+      "peca": "mesa",
+      "plano": "meio",
+      "x": 470,
+      "y": 392
+    }
+  ]
+}

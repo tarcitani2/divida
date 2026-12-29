@@ -6,14 +6,14 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**Fases 1 a 7 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. A partida roda na ilha desenhada, no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
+**Fases 1 a 8 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. A partida roda na ilha desenhada, no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
-- Simulação: 58 turnos com 2, 115 com 4 e 259 com 9. Último da metade vence 13,9% com 4 e 4,4% com 9. Profissões entre 0,97 e 1,04 da média.
+- Simulação: 58 turnos com 2, 115 com 4 e 259 com 9. Último da metade vence 16% com 4 e 5,7% com 9. Profissões entre 0,97 e 1,04 da média.
 - Online: três navegadores até o fim, com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
 
 ## Próxima tarefa
 
-Fase 8, conteúdo. A pessoa pediu para seguir por todas as fases sem consulta (D58).
+Fase 9, equilíbrio. A pessoa pediu para seguir por todas as fases sem consulta (D58).
 
 ## Esperando o ok da pessoa
 
@@ -22,7 +22,7 @@ Fase 8, conteúdo. A pessoa pediu para seguir por todas as fases sem consulta (D
 
 ## Referência visual
 
-`turma/referencia/tudo-junto/` é o protótipo aprovado: compare o resultado, não copie o código inteiro. `arte/biblioteca/` tem 70 peças catalogadas.
+`turma/referencia/tudo-junto/` é o protótipo aprovado: compare o resultado, não copie o código inteiro. `arte/biblioteca/` tem 103 peças catalogadas.
 
 ## Não testado
 
@@ -31,4 +31,4 @@ Fase 8, conteúdo. A pessoa pediu para seguir por todas as fases sem consulta (D
 - Duas casas diferentes: o link da internet foi testado de verdade, mas com os dois lados neste PC.
 - Radmin e Hamachi com outra pessoa; o endereço do Radmin já aparece no convite.
 - Celular de verdade e fluidez em PC sem placa de vídeo.
-- O som: nenhuma IA ouviu. Só se sabe que as receitas rodam sem erro.
+- O som: nenhuma IA ouviu. Foram medidos volume, estouro e silêncio de cada faixa e voz.

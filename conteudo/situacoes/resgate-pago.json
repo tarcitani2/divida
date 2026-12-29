@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -350
   },
-  "zonas": [],
   "profissoes": [
     "salva-vidas"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Protetor vencido",
+      "fala": "Camarão em serviço.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
   "montagem": {
     "cenario": "rua-noite",
     "objetos": [

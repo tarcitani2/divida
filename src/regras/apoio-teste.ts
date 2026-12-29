@@ -5,14 +5,18 @@ import mapa from '../../conteudo/mapa.json' with { type: 'json' }
 import personagens from '../../conteudo/personagens.json' with { type: 'json' }
 
 const cena = { cenario: { id: 'x', camadas: [{ peca: 'x', plano: 'fundo', x: 0, y: 0 }] }, objetos: [], ator: { antes: 'parado', susto: 'desespero', depois: 'murcho', x: 200 }, som: {} }
-const situacao = (id: string, dinheiro: number, ...profissoes: string[]) => ({ id, titulo: id, fala: '', tipo: 'sorte' as const, efeito: { dinheiro }, profissoes, cena })
+type Situacao = Conteudo['situacoes'][number]
+const comum = { profissoes: [], interna: false, cena }
+export const sorte = (id: string, dinheiro: number, extra: Partial<Pick<Situacao, 'profissoes' | 'interna'>> = {}): Situacao => ({ ...comum, id, tipo: 'sorte', versoes: [{ titulo: id, fala: '', dinheiro }], ...extra })
+const dilema = (tipo: 'aposta' | 'mista'): Situacao => ({ ...comum, id: tipo, tipo, versoes: [1, 2].map((n) => ({ titulo: `${tipo} ${n}`, pergunta: 'E aí?', opcoes: ['calmo', 'doido'], seguro: 'calma', ganhou: 'deu', perdeu: 'não deu' })) })
+const vira = (lado: 'ganha' | 'perde'): Situacao => ({ ...comum, id: `vira-${lado}`, tipo: 'reviravolta', lado, versoes: [{ titulo: lado, fala: '' }] })
 const profissao = (i: number) => ({ id: `p${i}`, nome: `P${i}`, salario: 100 * i, objeto: 'x', fala: '', cena, vantagem: { texto: '', motivo: 'sorte' as const, quando: 'ganha' as const, fator: 1.5 } })
 
 export const conteudo: Conteudo = {
   mapa: Mapa.parse(mapa),
   economia: Economia.parse(economia),
   personagens,
-  situacoes: [situacao('ganha', 1000), situacao('perde', -800), situacao('conta', -300)],
+  situacoes: [sorte('ganha', 1000), sorte('perde', -800), sorte('conta', -300), dilema('aposta'), dilema('mista'), vira('ganha'), vira('perde')],
   profissoes: Array.from({ length: 12 }, (_, i) => profissao(i + 1)),
 }
 

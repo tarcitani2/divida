@@ -106,8 +106,10 @@ export function criaBoneco(id: string, textura: (id: string, cara: Cara) => Text
       desenha(atras, 0, true)
       const [x, y] = desenha(atras, 1, true)
       mao = { x: x + ombro, y }
-      // pendura na mão e não vira de cabeça para baixo com o braço
-      objeto.position.set(mao.x + 5, Math.min(mao.y, -20) - 2)
+      // pendura na mão e não vira de cabeça para baixo com o braço. Mão no alto passa por trás, para não tapar o rosto
+      const noAlto = mao.y < -62
+      if ((raiz.getChildIndex(objeto) === 0) !== noAlto) raiz.setChildIndex(objeto, noAlto ? 0 : 2)
+      objeto.position.set(mao.x + (noAlto ? 16 : 5), Math.min(mao.y, -20) - (noAlto ? 8 : 2))
       objeto.rotation = Math.sin(fase * 2.2) * 0.07 - raiz.rotation * 0.6
       desenha(alvo.frente ? frente : atras, 1, false)
       desenha(frente, 0, false)

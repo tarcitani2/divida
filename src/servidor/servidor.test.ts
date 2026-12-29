@@ -13,7 +13,7 @@ let s: Awaited<ReturnType<typeof ligaServidor>>
 const SENHA_DA_TURMA = 'cinco palavras soltas de teste'
 beforeAll(async () => {
   const folha = { frames: {}, meta: { image: '', scale: '1', size: { w: 1, h: 1 } }, corpos: {} }
-  writeFileSync(join(raiz, 'turma.pacote'), await fechaPacote({ personagens: [{ id: 'fulano', nome: 'Fulano', cor: '#112233' }], folha, imagem: 'AAAA' }, SENHA_DA_TURMA))
+  writeFileSync(join(raiz, 'turma.pacote'), await fechaPacote({ personagens: [{ id: 'fulano', nome: 'Fulano', cor: '#112233' }], folha, imagem: 'AAAA', situacoes: [] }, SENHA_DA_TURMA))
   cpSync(join(import.meta.dirname, '../../conteudo'), join(raiz, 'conteudo'), { recursive: true })
   mkdirSync(join(raiz, 'dist/tela'), { recursive: true })
   writeFileSync(join(raiz, 'dist/tela/index.html'), 'jogo')

@@ -1,0 +1,55 @@
+{
+  "id": "drone",
+  "tipo": "mista",
+  "titulo": "Drone novo",
+  "pergunta": "Até onde ele vai?",
+  "opcoes": [
+    "Voar baixinho",
+    "Filmar a praia toda"
+  ],
+  "ganhou": "Compraram o seu vídeo!",
+  "perdeu": "O drone pediu asilo.",
+  "variacoes": [
+    {
+      "titulo": "Entrega por drone",
+      "pergunta": "É só um pastel.",
+      "opcoes": [
+        "Até o vizinho",
+        "Até a ilha"
+      ],
+      "ganhou": "O futuro chegou quentinho!",
+      "perdeu": "A gaivota agradece."
+    },
+    {
+      "titulo": "Foto aérea",
+      "pergunta": "Um hotel quer imagens.",
+      "opcoes": [
+        "Só a fachada",
+        "Por cima da piscina"
+      ],
+      "ganhou": "Contrataram por um ano!",
+      "perdeu": "Filmou o que não devia."
+    }
+  ],
+  "montagem": {
+    "cenario": "praia",
+    "objetos": [
+      {
+        "peca": "drone",
+        "movimento": "vai-embora",
+        "x": 280,
+        "y": 250,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "aponta",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "voo-sobe"
+    }
+  }
+}

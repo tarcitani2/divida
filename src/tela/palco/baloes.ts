@@ -1,5 +1,7 @@
 import falas from '../../../conteudo/falas/plateia.json' with { type: 'json' }
 import { comCor, el } from '../nucleo/elementos.ts'
+import { timbre } from '../personagens/jeitos.ts'
+import { som } from '../som/index.ts'
 import type { Humor } from './assento.ts'
 
 const DE: Record<Humor, keyof typeof falas> = { papo: 'antes', atento: 'antes', tenso: 'tenso', zoado: 'zoado', ajudado: 'ajudado', neutro: 'neutro' }
@@ -25,6 +27,7 @@ export function criaBaloes(semente: number, cor: (id: string) => string) {
     b.style.top = `${a.em.y - sobe * k}px`
     raiz.append(b)
     vivos.add(b)
+    som.toca('murmurio', { timbre: timbre(a.id), x: (a.em.x / w) * 2 - 1 })
     const some = () => (b.remove(), vivos.delete(b))
     setTimeout(some, grande ? 4000 : DURA * 1000)
   }

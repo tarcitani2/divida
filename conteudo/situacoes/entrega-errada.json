@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -350
   },
-  "zonas": [],
   "profissoes": [
     "motoboy"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Pedido trocado",
+      "fala": "Quem pediu sopa ganhou bota.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
   "montagem": {
     "cenario": "rua-noite",
     "objetos": [

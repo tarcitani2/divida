@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -300
   },
-  "zonas": [],
   "profissoes": [
     "magico"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Truque revelado",
+      "fala": "A criança viu o fundo falso.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
   "montagem": {
     "cenario": "comercio",
     "objetos": [

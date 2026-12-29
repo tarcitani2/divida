@@ -14,6 +14,8 @@ som.toca('pancada-lata', { peso: 0.8, x: 0.3 })  // peso muda volume e tom; x va
 som.abreEspaco(8, 0.6)                            // baixa a música: dB e tempo de volta
 som.abafa(true)                                   // atrás da cortina
 som.mudaVolume('vozes', 0.5)                      // fica lembrado no aparelho
+som.musica('mapa')                                // a mesma de novo não recomeça
+som.zona('praia')                                 // troca os instrumentos do mapa
 ```
 
 - Só `src/tela/som/` cria nó de áudio. O resto chama pelo **evento**, nunca pelo arquivo.

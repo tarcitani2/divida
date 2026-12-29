@@ -1,0 +1,46 @@
+{
+  "id": "multa",
+  "tipo": "sorte",
+  "titulo": "Multa",
+  "fala": "Era 40, foi 41.",
+  "efeito": {
+    "dinheiro": -450
+  },
+  "variacoes": [
+    {
+      "titulo": "Radar novo",
+      "fala": "Saiu bem na foto.",
+      "efeito": {
+        "dinheiro": -300
+      }
+    },
+    {
+      "titulo": "Multa cancelada",
+      "fala": "O radar tava torto.",
+      "efeito": {
+        "dinheiro": 200
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "envelope",
+        "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 204,
+        "escala": 1.7,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 204
+    },
+    "som": {
+      "virada": "pancada-papel"
+    }
+  }
+}

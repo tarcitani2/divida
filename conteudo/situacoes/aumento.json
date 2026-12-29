@@ -1,0 +1,46 @@
+{
+  "id": "aumento",
+  "tipo": "sorte",
+  "titulo": "Aumento",
+  "fala": "Fala baixo, senão tiram.",
+  "efeito": {
+    "dinheiro": 600
+  },
+  "variacoes": [
+    {
+      "titulo": "Décimo terceiro",
+      "fala": "Dura até quinta.",
+      "efeito": {
+        "dinheiro": 900
+      }
+    },
+    {
+      "titulo": "Hora extra",
+      "fala": "Sua cama sente saudade.",
+      "efeito": {
+        "dinheiro": 350
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "escritorio",
+    "objetos": [
+      {
+        "peca": "dinheiro",
+        "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 206,
+        "escala": 1.9,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "dirige",
+      "susto": "cima",
+      "x": 204
+    },
+    "som": {
+      "virada": "dinheiro-muito"
+    }
+  }
+}

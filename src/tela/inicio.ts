@@ -54,7 +54,19 @@ const loading = criaLoading(telaPreta, () => {
       toques = 0
     }, 100)
 })
-const navegador = criaNavegador(raiz, [...menus, partida, final], loading, voa)
+/** A final cuida da própria música. */
+const faixaDe = (id: string) => ({ partida: 'mapa', final: 'final-suspense' })[id] ?? 'tema-titulo'
+const comMusica = {
+  async espera(semente?: number) {
+    await loading.espera(semente)
+    som.musica(faixaDe(raiz.dataset.tela!))
+  },
+}
+const troca = (id: string) => {
+  voa(id)
+  som.musica(faixaDe(id))
+}
+const navegador = criaNavegador(raiz, [...menus, partida, final], comMusica, troca)
 let conexao: ReturnType<typeof conecta> | undefined
 /** como se apresentar de novo se a conexão cair */
 let credencial: { apelido: string; senha: string } | null = null
@@ -83,7 +95,11 @@ const ctx: Contexto = Object.assign({} as Contexto, {
     }
     ctx.navega('principal')
   },
-  abertura: loading.abertura,
+  async abertura() {
+    som.musica(null)
+    await loading.abertura()
+    som.musica(faixaDe(raiz.dataset.tela!))
+  },
   formata,
 } satisfies Partial<Contexto>)
 

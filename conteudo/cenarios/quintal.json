@@ -1,0 +1,41 @@
+{
+  "id": "quintal",
+  "camadas": [
+    {
+      "peca": "ceu-noite",
+      "plano": "fundo",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "peca": "lua",
+      "plano": "ceu",
+      "x": 80,
+      "y": 120
+    },
+    {
+      "peca": "morros-longe",
+      "plano": "longe",
+      "x": 0,
+      "y": 170
+    },
+    {
+      "peca": "quintal",
+      "plano": "perto",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "peca": "mato-1",
+      "plano": "meio",
+      "x": 30,
+      "y": 398
+    },
+    {
+      "peca": "mato-1",
+      "plano": "meio",
+      "x": 372,
+      "y": 402
+    }
+  ]
+}

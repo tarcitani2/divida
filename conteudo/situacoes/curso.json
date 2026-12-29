@@ -1,0 +1,55 @@
+{
+  "id": "curso",
+  "tipo": "mista",
+  "titulo": "Curso online",
+  "pergunta": "Fique rico em sete aulas.",
+  "opcoes": [
+    "Ver a aula grátis",
+    "Comprar o pacote"
+  ],
+  "ganhou": "Virou o professor do curso!",
+  "perdeu": "A aula sete nunca veio.",
+  "variacoes": [
+    {
+      "titulo": "Loja virtual",
+      "pergunta": "Vender o quê, exatamente?",
+      "opcoes": [
+        "Meias",
+        "Tudo que tem em casa"
+      ],
+      "ganhou": "Esgotou em uma hora!",
+      "perdeu": "Venderam o seu sofá."
+    },
+    {
+      "titulo": "Joguinho próprio",
+      "pergunta": "Você teve uma ideia de jogo.",
+      "opcoes": [
+        "Fazer no papel",
+        "Largar tudo e programar"
+      ],
+      "ganhou": "Todo mundo quer jogar!",
+      "perdeu": "Só sua mãe baixou."
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "notebook",
+        "movimento": "treme",
+        "x": 296,
+        "y": 400,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "raspa",
+      "susto": "desespero",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

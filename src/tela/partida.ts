@@ -16,7 +16,7 @@ import { criaRoleta } from './mapa/hud/roleta.ts'
 import { criaVaral } from './mapa/hud/varal.ts'
 import { criaVez } from './mapa/hud/vez.ts'
 import { votacao } from './mapa/hud/votacao.ts'
-import { CHEGADA, lugarDa } from './mapa/ilha.ts'
+import { CHEGADA, lugarDa, zonaDe } from './mapa/ilha.ts'
 import { relata } from './mapa/relato.ts'
 import { criaTeclado } from './nucleo/teclado.ts'
 import './mapa/hud/hud.css'
@@ -27,6 +27,7 @@ import './palco/palco.css'
 import { som } from './som/index.ts'
 import { comSinal, reais } from './nucleo/texto.ts'
 import { vestuario } from './personagens/elenco.ts'
+import { timbre } from './personagens/jeitos.ts'
 
 /** Estes têm animação própria; o resto vai para o cartaz. */
 const ANIMADOS = ['ordem', 'girou', 'andou', 'escolheu', 'chegou', 'fim']
@@ -82,7 +83,7 @@ export const tela: Tela = {
     /** Só quem está na vez ganha botão, e só depois de a animação acabar. */
     const libera = (p: Visao | null) => {
       const minha = p && ctx.sala.meus.includes(p.vez)
-      if (minha) som.toca('vinheta-vez')
+      if (minha) som.toca(p.pergunta ? 'amigo-pensa' : 'vinheta-vez', { timbre: timbre(p.vez) })
       roleta.libera(!!minha && p.etapa === 'girar')
       escolhas.mostra(minha ? p : null)
       resultado.hidden = p?.etapa !== 'fim'
@@ -131,13 +132,18 @@ export const tela: Tela = {
     /** O que sobe ao palco desta vez, se algo subir. */
     const atoDe = (lista: Acontecimento[]): Ato | undefined => {
       for (const a of lista) {
-        if (a.tipo === 'situacao') return { ...a, resultado: comSinal(a.valor) }
+        if (a.tipo === 'situacao') {
+          const virou = lista.some((x) => x.tipo === 'dinheiro' && x.motivo === 'reviravolta')
+          return { ...a, resultado: comSinal(a.valor), vinheta: virou ? 'vinheta-reviravolta' : a.valor < 0 ? 'vinheta-perdeu' : 'vinheta-ganhou' }
+        }
         if (a.tipo !== 'profissao') continue
         const p = profissao(a.profissao)!
-        return { jogador: a.jogador, titulo: p.nome, fala: p.fala, valor: p.salario, presente: true, resultado: `Salário ${reais(p.salario)}`, cena: a.cena }
+        return { jogador: a.jogador, titulo: p.nome, fala: p.fala, valor: p.salario, presente: true, vinheta: 'vinheta-profissao', resultado: `Salário ${reais(p.salario)}`, cena: a.cena }
       }
     }
     const mostra = (p: Visao) => {
+      som.zona(zonaDe(p.jogadores.find((j) => j.id === p.vez)!))
+      som.musica('mapa')
       cena?.arruma(p)
       varal.atualiza()
       vez.atualiza(p)
@@ -196,7 +202,7 @@ export const tela: Tela = {
       atualiza,
       plateia(aviso) {
         torcida.conta(aviso.zoeira, aviso.ajuda)
-        if (aviso.jogador) palco?.toque(aviso.jogador)
+        if (aviso.jogador && aviso.qual) palco?.toque(aviso.jogador, aviso.qual)
         if (!aviso.final) return
         decidido = aviso
         palco?.decide(aviso.final, aviso.pulou)

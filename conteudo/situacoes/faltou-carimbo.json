@@ -6,11 +6,18 @@
   "efeito": {
     "dinheiro": -500
   },
-  "zonas": [],
   "profissoes": [
     "cartorio"
   ],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Fila errada",
+      "fala": "Era o guichê do lado. O dia todo.",
+      "efeito": {
+        "dinheiro": -300
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [

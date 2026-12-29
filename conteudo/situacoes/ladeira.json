@@ -1,0 +1,55 @@
+{
+  "id": "ladeira",
+  "tipo": "mista",
+  "titulo": "Descida da ladeira",
+  "pergunta": "A bicicleta está sem freio.",
+  "opcoes": [
+    "Ir empurrando",
+    "Descer com tudo"
+  ],
+  "ganhou": "Ganhou a corrida sem querer!",
+  "perdeu": "A ladeira tinha fim.",
+  "variacoes": [
+    {
+      "titulo": "Entrega de bicicleta",
+      "pergunta": "Doze marmitas e uma cestinha.",
+      "opcoes": [
+        "Duas viagens",
+        "Todas de uma vez"
+      ],
+      "ganhou": "Chegou quente e inteira!",
+      "perdeu": "Marmita voadora não existe."
+    },
+    {
+      "titulo": "Passeio ciclístico",
+      "pergunta": "São só oitenta quilômetros.",
+      "opcoes": [
+        "Até a padaria",
+        "Até o fim"
+      ],
+      "ganhou": "Um patrocinador te viu!",
+      "perdeu": "Voltou de guincho."
+    }
+  ],
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "bicicleta",
+        "movimento": "atravessa",
+        "x": 200,
+        "y": 402,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "torce",
+      "susto": "desespero",
+      "x": 110
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

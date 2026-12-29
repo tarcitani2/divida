@@ -26,6 +26,9 @@ export const ZONAS = [
   { id: 'roca', nome: 'ROÇA', cor: '#57b85e', centro: [-21, 18], raio: [33, 23] },
 ]
 
+/** A zona mais perto do ponto, contando o tamanho de cada uma. */
+export const zonaDe = ([a, b]) => ZONAS.map((z) => [Math.hypot((a - z.centro[0]) / z.raio[0], (b - z.centro[1]) / z.raio[1]), z.id]).sort((x, y) => x[0] - y[0])[0][1]
+
 /** Curva suave que passa por todos os pontos. */
 export function curva(p, fechada = false, passo = 0.25) {
   const n = p.length

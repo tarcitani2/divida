@@ -1,0 +1,55 @@
+{
+  "id": "casamento",
+  "tipo": "mista",
+  "titulo": "Presente de casamento",
+  "pergunta": "O que levar pra festa?",
+  "opcoes": [
+    "Um pano de prato",
+    "O mais caro da lista"
+  ],
+  "ganhou": "Devolveram em dinheiro!",
+  "perdeu": "E cancelaram a festa.",
+  "variacoes": [
+    {
+      "titulo": "Padrinho",
+      "pergunta": "Te chamaram pra padrinho.",
+      "opcoes": [
+        "Só o discurso",
+        "Pagar a banda"
+      ],
+      "ganhou": "O discurso viralizou!",
+      "perdeu": "A banda só sabia uma."
+    },
+    {
+      "titulo": "Buquê",
+      "pergunta": "Ele está vindo na sua direção.",
+      "opcoes": [
+        "Dar um passo pro lado",
+        "Pular pra pegar"
+      ],
+      "ganhou": "Venderam a foto pra revista!",
+      "perdeu": "Caiu em cima do bolo."
+    }
+  ],
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "presente",
+        "movimento": "cai-do-alto",
+        "x": 298,
+        "y": 400,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "ombros",
+      "susto": "desespero",
+      "x": 130
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Conteudo } from '../contratos/conteudo.ts'
-import { conteudo, jogador, muda, soCasas } from './apoio-teste.ts'
+import { conteudo, jogador, muda, soCasas, sorte } from './apoio-teste.ts'
 import { opcoes } from './casas.ts'
 import { aplica, criaPartida } from './partida.ts'
 
@@ -48,7 +48,7 @@ test('o azar de ofício só sai para quem tem a profissão', () => {
   const c: Conteudo = {
     ...base,
     economia: { ...base.economia, propria: 1 },
-    situacoes: [...conteudo.situacoes, { ...conteudo.situacoes[0]!, id: 'azar', titulo: 'azar', profissoes: ['p3'] }],
+    situacoes: [...conteudo.situacoes, sorte('azar', -100, { profissoes: ['p3'] })],
   }
   const p = comeca(c)
   const saiu = (id: string | null) => gira(muda(p, p.vez, { profissao: id }), c).acontecimentos.find((a) => a.tipo === 'situacao')!.titulo
@@ -59,7 +59,7 @@ test('o azar de ofício só sai para quem tem a profissão', () => {
 
 test('a mesma situação própria não repete antes de o baralho rodar', () => {
   const base = soCasas('sorte')
-  const c: Conteudo = { ...base, economia: { ...base.economia, propria: 1 }, situacoes: [...conteudo.situacoes, { ...conteudo.situacoes[0]!, id: 'azar', titulo: 'azar', profissoes: ['p3'] }] }
+  const c: Conteudo = { ...base, economia: { ...base.economia, propria: 1 }, situacoes: [...conteudo.situacoes, sorte('azar', -100, { profissoes: ['p3'] })] }
   let p = comeca(c)
   p = { ...p, jogadores: p.jogadores.map((j) => ({ ...j, profissao: 'p3' })) }
   const titulos: string[] = []

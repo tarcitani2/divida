@@ -1,0 +1,55 @@
+{
+  "id": "reforma",
+  "tipo": "mista",
+  "titulo": "Reforma em casa",
+  "pergunta": "Por onde começa?",
+  "opcoes": [
+    "Uma mão de tinta",
+    "Derrubar a parede"
+  ],
+  "ganhou": "Valorizou o imóvel!",
+  "perdeu": "Era ela que segurava o teto.",
+  "variacoes": [
+    {
+      "titulo": "Porta nova",
+      "pergunta": "A antiga range há dez anos.",
+      "opcoes": [
+        "Passar um óleo",
+        "Trocar tudo"
+      ],
+      "ganhou": "O vizinho quis comprar!",
+      "perdeu": "Abriu pro lado errado."
+    },
+    {
+      "titulo": "Pedreiro amigo",
+      "pergunta": "Ele faz barato. Bem barato.",
+      "opcoes": [
+        "Só o rodapé",
+        "A casa inteira"
+      ],
+      "ganhou": "Ficou pronto no prazo!",
+      "perdeu": "Prazo é coisa da sua cabeça."
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "porta",
+        "movimento": "desmonta",
+        "x": 298,
+        "y": 404,
+        "escala": 1.35,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "soco",
+      "susto": "desespero",
+      "x": 130
+    },
+    "som": {
+      "virada": "pancada-madeira"
+    }
+  }
+}
