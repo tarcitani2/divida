@@ -10,6 +10,12 @@ O modo de escrever está em `docs/receitas/versao.md`.
 - Reviravoltas batem mais forte em quem está na frente.
 - No minigame, empate divide o prêmio. Sobreviver em grupo à batata não é mais profissão.
 
+**Corrigido**
+- O placar final tapava o segundo lugar. Ele já tinha perdido, não precisava disso. Agora fica embaixo do palco.
+- No ônibus, quem empatava virava um bolo de gente. Agora dá para ver o rosto de cada atrasado.
+- No celular, metade do elenco morava fora da tela. Voltaram todos, sem explicação.
+- A plateia parou de falar em cima de quem está no palco. Literalmente.
+
 ## 0.8.0 (29/12/2026)
 
 **Novo**
