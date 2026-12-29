@@ -15,6 +15,7 @@ import { criaEquipe } from './equipe.ts'
 import { criaFinal, type Final } from './finais.ts'
 import { montaObjetos } from './objetos.ts'
 import { criaPlateia } from './plateia.ts'
+import { criaRelogio } from './relogio.ts'
 
 /** O que sobe ao palco: uma situação, ou a chegada da profissão. */
 export interface Ato {
@@ -89,7 +90,8 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
   const placa = criaPlaca(peca, ato)
   miolo.addChild(cenario.raiz, objetos.atras, ator.raiz, objetos.frente, equipe.raiz, placa)
 
-  let t = -MONTA - s(TEMPOS.fecha)
+  const relogio = criaRelogio(-MONTA - s(TEMPOS.fecha), VIRADA, PACIENCIA)
+  let t = relogio.t()
   let final: Final | null = null
   let fim: ReturnType<typeof criaFinal> | undefined
   let coberto = false
@@ -150,13 +152,10 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
   trilha.sort(([a], [b]) => a - b)
   const quadro = ({ deltaMS }: { deltaMS: number }) => {
     const dt = Math.min(0.05, deltaMS / 1000)
-    const antes = t
-    t += dt
-    // o final vem do servidor: sem ele, segura a respiração um pouco
-    if (t >= VIRADA && !final) {
-      if (t < VIRADA + PACIENCIA) t = Math.min(t, antes < VIRADA ? VIRADA - 0.001 : antes)
-      else final = 'neutro'
-    }
+    const passo = relogio.avanca(dt, !!final)
+    const { antes } = passo
+    t = passo.t
+    if (passo.desistiu) final ??= 'neutro'
     while (trilha[0] && t >= trilha[0][0]) {
       const [quando, evento] = trilha.shift()!
       if (t - quando < 0.3) som.toca(evento(), { timbre: timbre(jogador) }) // pulou: o que ficou para trás não toca
@@ -215,13 +214,14 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     /** O servidor decidiu. Se veio antes da hora, alguém pulou: vai direto para a virada. */
     decide(f: Final, pulou: boolean) {
       final ??= f
-      if (pulou && t < VIRADA) t = Math.max(-MONTA + 0.01, VIRADA - 0.02)
+      if (pulou && t < VIRADA) relogio.pula(VIRADA - 0.02)
     },
     /** Segundo "Pular": já se viu o resultado. */
     encerra() {
-      if (t > VIRADA && t < FIM) t = FIM
+      if (t > VIRADA && t < FIM) relogio.pula(FIM)
     },
     desmonta() {
+      if (raiz.destroyed) return // a tela saiu no meio da cena
       app.ticker.remove(quadro)
       baloes.desmonta()
       equipe.desmonta()

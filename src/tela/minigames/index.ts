@@ -163,6 +163,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     /** A partida andou sem esta tela ver o fim: não segura ninguém. */
     encerra: () => acabou < 0 && pronto(),
     desmonta() {
+      if (cena.destroyed) return // a tela saiu no meio do jogo
       app.ticker.remove(quadro)
       controles.desmonta()
       painel.remove()
