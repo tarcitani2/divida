@@ -5,10 +5,10 @@
   "objeto": "chave",
   "cenario": "comercio",
   "vantagem": {
-    "texto": "Vende até sombra: na Sorte, ganho rende 30% a mais",
+    "texto": "Vende até sombra: na Sorte, ganho rende 40% a mais",
     "motivo": "sorte",
     "quando": "ganha",
-    "fator": 1.3
+    "fator": 1.4
   },
   "fala": "Vista para o mar, se subir no telhado."
 }

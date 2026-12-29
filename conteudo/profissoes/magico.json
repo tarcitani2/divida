@@ -5,10 +5,10 @@
   "objeto": "cartola-coelho",
   "cenario": "comercio",
   "vantagem": {
-    "texto": "Some com a conta: na Sorte, prejuízo cai 30%",
+    "texto": "Some com a conta: na Sorte, prejuízo cai 45%",
     "motivo": "sorte",
     "quando": "perde",
-    "fator": 0.7
+    "fator": 0.55
   },
   "fala": "O coelho é meu sócio."
 }

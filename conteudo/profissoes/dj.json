@@ -5,10 +5,10 @@
   "objeto": "vinil",
   "cenario": "sala",
   "vantagem": {
-    "texto": "Sabe sair de fininho: na Aposta, perde 30% a menos",
+    "texto": "Sabe sair de fininho: na Aposta, perde só metade",
     "motivo": "aposta",
     "quando": "perde",
-    "fator": 0.7
+    "fator": 0.5
   },
   "fala": "Essa é pra dançar coladinho."
 }

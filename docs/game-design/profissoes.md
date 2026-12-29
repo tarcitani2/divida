@@ -10,14 +10,14 @@ Doze, uma por arquivo em `conteudo/profissoes/`. **A lista é provisória**: a I
 | Dono de pastelaria | R$ 300 | Bom de caixa: na Mista, ganho rende 30% a mais |
 | Técnico de informática | R$ 280 | Desliga e liga de novo: na Mista, perde 40% a menos |
 | Salva-vidas | R$ 270 | Nada contra a maré: Reviravolta ruim cai 30% |
-| DJ de casamento | R$ 250 | Sabe sair de fininho: na Aposta, perde 30% a menos |
+| DJ de casamento | R$ 250 | Sabe sair de fininho: na Aposta, perde só metade |
 | Motoboy | R$ 250 | Desvia de tudo: na Sorte, prejuízo cai pela metade |
-| Criador de galinhas | R$ 220 | De grão em grão: na Aposta, ganho rende 20% a mais |
-| Corretor | R$ 200 | Vende até sombra: na Sorte, ganho rende 30% a mais |
-| Mágico de festa | R$ 200 | Some com a conta: na Sorte, prejuízo cai 30% |
+| Criador de galinhas | R$ 220 | De grão em grão: na Aposta, ganho rende 25% a mais |
+| Corretor | R$ 200 | Vende até sombra: na Sorte, ganho rende 40% a mais |
+| Mágico de festa | R$ 200 | Some com a conta: na Sorte, prejuízo cai 45% |
 | Concurseiro | R$ 180 | Estudou o edital: aposta certa rende 40% a mais |
 | Coach | R$ 150 | Nunca é prejuízo, é lição: Reviravolta ruim cai pela metade |
-| Influencer | R$ 120 | Viraliza: ganho de Reviravolta rende metade a mais |
+| Influencer | R$ 120 | Viraliza: ganho de Reviravolta rende 40% a mais |
 
 ## Molde
 
@@ -32,5 +32,5 @@ Doze, uma por arquivo em `conteudo/profissoes/`. **A lista é provisória**: a I
 
 ## Equilíbrio
 
-- Nenhuma ganha mais de 1,5 vez a média: `npm run simula` mostra a tabela. Hoje todas ficam entre 0,97 e 1,04.
+- Nenhuma ganha mais de 1,5 vez a média: `npm run simula` mostra a tabela. Hoje todas ficam entre 0,98 e 1,03.
 - O objeto entra por cima, sem trocar a roupa: a pessoa tem que continuar reconhecível.

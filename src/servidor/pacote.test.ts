@@ -28,3 +28,7 @@ test('senha errada ou arquivo mexido não abre', async () => {
   expect(await abrePacote(mexido, SENHA)).toBeNull()
   expect(await abrePacote(Buffer.from('lixo'), SENHA)).toBeNull()
 })
+test('senha certa num pacote de outra versão não leva a culpa', async () => {
+  const velho = await fechaPacote({ ...turma, folha: undefined } as unknown as Turma, SENHA)
+  await expect(abrePacote(velho, SENHA)).rejects.toThrow('outra versão')
+})

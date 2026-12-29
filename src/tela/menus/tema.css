@@ -97,7 +97,7 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .comecou { opacity: 0.6; }
 
 /* escolha de personagem: silhueta enquanto está livre, holofote quando alguém pega */
-.elenco { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 8px; }
+.elenco { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--jh) * 0.085) 8px; }
 .personagem, .personagem:hover:enabled { position: relative; display: grid; justify-items: center; align-content: end; min-height: calc(var(--jh) * 0.27); padding: 0 0 4px; border: 0; background: none; color: #fff; line-height: 1.1; transition: transform 0.3s var(--pula); }
 .personagem:disabled { opacity: 1; }
 .personagem .retrato { position: relative; height: calc(var(--jh) * 0.18); filter: brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); transition: filter 0.15s; }

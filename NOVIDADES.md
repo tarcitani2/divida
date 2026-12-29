@@ -2,6 +2,14 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.9.0 (29/12/2026)
+
+**Mudou**
+- Todo mundo começa com metade do dinheiro. O jogo se chama (Dí)vida, e quase ninguém devia nada. Resolvido.
+- Apostar no seguro rende menos, arriscar dói mais. Na média dá no mesmo. Sim, a gente fez a conta milhares de vezes.
+- Reviravoltas batem mais forte em quem está na frente.
+- No minigame, empate divide o prêmio. Sobreviver em grupo à batata não é mais profissão.
+
 ## 0.8.0 (29/12/2026)
 
 **Novo**

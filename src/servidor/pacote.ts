@@ -19,17 +19,21 @@ export async function fechaPacote(turma: Turma, senha: string): Promise<Buffer> 
   return Buffer.concat([MARCA, sal, vetor, cifra.getAuthTag(), corpo])
 }
 
-/** Nulo se a senha não for essa ou se o arquivo não estiver inteiro. */
+/** Nulo se a senha não for essa ou se o arquivo não estiver inteiro. Abriu, mas o formato é outro? Lança erro. */
 export async function abrePacote(pacote: Buffer, senha: string): Promise<Turma | null> {
   let i = MARCA.length
   const pega = (n: number) => pacote.subarray(i, (i += n))
   const [sal, vetor, selo] = [pega(SAL), pega(VETOR), pega(SELO)]
   if (!pacote.subarray(0, MARCA.length).equals(MARCA) || selo.length < SELO) return null
+  let dentro: unknown
   try {
     const decifra = createDecipheriv('aes-256-gcm', await chaveDe(senha, sal), vetor).setAuthTag(selo)
     const corpo = Buffer.concat([decifra.update(pacote.subarray(i)), decifra.final()])
-    return Turma.parse(JSON.parse(gunzipSync(corpo).toString('utf8')))
+    dentro = JSON.parse(gunzipSync(corpo).toString('utf8'))
   } catch {
     return null
   }
+  const turma = Turma.safeParse(dentro)
+  if (!turma.success) throw new Error('O pacote da turma é de outra versão do jogo. Peça o instalador novo.')
+  return turma.data
 }

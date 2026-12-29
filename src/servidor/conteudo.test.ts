@@ -1,5 +1,7 @@
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
+import { patrimonio } from '../regras/dinheiro.ts'
+import { joga } from '../regras/simulacao.ts'
 import { leConteudo, preparaInternas } from './conteudo.ts'
 
 const RAIZ = join(import.meta.dirname, '../..')
@@ -25,4 +27,23 @@ test('piada interna usa o mesmo molde, e a errada é recusada', () => {
   const molde = { id: 'nossa', tipo: 'sorte', titulo: 'Nossa', fala: 'Só a gente entende.', efeito: { dinheiro: 10 }, montagem: { cenario: 'sala', objetos: [], ator: { antes: 'parado', susto: 'cima' } } }
   expect(preparaInternas(RAIZ, [molde])).toMatchObject([{ id: 'nossa', interna: true, versoes: [{ titulo: 'Nossa' }] }])
   expect(() => preparaInternas(RAIZ, [{ ...molde, montagem: { ...molde.montagem, cenario: 'lua' } }])).toThrow('lua')
+})
+test('com os valores de verdade: a dívida aparece, ninguém domina e quem está mal ainda vence', () => {
+  let [devem, viradas] = [0, 0]
+  const oficio = new Map<string, { soma: number; vezes: number }>()
+  for (let i = 0; i < 400; i++) {
+    const { partida, viradaDoUltimo } = joga(4, i, c)
+    const contas = partida.jogadores.map(patrimonio)
+    const media = contas.reduce((a, b) => a + b, 0) / 4
+    viradas += Number(viradaDoUltimo) / 400
+    partida.jogadores.forEach((j, k) => {
+      devem += Number(j.divida > 0) / 1600
+      const o = oficio.get(j.profissao!) ?? { soma: 0, vezes: 0 }
+      oficio.set(j.profissao!, { soma: o.soma + contas[k]! / media, vezes: o.vezes + 1 })
+    })
+  }
+  expect(devem).toBeGreaterThan(0.15)
+  expect(devem).toBeLessThan(0.45)
+  expect(viradas).toBeGreaterThan(0.1) // o justo seria 0,25
+  for (const [id, { soma, vezes }] of oficio) expect(soma / vezes, id).toBeLessThan(1.5)
 })

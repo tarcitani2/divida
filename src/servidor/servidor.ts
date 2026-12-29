@@ -62,7 +62,8 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
     return true
   }
   const lembrada = existsSync(pacote) && cofre?.le()
-  if (lembrada) await destranca(lembrada)
+  // pacote que não serve não impede o jogo de abrir: entram os genéricos
+  if (lembrada) await destranca(lembrada).catch((erro) => console.error(erro))
 
   const conta = () => {
     const { http, nome, senha, link } = publica!
@@ -110,7 +111,7 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
   const daRede = (p: Pedido, recusa: (motivo: string) => void): string | void | false => {
     if (p.tipo === 'destrancar') {
       if (!existsSync(pacote)) return 'Este jogo veio sem o pacote da turma.'
-      return void destranca(p.senha).then((abriu) => abriu || recusa('Essa senha não abre o pacote da turma.'))
+      return void destranca(p.senha).then((abriu) => abriu || recusa('Essa senha não abre o pacote da turma.'), (erro: Error) => recusa(erro.message))
     }
     if (p.tipo === 'fechar') return fecha()
     if (p.tipo === 'abrir') {

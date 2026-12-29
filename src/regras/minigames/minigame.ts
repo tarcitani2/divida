@@ -22,6 +22,14 @@ export interface Minigame<E, V extends Vista = Vista> {
   premios(e: E, valores: Valores, acaso: Acaso): Record<string, number>
 }
 
-/** Prêmio por colocação, do melhor grupo para o pior. Empatados recebem igual; o último paga o mico. */
-export const porLugar = (grupos: string[][], { premios, castigo }: Valores) =>
-  Object.fromEntries(grupos.flatMap((g, i) => g.map((id) => [id, i && i === grupos.length - 1 ? castigo : (premios[i] ?? 0)])))
+/** Prêmio por colocação, do melhor grupo para o pior. Empatados dividem o que os lugares deles valem; o último paga o mico. */
+export function porLugar(grupos: string[][], { premios, castigo }: Valores) {
+  let lugar = 0
+  return Object.fromEntries(
+    grupos.flatMap((g, i) => {
+      const soma = premios.slice(lugar, (lugar += g.length)).reduce((a, b) => a + b, 0)
+      const valor = i && i === grupos.length - 1 ? castigo : Math.round(soma / g.length / 10) * 10
+      return g.map((id) => [id, valor])
+    }),
+  )
+}

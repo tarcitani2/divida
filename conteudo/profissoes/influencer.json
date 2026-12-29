@@ -5,10 +5,10 @@
   "objeto": "celular",
   "cenario": "sala",
   "vantagem": {
-    "texto": "Viraliza: ganho de Reviravolta rende metade a mais",
+    "texto": "Viraliza: ganho de Reviravolta rende 40% a mais",
     "motivo": "reviravolta",
     "quando": "ganha",
-    "fator": 1.5
+    "fator": 1.4
   },
   "fala": "Link na bio, gente."
 }

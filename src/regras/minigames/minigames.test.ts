@@ -3,6 +3,7 @@ import { conteudo, soCasas } from '../apoio-teste.ts'
 import { aplica, criaPartida } from '../partida.ts'
 import { batata } from './batata.ts'
 import { minigames, qualMinigame } from './index.ts'
+import { porLugar } from './minigame.ts'
 import { onibus } from './onibus.ts'
 import { racha } from './racha.ts'
 
@@ -30,9 +31,15 @@ test('batata: três estouram, o último a estourar fica melhor, e quem sobra gan
   roda(60, (dt) => batata.passa(e, dt, meio))
   expect(batata.acabou(e)).toBe(true)
   const p = batata.premios(e, minigame, meio)
-  expect(Object.keys(p)).toHaveLength(5)
-  expect(Object.values(p).filter((v) => v === minigame.premios[0])).toHaveLength(2)
-  expect(p.a).toBe(minigame.castigo)
+  expect(p).toEqual(porLugar([['d', 'e'], ['c'], ['b'], ['a']], minigame))
+})
+test('empatados dividem os prêmios dos lugares que ocupam: mesa cheia não faz chover dinheiro', () => {
+  const valores = { ...minigame, premios: [500, 300, 150], castigo: -150 }
+  expect(porLugar([['a'], ['b'], ['c'], ['d']], valores)).toEqual({ a: 500, b: 300, c: 150, d: -150 })
+  expect(porLugar([['a', 'b'], ['c'], ['d']], valores)).toEqual({ a: 400, b: 400, c: 150, d: -150 })
+  const cheia = porLugar([['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'], ['j'], ['k'], ['l']], valores)
+  expect(cheia).toMatchObject({ a: 110, i: 110, j: 0, l: -150 })
+  expect(porLugar([['a', 'b']], valores)).toEqual({ a: 400, b: 400 })
 })
 test('ônibus: segurar sem parar derruba; dosar o fôlego chega antes', () => {
   const e = onibus.cria(['afobado', 'esperto', 'parado'], meio)

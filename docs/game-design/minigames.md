@@ -18,7 +18,7 @@ Saem em rodízio, para não repetir. **Racha a conta** não entra quando duas pe
 |---|---|
 | Duração | Até 16 s, mais 5 s de explicação com um rato demonstrando |
 | Controle | Um botão por pessoa: Espaço no online; A, F, J e L no mesmo PC |
-| Prêmio | R$ 500, 300 e 150 para os três primeiros. O último perde 150 |
+| Prêmio | R$ 500, 300 e 150 para os três primeiros. O último perde 150. Empatados dividem os prêmios dos lugares deles |
 | Conta | Valores próprios, em `economia.json` |
 
 - Quem é bom ganha mais vezes, não sempre. Perder custa pouco; o castigo é visual.

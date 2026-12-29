@@ -16,6 +16,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | Regra, dinheiro, casa, vitória | `docs/game-design/regras.md`, `src/regras/AGENTS.md` |
 | Situação nova (piada, evento) | `docs/receitas/nova-situacao.md` |
 | Minigame | `docs/game-design/minigames.md` |
+| Valores e equilíbrio | `docs/game-design/equilibrio.md` |
 | Profissão | `docs/game-design/profissoes.md` |
 | Fluxo do turno, plateia, câmera | `docs/gameplay/turno.md`, `docs/gameplay/plateia.md` |
 | Movimento, pose, deformação | `docs/animacao/principio.md`, `docs/animacao/poses.md` |

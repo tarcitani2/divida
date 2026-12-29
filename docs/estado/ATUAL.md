@@ -6,19 +6,21 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**Fases 1 a 8 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. A partida roda na ilha desenhada, no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
+**Fases 1 a 9 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
-- Simulação: 58 turnos com 2, 115 com 4 e 259 com 9. Último da metade vence 16% com 4 e 5,7% com 9. Profissões entre 0,97 e 1,04 da média.
-- Online: três navegadores até o fim, com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
+- Equilíbrio medido: `docs/game-design/equilibrio.md`.
+- Online, na Fase 6: três navegadores com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
 
 ## Próxima tarefa
 
-Fase 9, equilíbrio. A pessoa pediu para seguir por todas as fases sem consulta (D58).
+**Noite de teste com a turma**, com o roteiro de `docs/game-design/equilibrio.md`. Depois dela, corrigir e fechar a 1.0.
 
 ## Esperando o ok da pessoa
 
 - Jogar e aprovar cada fase, juntar na `main`, etiquetar, enviar e publicar.
 - Escolher a senha da turma e rodar `npm run empacota`: sem isso, o instalador sai só com genéricos.
+- Trocar o que não gostar nas profissões, nos minigames, nos textos e na música.
+- Contar personalidade e piadas internas, e gravar as vozes, se quiserem.
 
 ## Referência visual
 

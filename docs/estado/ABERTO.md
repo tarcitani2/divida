@@ -6,7 +6,7 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 |---|---|---|
 | Símbolo das casas de Pagamento, Profissão e Minigame | R$ verde, maleta azul e estrela rosa | A pessoa olhar e aprovar |
 | Lista de profissões e salários | Doze, em `conteudo/profissoes/` | Ler a lista e trocar as que não tiverem graça para a turma |
-| Valores de tudo | `conteudo/economia.json` | Calibrar com partidas simuladas |
+| Valores de tudo | Calibrados com partidas simuladas | Confirmar na noite de teste, com o roteiro de `docs/game-design/equilibrio.md` |
 | O que conta como patrimônio | Dinheiro menos dívidas; a lista de bens existe, vazia | Somar bens (casa, carro, negócio), com valor que muda |
 | Número exato de casas | 102 pela rua, 94 pela passarela | Medir com a turma jogando |
 | Zonas além das quatro atuais | Centrão, Praia, Morro e Roça | Duas a mais, ligadas às profissões |
@@ -18,7 +18,6 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 | Começo com som liberado | Interruptor de luz antes da abertura | Ver `docs/som/tecnica.md` |
 | Pular o final no online | Só se todos apertarem | Igual |
 | Juros do empréstimo | 20%, cobrados uma vez, na hora do empréstimo | Igual, para a dívida não virar bola de neve |
-| Bônus de chegada | 1º R$ 1.000, 2º R$ 600, 3º R$ 300 | Calibrar com partidas simuladas |
 | Animação do sorteio da ordem | Lista simples, aparecendo um nome por vez | Definir com os menus |
 | Votação para encerrar | Mais da metade dos conectados; quem não vota conta como não | Igual |
 | Senha da turma, para o pacote cifrado | Nenhuma; sem ela o instalador sai só com genéricos | A pessoa escolhe uma frase de 5 palavras ou mais e roda `npm run empacota` |

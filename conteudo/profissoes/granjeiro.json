@@ -5,10 +5,10 @@
   "objeto": "galinha",
   "cenario": "rua-noite",
   "vantagem": {
-    "texto": "De grão em grão: na Aposta, ganho rende 20% a mais",
+    "texto": "De grão em grão: na Aposta, ganho rende 25% a mais",
     "motivo": "aposta",
     "quando": "ganha",
-    "fator": 1.2
+    "fator": 1.25
   },
   "fala": "Essa aqui é a gerente."
 }
