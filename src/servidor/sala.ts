@@ -2,6 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto'
 import type { Conteudo } from '../contratos/conteudo.ts'
 import type { Aberta, Aviso, FECHOU, Pedido } from '../contratos/mensagens.ts'
 import type { Acontecimento } from '../contratos/partida.ts'
+import { TEMPOS } from '../contratos/tempos.ts'
 import { acaoSegura, aplica, criaPartida } from '../regras/partida.ts'
 import { acontecimentosVisiveis, visaoDe } from '../regras/visao.ts'
 import type { Guarda, Salvo } from './guarda.ts'
@@ -58,22 +59,23 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   const contaTodas = (aconteceu: Acontecimento[] = []) => pessoas.forEach((p) => conta(p, aconteceu))
 
   /** Quem some por 45 segundos não trava a mesa. Só com a sala aberta e alguém para ver. */
-  const marcaPrazo = () => {
+  const marcaPrazo = (aconteceu: Acontecimento[] = []) => {
     clearTimeout(relogio)
     vence = null
     if (!aberta || momento !== 'partida' || !partida || partida.etapa.tipo === 'fim' || !pessoas.size) return
-    vence = Date.now() + PRAZO
+    const espera = PRAZO + duracao(aconteceu)
+    vence = Date.now() + espera
     relogio = setTimeout(() => {
       const r = aplica(partida!, acaoSegura(partida!, conteudo), conteudo, conectados())
       if (r.ok) muda({ ...r, acontecimentos: [{ tipo: 'ausente', jogador: partida!.vez }, ...r.acontecimentos] })
-    }, PRAZO)
+    }, espera)
   }
   const conectados = () => (partida?.ordem ?? []).filter((id) => conectado(id) || !aberta)
 
   const muda = (r: Extract<ReturnType<typeof aplica>, { ok: true }>) => {
     const outraEtapa = r.partida.turno !== partida?.turno || r.partida.etapa !== partida.etapa
     partida = r.partida
-    if (outraEtapa) marcaPrazo()
+    if (outraEtapa) marcaPrazo(r.acontecimentos)
     grava()
     contaTodas(r.acontecimentos)
   }
@@ -220,4 +222,14 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       comecou: momento === 'partida',
     }),
   }
+}
+
+/** Quanto a tela leva para contar o que aconteceu: ninguém perde tempo de jogar vendo a animação. */
+function duracao(lista: Acontecimento[]) {
+  const [girou, ordem] = [lista.find((a) => a.tipo === 'girou'), lista.find((a) => a.tipo === 'ordem')]
+  return (
+    (girou ? TEMPOS.giro + girou.valor * TEMPOS.passo : 0) +
+    (ordem ? ordem.ordem.length * TEMPOS.nomeDaOrdem : 0) +
+    (ordem || lista.some((a) => a.tipo === 'dinheiro') ? TEMPOS.cartaz : 0)
+  )
 }

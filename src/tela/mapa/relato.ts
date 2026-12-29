@@ -1,17 +1,9 @@
 import type { Acontecimento, Motivo } from '../../contratos/partida.ts'
 import type { Contexto } from '../nucleo/tela.ts'
+import { nomeDaOpcao } from './hud/escolhas.ts'
 import { comSinal, reais } from '../nucleo/texto.ts'
 
-export const TRECHOS: Record<string, string> = { inicio: 'Início', passarela: 'Passarela, vale em dobro', rua: 'Rua de baixo', final: 'Trecho final' }
-
-export const OPCOES: Record<string, string> = {
-  passarela: 'Passarela: mais curta e sem pagamento',
-  rua: 'Rua de baixo: mais longa e tranquila',
-  seguro: 'Seguro',
-  arriscado: 'Arriscado',
-  cauteloso: 'Cauteloso',
-  ousado: 'Ousado',
-}
+const TRECHOS: Record<string, string> = { inicio: 'Início', passarela: 'Passarela, vale em dobro', rua: 'Rua de baixo', final: 'Trecho final' }
 
 const MOTIVOS: Record<Motivo, string> = {
   inicio: 'Dinheiro inicial',
@@ -34,7 +26,7 @@ export function relata(a: Acontecimento, nome: Contexto['nome']): string {
     case 'andou':
       return `${nome(a.jogador)} parou na casa ${a.posicao.casa + 1} (${TRECHOS[a.posicao.trecho] ?? a.posicao.trecho}).`
     case 'escolheu':
-      return `${nome(a.jogador)} escolheu: ${OPCOES[a.opcao] ?? a.opcao}.`
+      return `${nome(a.jogador)} escolheu: ${nomeDaOpcao(a.opcao)}.`
     case 'situacao':
       return `${a.titulo}. “${a.fala}”`
     case 'dinheiro':

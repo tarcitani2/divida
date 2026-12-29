@@ -7,9 +7,11 @@ const TIPOS: Record<string, string> = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
 }
 // a tela do app se liga à sala de outra pessoa, em outro endereço
-const POLITICA = "default-src 'self'; connect-src 'self' ws: wss:"
+const POLITICA = "default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:"
 
 /** Entrega só o que está na pasta publicada. */
 export async function entrega(req: IncomingMessage, res: ServerResponse, pasta: string) {

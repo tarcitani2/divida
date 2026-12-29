@@ -1,5 +1,5 @@
-import { el } from '../nucleo/elementos.ts'
-import type { Contexto } from '../nucleo/tela.ts'
+import { el } from '../../nucleo/elementos.ts'
+import type { Contexto } from '../../nucleo/tela.ts'
 
 /** Volta de quem perdeu a chave: a pessoa pede o lugar, o dono confirma. */
 export function lugares(ctx: Contexto): HTMLElement[] {

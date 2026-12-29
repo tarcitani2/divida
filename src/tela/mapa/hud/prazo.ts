@@ -1,11 +1,11 @@
-import { el } from '../nucleo/elementos.ts'
-import type { Contexto } from '../nucleo/tela.ts'
+import { el } from '../../nucleo/elementos.ts'
+import type { Contexto } from '../../nucleo/tela.ts'
 
 const AVISA = 15_000
 
 /** Aviso dos últimos 15 segundos antes de o jogo jogar por quem sumiu. */
-export function criaEspera(ctx: Contexto) {
-  const raiz = el('p', { className: 'espera', hidden: true })
+export function criaPrazo(ctx: Contexto) {
+  const raiz = el('p', { className: 'prazo', hidden: true })
   let fim: number | null = null
   const mostra = () => {
     const falta = fim === null ? Infinity : fim - Date.now()

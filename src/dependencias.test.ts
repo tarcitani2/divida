@@ -23,6 +23,7 @@ test('cada pasta só importa o que pode', () => {
   for (const arquivo of arquivos) {
     const [pasta, sub] = arquivo.split('/') as [string, string]
     for (const alvo of alvos(arquivo, readFileSync(join(SRC, arquivo), 'utf8'))) {
+      if (pasta === 'tela' && alvo.startsWith('../arte/folhas/')) continue
       const [outra, outraSub] = alvo.split('/') as [string, string]
       const permitido = outra === pasta || PODE[pasta]?.includes(outra)
       const vizinha = pasta === 'tela' && outra === 'tela' && arquivo.split('/').length > 2 && alvo.split('/').length > 2

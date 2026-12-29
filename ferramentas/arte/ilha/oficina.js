@@ -1,0 +1,81 @@
+// Pinta tudo e devolve imagens e medidas. Quem grava os arquivos é ferramentas/arte/pinta-ilha.cjs.
+import { AREA, pintaChao } from './chao.js'
+import { espalha } from './enfeites.js'
+import { paraTela, trilha } from './forma.js'
+import { boneco, COR_DO_BONECO, pintaCasa, placa, vaoDaPassarela } from './pecas.js'
+import { recorta, tela } from './tinta.js'
+
+const ESCALA_DO_CHAO = 2
+const ESCALA_DA_FOLHA = 2.6
+const LADO = 2048
+const PLACAS = { largada: 'LARGADA', chegada: 'CHEGADA', centrao: 'CENTRÃO', praia: 'PRAIA', morro: 'MORRO', roca: 'ROÇA' }
+
+const abre = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error(src)); i.src = src })
+
+/** Junta as peças numa folha só, no formato de folha do PixiJS. */
+function empacota(pecas) {
+  const folha = tela(LADO, LADO)
+  const g = folha.getContext('2d')
+  g.imageSmoothingQuality = 'high'
+  const frames = {}
+  let [x, y, linha] = [2, 2, 0]
+  for (const [id, p] of Object.entries(pecas).sort((a, b) => b[1].arte.height / b[1].escala - a[1].arte.height / a[1].escala)) {
+    const k = ESCALA_DA_FOLHA / p.escala
+    const [w, h] = [Math.ceil(p.arte.width * k), Math.ceil(p.arte.height * k)]
+    if (x + w + 2 > LADO) [x, y, linha] = [2, y + linha + 2, 0]
+    if (y + h + 2 > LADO) throw new Error(`A folha encheu em ${id}`)
+    g.drawImage(p.arte, x, y, w, h)
+    frames[id] = { frame: { x, y, w, h }, anchor: { x: p.ancora[0], y: p.ancora[1] } }
+    x += w + 2
+    linha = Math.max(linha, h)
+  }
+  const usada = tela(LADO, y + linha + 2)
+  usada.getContext('2d').drawImage(folha, 0, 0)
+  return { imagem: usada.toDataURL('image/webp', 0.9), dados: { frames, meta: { image: 'mapa.webp', scale: String(ESCALA_DA_FOLHA), size: { w: usada.width, h: usada.height } } } }
+}
+
+/** Um passo e pouco além da última casa: é onde a turma espera depois de chegar. */
+const depoisDoFim = (id, trechos) => {
+  const [[a, b], [c, d]] = trechos[id].casas.slice(-2)
+  return [c + (c - a) * 1.3, d + (d - b) * 1.3, 0]
+}
+
+window.pinta = async (mapa, catalogo) => {
+  await document.fonts.load("20px 'Patrick Hand'", 'ÇÃ?')
+  const trechos = trilha(mapa)
+  const itens = espalha(trechos)
+  const pecas = {}
+  for (const p of catalogo.filter((c) => c.id.startsWith('mapa-')))
+    for (const [i, arquivo] of p.arquivos.entries()) {
+      const arte = await abre(`../../../arte/${arquivo}`)
+      pecas[p.arquivos.length > 1 ? `${p.id}-${i + 1}` : p.id] = { arte, escala: arte.width / p.tamanho[0], ancora: p.ancora }
+    }
+  Object.entries(PLACAS).forEach(([id, texto], i) => (pecas[`placa-${id}`] = placa(texto, i + 1)))
+  for (const id of Object.keys(COR_DO_BONECO)) pecas[`boneco-${id}`] = boneco(id)
+  for (const tipo of new Set(mapa.trechos.flatMap((t) => t.casas))) pecas[`casa-${tipo}`] = recorta([-15, -9, 15, 14], (g) => pintaCasa(g, tipo), { fio: 0.5, sombra: 0.5 })
+  const ponte = mapa.trechos.filter((t) => trechos[t.id].alta).flatMap((t) =>
+    t.casas.map((tipo, i) => {
+      const id = `ponte-${i + 1}`
+      pecas[id] = vaoDaPassarela(trechos[t.id].casas, i, tipo)
+      const [a, b] = trechos[t.id].casas[i]
+      const [x, y] = paraTela(a, b)
+      return { peca: id, x, y, ordem: b + 0.2 }
+    }),
+  )
+  const lugar = (c) => {
+    const [x, y] = paraTela(...c)
+    return { x, y, ordem: c[1], alta: c[2] > 3 }
+  }
+  return {
+    chao: pintaChao(trechos, mapa, ESCALA_DO_CHAO).map((c) => c.toDataURL('image/webp', 0.86)),
+    folha: empacota(pecas),
+    ilha: {
+      area: AREA,
+      largada: lugar([...trechos[mapa.largada].linha[0], 0]),
+      chegada: lugar(depoisDoFim(mapa.trechos.find((t) => !t.segue.length).id, trechos)),
+      trechos: Object.fromEntries(Object.entries(trechos).map(([id, t]) => [id, t.casas.map(lugar)])),
+      itens,
+      ponte,
+    },
+  }
+}

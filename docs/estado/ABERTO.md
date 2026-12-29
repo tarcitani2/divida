@@ -4,11 +4,11 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 
 | Assunto | Provisório | Sugestão da IA |
 |---|---|---|
-| Símbolo das casas de Pagamento, Profissão e Minigame | Só texto | Desenhar na Fase 3 |
+| Símbolo das casas de Pagamento, Profissão e Minigame | R$ verde e maleta azul; Minigame ainda sem | A pessoa olhar e aprovar |
 | Lista de profissões e salários | Nenhuma; precisa de pelo menos 12 | Ver `docs/game-design/profissoes.md` |
 | Valores de tudo | `conteudo/economia.json` | Calibrar com partidas simuladas |
 | O que conta como patrimônio | Dinheiro menos dívidas; a lista de bens existe, vazia | Somar bens (casa, carro, negócio), com valor que muda |
-| Número exato de casas | Cerca de 100 | Medir com partidas simuladas |
+| Número exato de casas | 102 pela rua, 94 pela passarela | Medir com a turma jogando |
 | Zonas além das quatro atuais | Centrão, Praia, Morro e Roça | Duas a mais, ligadas às profissões |
 | 12 placares na tela do celular | Varal encolhido | Mostrar vizinhos da vez e abrir o resto |
 | Quais minigames entram | Nenhum | Começar com três, em `docs/game-design/minigames.md` |

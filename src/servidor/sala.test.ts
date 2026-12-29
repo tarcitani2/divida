@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { Aberta, Pedido } from '../contratos/mensagens.ts'
+import { TEMPOS } from '../contratos/tempos.ts'
 import { leConteudo } from './conteudo.ts'
 import type { Salvo } from './guarda.ts'
 import { criaSala } from './sala.ts'
@@ -148,11 +149,13 @@ describe('partida', () => {
 })
 
 describe('quem some', () => {
+  const ORDEM_NA_TELA = 2 * TEMPOS.nomeDaOrdem + TEMPOS.cartaz
   const some = (g: { daVez: Gente; fora: Gente }) => g.fora.sala()
   test('45 segundos sem agir: o jogo joga e conta que foi ele', () => {
     const g = comeca()
-    expect(some(g).prazo).toBe(45_000)
-    vi.advanceTimersByTime(44_999)
+    const { prazo } = some(g)
+    expect(prazo).toBe(45_000 + ORDEM_NA_TELA)
+    vi.advanceTimersByTime(prazo - 1)
     expect(some(g).partida.turno).toBe(1)
     vi.advanceTimersByTime(1)
     expect(some(g).partida.turno).toBe(2)
@@ -162,9 +165,10 @@ describe('quem some', () => {
     const g = comeca()
     vi.advanceTimersByTime(30_000)
     g.m.entra('bia')
-    expect(some(g).prazo).toBe(15_000)
+    expect(some(g).prazo).toBe(15_000 + ORDEM_NA_TELA)
     g.daVez.pede(girar(1))
-    expect(some(g).prazo).toBe(45_000)
+    // quem joga não perde o tempo da animação
+    expect(some(g).prazo).toBeGreaterThan(45_000 + TEMPOS.giro)
   })
   test('no mesmo PC, sem sala aberta, não há prazo', () => {
     const m = abre(null, false)

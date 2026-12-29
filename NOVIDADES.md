@@ -2,6 +2,17 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.3.0 (29/12/2026)
+
+**Novo**
+- A trilha virou uma ilha, com quatro bairros, mar em volta e uma passarela que passa por cima da rua. Obra entregue no prazo: já dá para ver que é ficção.
+- Doze bonecos de papel no mapa. Cada um tem um enfeite na cabeça, porque personalidade custa mais caro.
+- Roleta de verdade para girar. Ela não tem nada contra você. Nada provado.
+- Tecla M mostra o mapa inteiro, e quanto falta.
+
+**Melhorou**
+- O placar agora fica pendurado num varal, à vista de todos, como manda a boa vizinhança.
+
 ## 0.2.0 (29/12/2026)
 
 **Novo**

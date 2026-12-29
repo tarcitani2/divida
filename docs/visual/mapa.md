@@ -2,7 +2,7 @@
 
 ## Projeção
 
-Isométrica: `x = (u − v) × 10`, `y = (u + v) × 6 − altura`. Quem tem `u + v` maior fica na frente.
+Isométrica: `x = (u − v) × 10`, `y = (u + v) × 6 − altura`. Quem tem `u + v` maior fica na frente. A oficina desenha num plano girado, em que distância não muda com a direção: ver `forma.js`.
 
 ## Forma
 
@@ -13,13 +13,20 @@ Ilha única de contorno irregular, com quatro zonas de cor própria encostadas, 
 - A trilha de verdade está em `conteudo/mapa.json`: 94 casas pela passarela e 102 pela rua. O desenho segue o arquivo, não o contrário.
 - Uma largada, uma bifurcação e dois caminhos: rua de baixo e passarela.
 - A passarela sobe 21 unidades e cruza **por cima** da rua, com pilares e sombra.
-- Casas a cada 2,75 unidades, iguais em tamanho, com símbolo grande.
+- Casas a cada 3,5 unidades, em média, iguais em tamanho, com símbolo grande.
 - A trilha se enxerga inteira com o mapa afastado.
 
-## Tamanho
+## Pintura
 
-O caminho do protótipo tem cerca de 50 casas, e a partida precisa de cerca de **100**. A ilha cresce na Fase 3, com mais zonas, sem encolher casa nem peça. A trilha inteira ainda tem que caber na tela com o mapa afastado.
-O chão é pintado por programa: em `turma/referencia/tudo-junto/`, abrir com `#oficina` repinta tudo. Na Fase 3, essa pintura vira uma ferramenta em `ferramentas/arte/`.
+`npm run pinta` lê `conteudo/mapa.json` e a biblioteca, pinta tudo e grava em `arte/folhas/`. Rode sempre que mudar o mapa, uma peça `mapa-*` ou a oficina. O código fica em `ferramentas/arte/ilha/`:
+
+| Arquivo | Cuida de |
+|---|---|
+| `forma.js` | Traçado da trilha, zonas e altura da passarela |
+| `chao.js` | Mar, terreno, trilha e casas |
+| `enfeites.js` | Onde fica cada peça |
+| `pecas.js` | Casas, passarela, placas e bonecos genéricos |
+| `tinta.js` | Cor, traço e recorte de papel |
 
 O mapa final pode ter mais zonas e bifurcações. Cada caminho novo precisa de uma troca clara: mais curto e arriscado, ou mais longo e seguro.
 

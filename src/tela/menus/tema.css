@@ -1,3 +1,4 @@
+@font-face { font-family: 'Patrick Hand'; src: url('/fonte.woff2') format('woff2'); font-display: block; }
 /* Única dona de cor e medida. Tela provisória da Fase 1: legível, sem arte. */
 :root {
   --fundo: #211a4d;
@@ -6,12 +7,13 @@
   --destaque: #ffc23c;
   --tinta: #1c1440;
   --contorno: #cdbff0;
+  --traco: #160f30;
   --vao: 12px;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--fundo); color: var(--papel); font: 17px/1.4 system-ui, sans-serif; }
+body { margin: 0; background: var(--fundo); color: var(--papel); font: 19px/1.35 'Patrick Hand', system-ui, sans-serif; }
 h1 { margin: 0 0 var(--vao); font-size: 28px; }
 h2 { margin: var(--vao) 0 4px; font-size: 17px; }
 button {
@@ -25,11 +27,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 #jogo { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
 #jogo[data-tela='titulo'] h1 { margin-top: 15vh; font-size: 72px; }
-#jogo[data-tela='partida'] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 24px; max-width: none; height: 100vh; padding: 16px; }
-#jogo[data-tela='partida'] > * { overflow: auto; }
-@media (max-width: 800px) {
-  #jogo[data-tela='partida'] { display: flex; flex-direction: column-reverse; justify-content: flex-end; height: auto; }
-}
 #recado { position: fixed; inset: auto 0 0; margin: 0; padding: 12px 16px; background: var(--destaque); color: var(--tinta); text-align: center; }
 #recado:empty { display: none; }
 .alerta { padding: 12px; border: 2px solid var(--destaque); border-radius: 10px; }
@@ -51,24 +48,14 @@ input[type='checkbox'] { width: 22px; height: 22px; }
 .gente li { min-height: 44px; }
 .convite { padding: var(--vao); border: 2px solid var(--contorno); border-radius: 10px; }
 .convite summary { cursor: pointer; }
-.espera { margin: 0; color: var(--destaque); font-weight: bold; }
 
 .elenco { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--vao); }
 .personagem { display: grid; min-height: 62px; border-left: 14px solid var(--cor); text-align: left; }
 .personagem small { min-height: 1.4em; overflow-wrap: anywhere; }
 .personagem[aria-pressed='true'] { background: var(--papel); color: var(--tinta); font-weight: bold; }
 
-.trilha ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.casa { display: flex; flex-direction: column; align-items: center; min-width: 48px; min-height: 48px; padding: 2px; border: 3px solid var(--cor-casa, var(--contorno)); border-radius: 8px; background: var(--painel); font-size: 15px; }
-.sorte { --cor-casa: #f2ae2e; }
-.aposta { --cor-casa: #e2434b; }
-.mista { --cor-casa: #9a62e0; }
-.reviravolta { --cor-casa: #20b39b; }
-.peoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
-.peao { display: inline-block; min-width: 22px; min-height: 18px; padding: 0 3px; border: 1px solid var(--papel); border-radius: 9px; background: var(--cor); color: #fff; font-size: 13px; line-height: 16px; text-align: center; text-shadow: 0 0 2px #000, 0 0 2px #000; }
 .placar { width: 100%; border-collapse: collapse; }
 .placar th, .placar td { padding: 6px; border-bottom: 1px solid #ffffff33; text-align: left; }
-.vez { background: #ffffff22; }
 .historia { padding-left: 32px; }
 
 .cor-azul { --cor: #2f6fdd; }
