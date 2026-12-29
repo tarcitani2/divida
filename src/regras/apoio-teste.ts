@@ -1,0 +1,35 @@
+import { Economia, Mapa, type Conteudo, type TipoCasa } from '../contratos/conteudo.ts'
+import type { Partida } from '../contratos/partida.ts'
+import economia from '../../conteudo/economia.json' with { type: 'json' }
+import mapa from '../../conteudo/mapa.json' with { type: 'json' }
+import personagens from '../../conteudo/personagens.json' with { type: 'json' }
+
+const situacao = (id: string, dinheiro: number) => ({ id, titulo: id, fala: '', tipo: 'sorte' as const, efeito: { dinheiro } })
+
+export const conteudo: Conteudo = {
+  mapa: Mapa.parse(mapa),
+  economia: Economia.parse(economia),
+  personagens,
+  situacoes: [situacao('ganha', 1000), situacao('perde', -800), situacao('conta', -300)],
+}
+
+/** Trilha de um tipo só, para testar uma casa por vez. A roleta anda sempre um. */
+export const soCasas = (tipo: TipoCasa, extra: { dobro?: boolean; casas?: number } = {}): Conteudo => ({
+  ...conteudo,
+  economia: { ...conteudo.economia, roleta: [1] },
+  mapa: {
+    largada: 'inicio',
+    trechos: [
+      { id: 'inicio', dobro: extra.dobro ?? false, segue: ['final'], casas: Array(extra.casas ?? 50).fill(tipo) },
+      { id: 'final', dobro: false, segue: [], casas: ['pagamento'] },
+    ],
+  },
+})
+
+/** Altera um jogador da partida, só em teste. */
+export const muda = (p: Partida, id: string, campos: Partial<Partida['jogadores'][number]>): Partida => ({
+  ...p,
+  jogadores: p.jogadores.map((j) => (j.id === id ? { ...j, ...campos } : j)),
+})
+
+export const jogador = (p: Partida, id: string) => p.jogadores.find((j) => j.id === id)!
