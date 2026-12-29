@@ -1,0 +1,31 @@
+{
+  "id": "carro",
+  "titulo": "Bateu o carro",
+  "fala": "Era só ter freado, campeão.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -800
+  },
+  "zonas": [],
+  "profissoes": [],
+  "interna": false,
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "carro",
+        "depois": "carro-batido",
+        "movimento": "entra-esquerda",
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "dirige",
+      "susto": "desespero",
+      "depois": "ombros"
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

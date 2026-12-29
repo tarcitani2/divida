@@ -1,0 +1,60 @@
+# App de PC e atualização
+
+O jogo é um **aplicativo de Windows** feito com Electron. É o mesmo TypeScript da tela e do servidor; não existe segunda versão do jogo.
+
+## Identidade
+
+Nome mostrado: **(Dí)vida**. Identificador do app: `com.tarcitani.divida`. Instalador: `divida-<versão>.exe`, sem acento nem parêntese.
+O identificador **não muda nunca mais**: é por ele que o Windows sabe que a versão nova é o mesmo programa.
+
+## Peças
+
+| Peça | O que faz |
+|---|---|
+| `src/app/` | Abre a janela, liga o servidor quando a pessoa cria sala, procura salas na rede e cuida da atualização |
+| `src/tela/` | O jogo. Também abre num navegador comum, para quem entra por link e para a IA testar |
+| `src/servidor/` | Roda dentro do app de quem criou a sala |
+
+- A tela não toca no Node: `contextIsolation` e `sandbox` ligados, `nodeIntegration` desligado. Ela pede ao app por uma ponte pequena, com as funções listadas uma a uma.
+- A janela só carrega arquivos do próprio app. Link de fora abre no navegador da pessoa.
+- `npm run dev` abre no navegador, sem o app: é o caminho rápido para construir e testar.
+
+## Dois repositórios
+
+| Repositório | Visível | Tem |
+|---|---|---|
+| Principal | **Público** | Código, documentos, arte sem rostos, instaladores |
+| Turma | **Privado** | A pasta `turma/`: rostos, nomes, vozes, falas, piadas internas, protótipos |
+
+O principal precisa ser público porque o app busca atualização sem senha. Um repositório privado exigiria colocar uma chave do GitHub dentro do app, e qualquer um a extrairia.
+
+**Pacote da turma.** O instalador é público, então o que é dos amigos vai dentro dele **cifrado**: `turma.pacote`, com AES-256-GCM e chave tirada da *senha da turma* por scrypt. O app pede a senha uma vez e guarda com `safeStorage`. Use uma frase de cinco palavras ou mais: quem baixar o arquivo pode tentar adivinhar com calma.
+Sem o pacote ou sem a senha, o jogo funciona com 12 bonecos genéricos. Entra na Fase 4; antes disso o instalador não leva nada dos amigos.
+
+## Atualização
+
+1. Ao abrir, e sempre que voltar ao título, o app pergunta ao GitHub se há versão nova. Nunca durante partida, sala aberta ou loading.
+2. Achou? **Abre uma janela** com o número, as novidades e dois botões: *Atualizar agora* e *Depois*. Nada baixa sem a pessoa aceitar.
+3. Baixa com o rato empurrando a barra, instala e reabre o jogo.
+4. *Depois* não insiste até a próxima abertura.
+5. Sem internet ou com erro: segue o jogo, sem janela, e registra o motivo. Atualização nunca impede de jogar no que já está instalado.
+6. Versões diferentes na mesma sala: se o protocolo for outro, a pessoa vê o aviso e o botão de atualizar antes de entrar.
+
+Biblioteca: `electron-updater`, com `autoDownload` desligado e instalador NSIS, por usuário, sem pedir administrador. Leia a documentação da versão instalada antes de configurar: versões recentes podem exigir uma chave para assinar a lista de versões. Essa chave fica em `chaves/`, fora do Git, com cópia de segurança. **Perder a chave impede atualizar quem já instalou.**
+
+O Windows avisa "aplicativo desconhecido" na primeira instalação, porque certificado custa dinheiro. Explique isso no texto do download.
+
+## Publicar uma versão
+
+Só depois de a pessoa aprovar a fase ou o conserto:
+
+1. Versão e novidades prontas, como em `docs/receitas/versao.md`.
+2. `npm run publica` testa, monta o instalador e cria a publicação no GitHub como **rascunho**.
+3. A IA mostra número, novidades e tamanho, e espera o ok.
+4. Com o ok, publica. Os apps abertos depois disso já avisam.
+
+Publicou com defeito? Não apague: conserte e lance o próximo número.
+
+## Testar de verdade
+
+Instale uma versão, publique outra maior e veja a janela aparecer, baixar, reabrir na nova e continuar a partida salva. Teste também sem internet e clicando em *Depois*. Rodar em modo de desenvolvimento não vale como teste.

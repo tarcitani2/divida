@@ -1,0 +1,9 @@
+{
+  "largada": "inicio",
+  "trechos": [
+    {"id": "inicio", "segue": ["passarela", "rua"], "casas": ["profissao", "profissao", "profissao", "profissao", "profissao", "profissao", "sorte", "aposta", "sorte", "mista", "sorte", "pagamento", "sorte", "aposta", "reviravolta", "sorte", "mista", "sorte", "aposta", "sorte", "mista", "sorte", "sorte", "aposta", "pagamento", "sorte", "mista", "aposta", "sorte", "reviravolta"]},
+    {"id": "passarela", "dobro": true, "segue": ["final"], "casas": ["aposta", "mista", "aposta", "reviravolta", "sorte", "mista", "aposta", "reviravolta", "aposta", "mista", "mista", "sorte", "reviravolta", "aposta", "reviravolta", "mista", "aposta", "sorte", "mista", "reviravolta", "aposta", "mista", "aposta", "sorte", "reviravolta", "mista"]},
+    {"id": "rua", "segue": ["final"], "casas": ["sorte", "sorte", "pagamento", "sorte", "sorte", "aposta", "sorte", "sorte", "sorte", "mista", "sorte", "sorte", "pagamento", "sorte", "sorte", "aposta", "sorte", "sorte", "mista", "sorte", "sorte", "pagamento", "sorte", "aposta", "sorte", "sorte", "sorte", "sorte", "mista", "sorte", "pagamento", "sorte", "sorte", "aposta"]},
+    {"id": "final", "segue": [], "casas": ["sorte", "mista", "aposta", "sorte", "reviravolta", "sorte", "mista", "pagamento", "aposta", "sorte", "reviravolta", "sorte", "mista", "aposta", "sorte", "reviravolta", "sorte", "aposta", "mista", "sorte", "reviravolta", "pagamento", "sorte", "reviravolta", "mista", "aposta", "sorte", "reviravolta", "sorte", "mista", "reviravolta", "aposta", "sorte", "reviravolta", "mista", "sorte", "reviravolta", "sorte"]}
+  ]
+}

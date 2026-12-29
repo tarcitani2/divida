@@ -1,0 +1,34 @@
+{
+  "id": "raspadinha",
+  "titulo": "Raspadinha premiada",
+  "fala": "Agora lembra de mim, né?",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": 1000
+  },
+  "zonas": [],
+  "profissoes": [],
+  "interna": false,
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "raspadinha",
+        "movimento": "gruda-na-mao"
+      },
+      {
+        "peca": "moeda",
+        "movimento": "quica",
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "raspa",
+      "susto": "raspa",
+      "depois": "comemora"
+    },
+    "som": {
+      "virada": "dinheiro-muito"
+    }
+  }
+}

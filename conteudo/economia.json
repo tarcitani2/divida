@@ -1,0 +1,58 @@
+{
+  "provisorio": true,
+  "dinheiroInicial": 2000,
+  "roleta": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "reviravolta": {
+    "chanceBoa": {
+      "baixo": 0.75,
+      "meio": 0.5,
+      "cima": 0.3
+    },
+    "chanceBoaNoFinal": {
+      "baixo": 0.9,
+      "meio": 0.5,
+      "cima": 0.2
+    },
+    "ganhoDe": 600,
+    "ganhoAte": 1500,
+    "ganhoNoFinal": 1.5,
+    "perdaDe": 0.1,
+    "perdaAte": 0.3
+  },
+  "emprestimo": {
+    "juros": 0.2
+  },
+  "chegada": [
+    1000,
+    600,
+    300
+  ],
+  "aposta": {
+    "seguro": 200,
+    "arriscado": {
+      "chance": 0.5,
+      "ganha": 900,
+      "perde": 500
+    }
+  },
+  "mista": {
+    "cauteloso": {
+      "de": -100,
+      "ate": 300
+    },
+    "ousado": {
+      "de": -800,
+      "ate": 1000
+    }
+  },
+  "pagamento": {
+    "valor": 250
+  }
+}

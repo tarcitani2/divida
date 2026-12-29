@@ -1,0 +1,11 @@
+{
+  "id": "rua-noite",
+  "camadas": [
+    {"peca": "ceu-noite", "plano": "fundo", "x": 0, "y": 0},
+    {"peca": "lua", "plano": "ceu", "x": 318, "y": 70},
+    {"peca": "morros-longe", "plano": "longe", "x": 0, "y": 200},
+    {"peca": "morros-perto", "plano": "perto", "x": 0, "y": 230},
+    {"peca": "rua", "plano": "chao", "x": 0, "y": 300},
+    {"peca": "poste", "plano": "meio", "x": 352, "y": 330}
+  ]
+}

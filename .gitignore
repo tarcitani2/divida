@@ -1,0 +1,11 @@
+node_modules/
+dist/
+partidas/
+*.log
+.env
+instalador/
+*.pacote
+chaves/
+
+# rosto, nome, voz e histórias dos amigos: repositório privado à parte
+turma/

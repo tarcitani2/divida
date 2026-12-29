@@ -1,0 +1,35 @@
+{
+  "id": "boleto",
+  "titulo": "Boleto vencido",
+  "fala": "Vencido desde quando?",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -300
+  },
+  "zonas": [],
+  "profissoes": [],
+  "interna": false,
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "geladeira",
+        "x": 330,
+        "y": 340
+      },
+      {
+        "peca": "boleto",
+        "movimento": "cai-do-alto",
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "depois": "murcho"
+    },
+    "som": {
+      "virada": "pancada-papel"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {"id": "azul", "nome": "Azul"},
+  {"id": "vermelho", "nome": "Vermelho"},
+  {"id": "verde", "nome": "Verde"},
+  {"id": "amarelo", "nome": "Amarelo"},
+  {"id": "roxo", "nome": "Roxo"},
+  {"id": "laranja", "nome": "Laranja"},
+  {"id": "rosa", "nome": "Rosa"},
+  {"id": "ciano", "nome": "Ciano"},
+  {"id": "marrom", "nome": "Marrom"},
+  {"id": "cinza", "nome": "Cinza"},
+  {"id": "lima", "nome": "Lima"},
+  {"id": "vinho", "nome": "Vinho"}
+]
