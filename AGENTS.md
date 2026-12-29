@@ -60,5 +60,12 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 
 ## Comandos
 
-Ainda não existem: a primeira tarefa de código cria `npm run dev`, `npm test` e `npm run confere`.
-Já funcionam: `node ferramentas/confere-docs.mjs` (links e tamanho dos documentos) e `node ferramentas/confere-acervo.mjs` (arte, cenários, situações, mapa e sons).
+| Comando | Faz |
+|---|---|
+| `npm run dev` | Abre o jogo no navegador, com o servidor junto |
+| `npm start` | Monta e abre o app de Windows, com partidas numa pasta só de desenvolvimento |
+| `npm test` | Testes |
+| `npm run confere` | Tipos, código sem uso, documentos e acervo |
+| `npm run simula` | Mil partidas por tamanho de mesa: duração e equilíbrio |
+| `npm run instalador` | Gera o instalador em `instalador/`, sem publicar |
+| `npm run publica` | Cria o **rascunho** da publicação; só com o ok da pessoa |

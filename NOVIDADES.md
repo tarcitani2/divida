@@ -2,7 +2,7 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
-## 0.1.0 (em construção)
+## 0.1.0 (29/12/2026)
 
 **Novo**
 - Dá para jogar uma partida do começo ao fim. Não tem arte, som nem animação, mas tem dívida. Prioridades.

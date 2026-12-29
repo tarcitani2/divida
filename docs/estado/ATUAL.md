@@ -6,29 +6,27 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-Planejamento fechado o bastante para começar. Existem documentação e protótipos; **não existe código do jogo**.
+**Fase 1 pronta, sem aprovação ainda**, no ramo `fase-1-esqueleto`, só com commits locais. Partida inteira sem arte, como app instalável que se atualiza.
 
-## O que já está aprovado em protótipo
+- Regras, servidor local, tela simples, instalador e atualização funcionando.
+- Mil partidas simuladas terminam e o extrato fecha. Médias: 58 turnos com 2, 115 com 4 e 259 com 9.
+- Último da metade que vence: 15,6% com 4 e 4,5% com 9 jogando na opção segura; escolhendo ao acaso, 13% e 3%.
 
-- `turma/referencia/tudo-junto/`: abertura, título com voo em 3D, menus brancos com som, loadings, mapa, HUD, profissão no tabuleiro, palco com plateia e cerimônia final num fluxo só. **É a referência principal**, aprovada; faltam ajustes finos.
+## Próxima tarefa
 
-- `arte/biblioteca/`: 52 peças catalogadas, tiradas dos protótipos. Situações já têm montagem em JSON.
+Fase 2, online. A pessoa pediu para seguir por todas as fases sem consulta (D58).
 
-Os protótipos são referência de resultado. O código deles não segue a arquitetura e não deve ser copiado inteiro.
+## Esperando o ok da pessoa
 
-## Próxima tarefa sugerida
+- Jogar e aprovar a Fase 1, juntar na `main`, etiquetar `v0.1.0`, enviar e publicar.
 
-Antes do primeiro commit, leia `docs/receitas/commit.md` e ligue a checagem.
+## Referência visual
 
-Fase 1, especificada em `docs/fases/fase-1.md`. Os valores provisórios já estão em `conteudo/economia.json`.
+`turma/referencia/tudo-junto/` é o protótipo aprovado: compare o resultado, não copie o código inteiro. `arte/biblioteca/` tem 52 peças catalogadas.
 
 ## Não testado
 
-- Celular de verdade (só simulado no navegador).
-- Som: só os menus soam, gerados na hora e provisórios. O resto está planejado em `docs/som/`.
-- Voo do menu com placa de vídeo e em celular de verdade.
-- As montagens em JSON: nenhum código as lê ainda.
-- Curvar o tronco com malha no PixiJS. No protótipo, curvar por fatias funcionou sem entortar o rosto.
-- Doze jogadores na mesma tela (testado com nove).
-- Fluidez em 21:9 com placa de vídeo. Sem placa, o protótipo fez cerca de 30 quadros por segundo.
-- Qualquer partida em duas redes diferentes.
+- Atualização pelo GitHub: testada de ponta a ponta com um servidor local no lugar dele (0.1.0 para 0.1.1).
+- Instalação em outro PC, e o aviso de "aplicativo desconhecido" do Windows.
+- Celular de verdade e duas redes diferentes.
+- As montagens em JSON das situações: nenhum código as lê ainda.

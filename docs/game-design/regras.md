@@ -59,7 +59,7 @@ Sorteada no palco, nas primeiras casas do tabuleiro, nunca nos menus. No protót
 ## Placar coberto
 
 Quando o **primeiro** chega ao fim, os ratos cobrem com um pano o dinheiro de todos, e a coroa some. O valor de cada situação ainda aparece; o total, não. Só o pódio revela.
-No online, cada um continua vendo o próprio total. O servidor não envia o dos outros, para ninguém espiar.
+No online, cada um continua vendo o próprio total. O servidor não envia o dos outros, para ninguém espiar. Tela dividida por duas pessoas ou mais não mostra total nenhum.
 
 ## Fim da partida
 

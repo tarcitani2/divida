@@ -61,4 +61,5 @@ Só o que foi decidido. Uma linha cada. Mudou? Edite a linha e a data.
 | D55 | 28/12/2026 | Dia de Pagamento, passarela em dobro, reviravolta mais forte no final | A |
 | D56 | 28/12/2026 | Na rede: 45 s sem agir o jogo joga; só conectado vota; volta confirmada pelo dono da sala | A |
 | D57 | 29/12/2026 | O jogo se chama (Dí)vida; repositórios `divida`, público, e `divida-turma`, privado | G |
+| D58 | 29/12/2026 | As fases seguem uma atrás da outra sem consulta, com os valores provisórios; publicar, enviar ao GitHub e juntar na `main` continuam esperando o ok | G |
 | D22 | 28/12/2026 | Apertar tecla no loading não encurta o tempo dele | A |
