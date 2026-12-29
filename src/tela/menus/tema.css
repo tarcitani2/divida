@@ -31,7 +31,7 @@ body { margin: 0; overflow: hidden; background: #000; color: #fff; font: calc(va
 
 /* a noite entra pela lateral, para o branco ler bem em cima da ilha */
 #jogo { overflow: hidden auto; scrollbar-width: none; }
-#jogo:not([data-tela='partida'], [data-tela='final']) { display: grid; align-content: center; justify-items: start; gap: calc(var(--jh) * 0.013); padding: calc(var(--jh) * 0.05) calc(var(--jw) * 0.06) calc(var(--jh) * 0.08) calc(var(--jw) * 0.06 + var(--recuo)); background: linear-gradient(90deg, #0d0826f2 0, #0d0826d0 45%, #0d082630); }
+#jogo:not([data-tela='partida'], [data-tela='final']) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(var(--jh) * 0.013); padding: calc(var(--jh) * 0.05) calc(var(--jw) * 0.06) calc(var(--jh) * 0.08) calc(var(--jw) * 0.06 + var(--recuo)); background: linear-gradient(90deg, #0d0826f2 0, #0d0826d0 45%, #0d082630); }
 #jogo[data-tela='titulo'] { display: block; padding: 0; background: radial-gradient(75% 62% at 50% 27%, #0d0826b8, #0d082600), linear-gradient(#0d082600 70%, #0d0826a8); }
 #jogo[data-tela='principal'] { background: linear-gradient(90deg, #0d0826f0 0, #0d0826c0 28%, #0d082600 62%); }
 #jogo[data-tela='escolha'] { justify-items: stretch; align-content: start; padding-left: calc(var(--jw) * 0.06); background: linear-gradient(#0d0826e0, #0d0826a0 45%, #0d0826e8); }
@@ -61,7 +61,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .titulo { margin: 0 0 calc(var(--jh) * 0.016) calc(var(--recuo) * -0.5); font-weight: 400; font-size: calc(var(--base) * 2.6); line-height: 1; }
 .titulo b { animation: quica 2.8s calc(var(--i) * -0.14s) infinite cubic-bezier(0.4, 0, 0.5, 1); }
 .titulo.mini { margin-bottom: calc(var(--jh) * 0.03); font-size: min(var(--jh) * 0.13, var(--jw) * 0.13); }
-.pe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px calc(var(--base) * 4.6); margin-top: calc(var(--jh) * 0.02); }
+.pe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px calc(var(--base) * 6); margin-top: calc(var(--jh) * 0.02); }
 #jogo > p, form > p { max-width: 34em; margin: 0; text-shadow: 0 0 6px var(--noite), 0 0 3px var(--noite); }
 .versao { opacity: 0.7; }
 .alerta { padding: 10px 14px; border: 2px solid var(--destaque); border-radius: 10px; background: #0d0826c0; }
@@ -97,10 +97,13 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .comecou { opacity: 0.6; }
 
 /* escolha de personagem: silhueta enquanto está livre, holofote quando alguém pega */
-.elenco { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--jh) * 0.085) 8px; }
-.personagem, .personagem:hover:enabled { position: relative; display: grid; justify-items: center; align-content: end; min-height: calc(var(--jh) * 0.27); padding: 0 0 4px; border: 0; background: none; color: #fff; line-height: 1.1; transition: transform 0.3s var(--pula); }
+.elenco { --alto: calc(var(--jh) * 0.18); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--jh) * 0.085) 8px; }
+/* com a sala aberta, o elenco encolhe: o convite precisa caber na tela */
+#jogo:has(.convite summary) .elenco { --alto: calc(var(--jh) * 0.13); row-gap: calc(var(--jh) * 0.095); }
+#jogo[data-tela='escolha']:has(.convite summary) { padding-block: calc(var(--jh) * 0.025); }
+.personagem, .personagem:hover:enabled { position: relative; display: grid; justify-items: center; align-content: end; min-height: calc(var(--alto) * 1.5); padding: 0 0 4px; border: 0; background: none; color: #fff; line-height: 1.1; transition: transform 0.3s var(--pula); }
 .personagem:disabled { opacity: 1; }
-.personagem .retrato { position: relative; height: calc(var(--jh) * 0.18); filter: brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); transition: filter 0.15s; }
+.personagem .retrato { position: relative; height: var(--alto); filter: brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); transition: filter 0.15s; }
 .personagem:focus { outline: none; transform: translateY(-8px) scale(1.05); }
 .personagem:focus .retrato { filter: brightness(0.6) drop-shadow(0 0 1.5px #fff); }
 .personagem[aria-pressed='true'] .retrato, .personagem:disabled .retrato { filter: none; }
@@ -112,12 +115,13 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .gente button { min-height: 32px; padding: 0 10px; }
 #jogo[data-tela='escolha'] .pe { justify-content: center; gap: 0 clamp(120px, var(--jh) * 0.28, 260px); }
 #jogo[data-tela='escolha'] p { justify-self: center; text-align: center; }
-.convite:not(.botao) { justify-self: center; max-width: 760px; padding: var(--vao); border: 2px solid var(--contorno); border-radius: 10px; background: #0d0826c0; }
-.convite summary { cursor: pointer; }
+.convite:not(.botao) { justify-self: center; max-width: 980px; padding: 0 var(--vao); border: 2px solid var(--contorno); border-radius: 10px; background: #0d0826c0; }
+#jogo .convite p { margin: 0 0 6px; }
+.convite summary { padding: 8px 0; cursor: pointer; }
 
 dialog { max-width: 560px; border: 2px solid var(--contorno); border-radius: 14px; background: var(--painel); color: var(--papel); }
 dialog::backdrop { background: rgb(0 0 0 / 0.6); }
-dialog h2 { margin: 0 0 8px; font-weight: 400; }
+dialog h2, dialog h3 { margin: 0 0 8px; font-weight: 400; }
 dialog pre { max-height: 45vh; overflow: auto; font: inherit; white-space: pre-wrap; }
 progress { width: 100%; }
 
@@ -138,6 +142,12 @@ progress { width: 100%; }
 @keyframes chega { from { transform: translateX(-70px) scale(1.2, 0.8); opacity: 0; } }
 @keyframes carimba { from { transform: scale(1.5, 0.6); } }
 @keyframes acende { from { opacity: 0; } }
-:root[data-em-pe] .elenco { grid-template-columns: repeat(3, 1fr); }
+:root[data-em-pe] {
+  --recuo: 48px;
+  .titulo:not(.mini) { font-size: min(var(--base) * 2.6, var(--jw) * 0.12); }
+  .linha { grid-template-columns: 1fr; gap: 0; }
+  .opcao { padding: 0 0.5em; }
+  #jogo .elenco { --alto: calc(var(--jh) * 0.095); grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: calc(var(--jh) * 0.02); }
+}
 @media (prefers-reduced-motion: reduce) { .botao b, .titulo b, .marca b, #jogo > .botao { animation: none !important; } }
 @keyframes entra { from { transform: scale(0.7) rotate(-3deg); opacity: 0; } }
