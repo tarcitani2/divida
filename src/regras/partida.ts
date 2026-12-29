@@ -126,3 +126,11 @@ function passaVez({ p, conectados, aconteceu }: Jogada) {
   while (p.chegadas.includes(p.vez))
   p.turno++
 }
+
+/** O que o jogo faz por quem sumiu: gira, ou fica com a opção segura e o caminho sem dobro. */
+export function acaoSegura(p: Partida, c: Conteudo): Acao {
+  const lista = opcoes(p, c)
+  if (!lista.length) return { tipo: 'girar' }
+  const calma = p.etapa.tipo === 'caminho' ? lista.find((o) => !o.dobro) : undefined
+  return { tipo: 'escolher', opcao: (calma ?? lista[0]!).id }
+}

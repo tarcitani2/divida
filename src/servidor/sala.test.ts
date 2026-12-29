@@ -1,109 +1,184 @@
 import { join } from 'node:path'
-import { beforeEach, describe, expect, test } from 'vitest'
-import type { Pedido } from '../contratos/mensagens.ts'
-import type { Partida } from '../contratos/partida.ts'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import type { Aberta, Pedido } from '../contratos/mensagens.ts'
 import { leConteudo } from './conteudo.ts'
-import { criaSala, type Tela } from './sala.ts'
+import type { Salvo } from './guarda.ts'
+import { criaSala } from './sala.ts'
 
 const conteudo = leConteudo(join(import.meta.dirname, '../..'))
-const abre = (salva: Partida | null = null) => {
-  const gravadas: Partida[] = []
-  const sala = criaSala(conteudo, { salva, alerta: null, grava: (p) => gravadas.push(p) })
-  const tela = () => {
+const ABERTA: Aberta = { nome: 'Sala', temSenha: true, enderecos: [], link: { estado: 'nao' } }
+
+const abre = (salva: Salvo | null = null, online = true) => {
+  const gravadas: Salvo[] = []
+  const sala = criaSala(conteudo, { salva, alerta: null, grava: (s) => gravadas.push(structuredClone(s)) })
+  if (online) sala.abre(ABERTA)
+  const entra = (chave: string, dono = false) => {
     const recebidos: any[] = []
-    const t: Tela = { avisa: (a) => recebidos.push(a) }
-    sala.entra(t)
-    return { pede: (p: Pedido) => sala.recebe(t, p), sai: () => sala.sai(t), ultimo: () => recebidos.at(-1), recebidos }
+    const fechou = vi.fn()
+    const p = sala.entra({ avisa: (a) => recebidos.push(a), fecha: fechou }, { chave, apelido: `nome-${chave}`, dono })
+    return { pede: (x: Pedido) => p.recebe(x), sai: () => p.sai(), fechou, recebidos, ultimo: () => recebidos.at(-1), sala: () => recebidos.findLast((m) => m.tipo === 'sala') }
   }
-  return { tela, gravadas }
+  return { sala, entra, gravadas }
 }
-let mesa: ReturnType<typeof abre>
-beforeEach(() => { mesa = abre() })
+type Gente = ReturnType<ReturnType<typeof abre>['entra']>
 const girar = (turno: number): Pedido => ({ tipo: 'jogar', turno, acao: { tipo: 'girar' } })
+const comeca = (m = abre()) => {
+  const dono = m.entra('dono', true)
+  const ana = m.entra('ana')
+  dono.pede({ tipo: 'pegar', personagem: 'azul' })
+  ana.pede({ tipo: 'pegar', personagem: 'verde' })
+  dono.pede({ tipo: 'comecar' })
+  const vezDoDono = dono.sala().partida.vez === 'azul'
+  return { m, dono, ana, daVez: vezDoDono ? dono : ana, fora: vezDoDono ? ana : dono }
+}
+beforeEach(() => { vi.useFakeTimers() })
+afterEach(() => { vi.useRealTimers() })
 
 describe('escolha', () => {
-  test('personagem já pego por outra tela é recusado', () => {
-    const [a, b] = [mesa.tela(), mesa.tela()]
-    a.pede({ tipo: 'pegar', personagem: 'azul' })
-    b.pede({ tipo: 'pegar', personagem: 'azul' })
-    expect(b.ultimo()).toMatchObject({ tipo: 'recusa' })
-    expect(a.ultimo().escolhas).toEqual([{ personagem: 'azul', minha: true }])
+  test('todos veem quem olha e quem pegou; ocupado é recusado com o nome do dono dele', () => {
+    const m = abre()
+    const [dono, ana] = [m.entra('dono', true), m.entra('ana')]
+    ana.pede({ tipo: 'olhar', personagem: 'roxo' })
+    dono.pede({ tipo: 'pegar', personagem: 'azul' })
+    expect(dono.sala().pessoas).toMatchObject([
+      { apelido: 'nome-dono', dono: true, pegou: ['azul'] },
+      { apelido: 'nome-ana', dono: false, pegou: [], olhando: 'roxo' },
+    ])
+    ana.pede({ tipo: 'pegar', personagem: 'azul' })
+    expect(ana.ultimo()).toEqual({ tipo: 'recusa', motivo: 'Esse já é de nome-dono.' })
   })
-  test('quem fecha a tela solta o que escolheu', () => {
-    const [a, b] = [mesa.tela(), mesa.tela()]
-    a.pede({ tipo: 'pegar', personagem: 'azul' })
-    expect(b.ultimo().escolhas).toEqual([{ personagem: 'azul', minha: false }])
-    a.sai()
-    expect(b.ultimo().escolhas).toEqual([])
+  test('convidado que pega outro solta o anterior; a tela do dono leva até quatro', () => {
+    const m = abre()
+    const [dono, ana] = [m.entra('dono', true), m.entra('ana')]
+    for (const personagem of ['azul', 'verde']) ana.pede({ tipo: 'pegar', personagem })
+    expect(ana.sala().pessoas[1].pegou).toEqual(['verde'])
+    for (const personagem of ['azul', 'roxo', 'rosa', 'lima', 'vinho']) dono.pede({ tipo: 'pegar', personagem })
+    expect(dono.ultimo().tipo).toBe('recusa')
+    expect(dono.sala().pessoas[0].pegou).toHaveLength(4)
   })
-  test('uma tela leva no máximo quatro, e só com personagem que existe', () => {
-    const a = mesa.tela()
-    for (const personagem of ['azul', 'verde', 'roxo', 'rosa', 'lima']) a.pede({ tipo: 'pegar', personagem })
-    expect(a.ultimo()).toMatchObject({ tipo: 'recusa' })
-    const b = mesa.tela()
-    b.pede({ tipo: 'pegar', personagem: 'inventado' })
-    expect(b.ultimo()).toMatchObject({ tipo: 'recusa' })
+  test('só o dono começa, e só quando todos pegaram', () => {
+    const m = abre()
+    const [dono, ana] = [m.entra('dono', true), m.entra('ana')]
+    for (const personagem of ['azul', 'roxo']) dono.pede({ tipo: 'pegar', personagem })
+    dono.pede({ tipo: 'comecar' })
+    expect(dono.ultimo().motivo).toContain('nome-ana')
+    ana.pede({ tipo: 'pegar', personagem: 'verde' })
+    ana.pede({ tipo: 'comecar' })
+    expect(ana.ultimo().motivo).toContain('dono da sala')
+    dono.pede({ tipo: 'comecar' })
+    expect(ana.sala()).toMatchObject({ momento: 'partida', meus: ['verde'] })
   })
-  test('não começa com menos de dois', () => {
-    const a = mesa.tela()
-    a.pede({ tipo: 'pegar', personagem: 'azul' })
-    a.pede({ tipo: 'comecar' })
-    expect(a.ultimo()).toMatchObject({ tipo: 'recusa' })
+  test('quem sai solta o que pegou, e o dono pode tirar alguém', () => {
+    const m = abre()
+    const [dono, ana, bia] = [m.entra('dono', true), m.entra('ana'), m.entra('bia')]
+    ana.pede({ tipo: 'pegar', personagem: 'azul' })
+    ana.sai()
+    expect(dono.sala().pessoas.flatMap((p: any) => p.pegou)).toEqual([])
+    dono.pede({ tipo: 'tirar', pessoa: dono.sala().pessoas[1].id })
+    expect(bia.fechou).toHaveBeenCalledWith('tirado')
+    expect(dono.sala().pessoas).toHaveLength(1)
   })
 })
 
 describe('partida', () => {
-  const comeca = () => {
-    const [a, b] = [mesa.tela(), mesa.tela()]
-    a.pede({ tipo: 'pegar', personagem: 'azul' })
-    b.pede({ tipo: 'pegar', personagem: 'verde' })
-    a.pede({ tipo: 'comecar' })
-    const vezDoAzul = a.ultimo().partida.vez === 'azul'
-    return { a, b, daVez: vezDoAzul ? a : b, fora: vezDoAzul ? b : a }
-  }
-  test('todas as telas recebem a ordem, e tudo é gravado', () => {
-    const { a, b } = comeca()
-    expect(a.ultimo().acontecimentos[0].tipo).toBe('ordem')
-    expect(b.ultimo().meus).toEqual(['verde'])
-    expect(mesa.gravadas).toHaveLength(1)
-  })
-  test('só quem está na vez joga', () => {
-    const { daVez, fora } = comeca()
+  test('só quem está na vez joga, e clique repetido não vale para o turno seguinte', () => {
+    const { m, daVez, fora } = comeca()
     fora.pede(girar(1))
-    expect(fora.ultimo()).toMatchObject({ tipo: 'recusa' })
+    expect(fora.ultimo()).toEqual({ tipo: 'recusa', motivo: 'Agora não é a sua vez.' })
     daVez.pede(girar(1))
-    expect(daVez.ultimo().partida.turno).toBe(2)
-    expect(mesa.gravadas).toHaveLength(2)
-  })
-  test('clique repetido não vale para o turno seguinte', () => {
-    const a = mesa.tela()
-    for (const personagem of ['azul', 'verde']) a.pede({ tipo: 'pegar', personagem })
-    a.pede({ tipo: 'comecar' })
-    a.pede(girar(1))
-    const antes = a.recebidos.length
-    a.pede(girar(1))
-    expect(a.recebidos).toHaveLength(antes)
-    expect(mesa.gravadas.at(-1)!.turno).toBe(2)
-  })
-  test('ninguém vota por outra tela', () => {
-    const { fora, daVez } = comeca()
-    const alheio = daVez.ultimo().meus[0]
-    fora.pede({ tipo: 'jogar', turno: 1, acao: { tipo: 'votar', jogador: alheio, encerrar: true } })
-    expect(fora.ultimo()).toEqual({ tipo: 'recusa', motivo: 'Esse jogador é de outra tela.' })
-  })
-  test('lugar de quem saiu pode ser jogado por quem ficou', () => {
-    const { daVez, fora } = comeca()
-    daVez.sai()
-    expect(fora.ultimo().meus).toHaveLength(2)
+    expect(daVez.sala().partida.turno).toBe(2)
+    const antes = fora.recebidos.length
     fora.pede(girar(1))
-    expect(fora.ultimo().partida.turno).toBe(2)
+    expect(fora.recebidos).toHaveLength(antes)
+    expect(m.gravadas).toHaveLength(2)
   })
-  test('partida salva volta para a primeira tela que abrir', () => {
-    comeca()
-    const a = abre(mesa.gravadas[0]).tela()
-    expect(a.recebidos.map((m) => m.tipo)).toEqual(['sala'])
-    expect(a.ultimo().meus).toHaveLength(2)
-    a.pede(girar(1))
-    expect(a.ultimo().partida.turno).toBe(2)
+  test('ninguém vota pelo lugar de outro', () => {
+    const { ana } = comeca()
+    ana.pede({ tipo: 'jogar', turno: 1, acao: { tipo: 'votar', jogador: 'azul', encerrar: true } })
+    expect(ana.ultimo()).toEqual({ tipo: 'recusa', motivo: 'Esse jogador não é seu.' })
+  })
+  test('quem cai aparece como desconectado e volta com a chave no mesmo personagem', () => {
+    const { m, dono, ana } = comeca()
+    ana.sai()
+    expect(dono.sala().lugares.find((l: any) => l.jogador === 'verde').conectado).toBe(false)
+    expect(m.entra('ana').sala().meus).toEqual(['verde'])
+  })
+  test('a mesma chave em outra janela derruba a antiga, sem tirar o lugar', () => {
+    const { m, dono, ana } = comeca()
+    const nova = m.entra('ana')
+    expect(ana.fechou).toHaveBeenCalledWith('outraJanela')
+    ana.sai()
+    expect(nova.sala().meus).toEqual(['verde'])
+    expect(dono.sala().lugares.every((l: any) => l.conectado)).toBe(true)
+  })
+  test('quem perdeu a chave pede o lugar, e só o dono confirma', () => {
+    const { m, dono, ana } = comeca()
+    ana.sai()
+    const outra = m.entra('ana-de-novo')
+    expect(outra.sala().meus).toEqual([])
+    outra.pede({ tipo: 'reivindicar', jogador: 'azul' })
+    expect(outra.ultimo().motivo).toContain('conectado')
+    outra.pede({ tipo: 'reivindicar', jogador: 'verde' })
+    expect(outra.sala().pedidos).toEqual([])
+    const [pedido] = dono.sala().pedidos
+    expect(pedido).toMatchObject({ apelido: 'nome-ana-de-novo', jogador: 'verde' })
+    outra.pede({ tipo: 'responder', pessoa: pedido.pessoa, aceita: true })
+    expect(outra.sala().meus).toEqual([])
+    dono.pede({ tipo: 'responder', pessoa: pedido.pessoa, aceita: true })
+    expect(outra.sala().meus).toEqual(['verde'])
+    expect(m.entra('ana').sala().meus).toEqual([])
+  })
+  test('partida salva reabre com os mesmos donos de lugar', () => {
+    const { m } = comeca()
+    const de_novo = abre(m.gravadas[0])
+    expect(de_novo.entra('ana').sala()).toMatchObject({ momento: 'partida', meus: ['verde'] })
+  })
+  test('sem sala aberta, o dono joga pelos lugares vagos deste PC', () => {
+    const { m } = comeca()
+    const local = abre(m.gravadas[0], false).entra('outra-chave', true)
+    expect(local.sala().meus).toHaveLength(2)
+  })
+  test('dono volta todo mundo para a escolha com partida nova', () => {
+    const { dono, ana } = comeca()
+    ana.pede({ tipo: 'nova' })
+    expect(ana.ultimo().tipo).toBe('recusa')
+    dono.pede({ tipo: 'nova' })
+    expect(ana.sala().momento).toBe('escolha')
+  })
+})
+
+describe('quem some', () => {
+  const some = (g: { daVez: Gente; fora: Gente }) => g.fora.sala()
+  test('45 segundos sem agir: o jogo joga e conta que foi ele', () => {
+    const g = comeca()
+    expect(some(g).prazo).toBe(45_000)
+    vi.advanceTimersByTime(44_999)
+    expect(some(g).partida.turno).toBe(1)
+    vi.advanceTimersByTime(1)
+    expect(some(g).partida.turno).toBe(2)
+    expect(some(g).acontecimentos[0].tipo).toBe('ausente')
+  })
+  test('votar ou entrar gente não renova o prazo; jogar renova', () => {
+    const g = comeca()
+    vi.advanceTimersByTime(30_000)
+    g.m.entra('bia')
+    expect(some(g).prazo).toBe(15_000)
+    g.daVez.pede(girar(1))
+    expect(some(g).prazo).toBe(45_000)
+  })
+  test('no mesmo PC, sem sala aberta, não há prazo', () => {
+    const m = abre(null, false)
+    const dono = m.entra('dono', true)
+    for (const personagem of ['azul', 'verde']) dono.pede({ tipo: 'pegar', personagem })
+    dono.pede({ tipo: 'comecar' })
+    vi.advanceTimersByTime(600_000)
+    expect(dono.sala()).toMatchObject({ prazo: null, partida: { turno: 1 } })
+  })
+  test('sem ninguém conectado, a partida espera', () => {
+    const { dono, ana, m } = comeca()
+    dono.sai()
+    ana.sai()
+    vi.advanceTimersByTime(600_000)
+    expect(m.gravadas).toHaveLength(1)
   })
 })

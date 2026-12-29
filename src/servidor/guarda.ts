@@ -5,29 +5,36 @@ import type { Conteudo } from '../contratos/conteudo.ts'
 import { Partida } from '../contratos/partida.ts'
 
 /** Aumente quando o arquivo salvo mudar de forma incompatível. */
-const FORMATO = 1
-const Arquivo = z.object({ formato: z.literal(FORMATO), partida: Partida })
+const FORMATO = 2
+const Salvo = z.object({
+  partida: Partida,
+  /** de quem é cada personagem; a chave vai embaralhada */
+  lugares: z.record(z.string(), z.object({ chave: z.string(), apelido: z.string() })).default({}),
+})
+export type Salvo = z.infer<typeof Salvo>
+// o formato 1 não tinha donos: lugares ficam vagos
+const Arquivo = Salvo.extend({ formato: z.literal([1, FORMATO]) })
 
 export interface Guarda {
-  salva: Partida | null
+  salva: Salvo | null
   alerta: string | null
-  grava(p: Partida): void
+  grava(s: Salvo): void
 }
 
 /** Abre a partida salva. Se não souber ler, renomeia o arquivo e avisa; nunca apaga. */
 export function abreGuarda(pasta: string, c: Conteudo): Guarda {
   mkdirSync(pasta, { recursive: true })
   const arquivo = join(pasta, 'partida.json')
-  const grava = (partida: Partida) => {
+  const grava = (salvo: Salvo) => {
     // troca só no fim: se a luz cair no meio, a gravação anterior continua inteira
-    writeFileSync(`${arquivo}.novo`, JSON.stringify({ formato: FORMATO, partida }))
+    writeFileSync(`${arquivo}.novo`, JSON.stringify({ formato: FORMATO, ...salvo }))
     renameSync(`${arquivo}.novo`, arquivo)
   }
   if (!existsSync(arquivo)) return { salva: null, alerta: null, grava }
   try {
-    const { partida } = Arquivo.parse(JSON.parse(readFileSync(arquivo, 'utf8')))
+    const { partida, lugares } = Arquivo.parse(JSON.parse(readFileSync(arquivo, 'utf8')))
     confereConteudo(partida, c)
-    return { salva: partida, alerta: null, grava }
+    return { salva: { partida, lugares }, alerta: null, grava }
   } catch (erro) {
     const nome = `partida-nao-lida-${Date.now()}.json`
     renameSync(arquivo, join(pasta, nome))

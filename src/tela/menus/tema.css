@@ -39,8 +39,23 @@ dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 dialog pre { max-height: 45vh; overflow: auto; font: inherit; white-space: pre-wrap; }
 progress { width: 100%; }
 
+form { display: grid; gap: var(--vao); max-width: 460px; }
+.campo { display: grid; gap: 4px; }
+.campo:has([type='checkbox']) { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; min-height: 44px; }
+input:not([type='checkbox']) { min-height: 44px; padding: 8px 12px; border: 2px solid var(--contorno); border-radius: 10px; background: var(--painel); color: var(--papel); font: inherit; }
+input[type='checkbox'] { width: 22px; height: 22px; }
+.salas { display: grid; gap: var(--vao); margin-bottom: 24px; }
+.sala { text-align: left; }
+.comecou { opacity: 0.6; }
+.gente { padding: 0; list-style: none; }
+.gente li { min-height: 44px; }
+.convite { padding: var(--vao); border: 2px solid var(--contorno); border-radius: 10px; }
+.convite summary { cursor: pointer; }
+.espera { margin: 0; color: var(--destaque); font-weight: bold; }
+
 .elenco { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--vao); }
-.personagem { border-left: 14px solid var(--cor); }
+.personagem { display: grid; min-height: 62px; border-left: 14px solid var(--cor); text-align: left; }
+.personagem small { min-height: 1.4em; overflow-wrap: anywhere; }
 .personagem[aria-pressed='true'] { background: var(--papel); color: var(--tinta); font-weight: bold; }
 
 .trilha ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }

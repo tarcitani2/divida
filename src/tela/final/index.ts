@@ -6,7 +6,7 @@ export const tela: Tela = {
   id: 'final',
   monta(raiz, ctx) {
     const resultado = ctx.sala.partida?.resultado
-    if (!resultado) return ctx.navega('titulo')
+    if (!resultado) return ctx.sai()
     const vencedores = resultado.filter((r) => r.lugar === 1).map((r) => ctx.nome(r.jogador))
     raiz.append(
       el('h1', { textContent: vencedores.length > 1 ? `Empate: ${vencedores.join(' e ')}` : `${vencedores[0]} venceu` }),
@@ -22,7 +22,12 @@ export const tela: Tela = {
           ),
         ),
       ),
-      el('div', { className: 'botoes' }, el('button', { textContent: 'Voltar ao título', autofocus: true, onclick: () => ctx.navega('titulo') })),
+      el(
+        'div',
+        { className: 'botoes' },
+        ...(ctx.jogo.dono ? [el('button', { textContent: 'Jogar de novo', autofocus: true, onclick: () => (ctx.pede({ tipo: 'nova' }), ctx.navega('escolha')) })] : []),
+        el('button', { textContent: ctx.jogo.dono ? 'Voltar ao título' : 'Sair da sala', onclick: () => ctx.sai() }),
+      ),
     )
   },
 }

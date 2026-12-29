@@ -3,36 +3,93 @@ import { Mapa, Personagem } from './conteudo.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 1
+export const PROTOCOLO = 2
 
 const Id = z.string().max(40)
+const Nome = z.string().trim().min(1).max(24)
+const Senha = z.string().max(40)
 
 /** O que a tela pede. O turno evita que um clique repetido valha para o próximo jogador. */
 export const Pedido = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('ola'), chave: z.string().min(16).max(64), apelido: Nome, senha: Senha }),
+  z.object({ tipo: z.literal('olhar'), personagem: Id.nullable() }),
   z.object({ tipo: z.literal('pegar'), personagem: Id }),
   z.object({ tipo: z.literal('soltar'), personagem: Id }),
-  z.object({ tipo: z.literal('comecar') }),
   z.object({ tipo: z.literal('jogar'), turno: z.int(), acao: Acao }),
+  z.object({ tipo: z.literal('reivindicar'), jogador: Id }),
+  // daqui para baixo, só o dono da sala
+  z.object({ tipo: z.literal('abrir'), nome: Nome, senha: Senha }),
+  z.object({ tipo: z.literal('fechar') }),
+  z.object({ tipo: z.literal('link') }),
+  z.object({ tipo: z.literal('nova') }),
+  z.object({ tipo: z.literal('retomar') }),
+  z.object({ tipo: z.literal('comecar') }),
+  z.object({ tipo: z.literal('tirar'), pessoa: Id }),
+  z.object({ tipo: z.literal('responder'), pessoa: Id, aceita: z.boolean() }),
 ])
 export type Pedido = z.infer<typeof Pedido>
+
+const Aberta = z.object({
+  nome: z.string(),
+  temSenha: z.boolean(),
+  /** endereços na rede de casa ou na rede virtual */
+  enderecos: z.array(z.string()),
+  link: z.discriminatedUnion('estado', [
+    z.object({ estado: z.literal('nao') }),
+    z.object({ estado: z.literal('preparando') }),
+    z.object({ estado: z.literal('pronto'), url: z.string() }),
+    z.object({ estado: z.literal('falhou') }),
+  ]),
+})
+export type Aberta = z.infer<typeof Aberta>
 
 /** O que o servidor conta. */
 export const Aviso = z.discriminatedUnion('tipo', [
   z.object({
     tipo: z.literal('bem-vindo'),
-    protocolo: z.int(),
+    protocolo: z.literal(PROTOCOLO),
     versao: z.string(),
+    dono: z.boolean(),
+    sala: z.string().nullable(),
+    temSenha: z.boolean(),
     mapa: Mapa,
     personagens: z.array(Personagem),
     alerta: z.string().nullable(),
   }),
   z.object({
     tipo: z.literal('sala'),
-    escolhas: z.array(z.object({ personagem: Id, minha: z.boolean() })),
+    momento: z.enum(['escolha', 'partida']),
+    eu: Id,
+    aberta: Aberta.nullable(),
+    pessoas: z.array(z.object({ id: Id, apelido: z.string(), dono: z.boolean(), pegou: z.array(Id), olhando: Id.nullable() })),
+    /** quem esta tela pode jogar */
     meus: z.array(Id),
+    lugares: z.array(z.object({ jogador: Id, apelido: z.string(), conectado: z.boolean() })),
+    /** quem perdeu a chave e espera o ok do dono; só o dono recebe */
+    pedidos: z.array(z.object({ pessoa: Id, apelido: z.string(), jogador: Id })),
+    /** milissegundos até o jogo jogar pela pessoa */
+    prazo: z.number().nullable(),
     partida: Visao.nullable(),
     acontecimentos: z.array(Acontecimento),
   }),
   z.object({ tipo: z.literal('recusa'), motivo: z.string() }),
 ])
 export type Aviso = z.infer<typeof Aviso>
+
+/** Por que o servidor encerrou a conexão. Com estes códigos, a tela não tenta de novo. */
+export const FECHOU = { outraJanela: 4001, tirado: 4002, salaFechada: 4003 } as const
+
+/** Anúncio na rede, por UDP. */
+export const Anuncio = z.object({
+  jogo: z.literal('divida'),
+  protocolo: z.int(),
+  sala: z.string().max(40),
+  porta: z.int().min(1).max(65535),
+  nome: Nome,
+  dono: Nome,
+  quantos: z.int().min(0).max(99),
+  temSenha: z.boolean(),
+  comecou: z.boolean(),
+})
+export type Anuncio = z.infer<typeof Anuncio>
+export const PORTA_DO_ANUNCIO = 45871

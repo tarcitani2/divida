@@ -17,8 +17,13 @@ test('sem partida salva, começa vazio e sem alerta', () => {
   expect(abreGuarda(join(pasta, 'nova'), conteudo)).toMatchObject({ salva: null, alerta: null })
 })
 test('o que foi gravado volta igual', () => {
-  abreGuarda(pasta, conteudo).grava(partida)
-  expect(abreGuarda(pasta, conteudo).salva).toEqual(partida)
+  const salvo = { partida, lugares: { azul: { chave: 'x', apelido: 'Ana' } } }
+  abreGuarda(pasta, conteudo).grava(salvo)
+  expect(abreGuarda(pasta, conteudo).salva).toEqual(salvo)
+})
+test('partida da versão 0.1.0 abre com os lugares vagos', () => {
+  writeFileSync(join(pasta, 'partida.json'), JSON.stringify({ formato: 1, partida }))
+  expect(abreGuarda(pasta, conteudo).salva).toEqual({ partida, lugares: {} })
 })
 test.each([
   ['formato desconhecido', JSON.stringify({ formato: 99, partida: {} })],
@@ -29,7 +34,7 @@ test.each([
   const g = abreGuarda(pasta, conteudo)
   expect(g.salva).toBeNull()
   expect(g.alerta).toContain('não consegue abrir')
-  g.grava(partida)
+  g.grava({ partida, lugares: {} })
   const guardado = readdirSync(pasta).find((a) => a.startsWith('partida-nao-lida'))!
   expect(readFileSync(join(pasta, guardado), 'utf8')).toBe(texto)
 })

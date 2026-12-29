@@ -1,12 +1,15 @@
 import { Console } from 'node:console'
 import { createWriteStream, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { app, BrowserWindow, dialog, Menu, session, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell } from 'electron'
 import { ligaServidor } from '../servidor/servidor.ts'
 import { cuidaDaAtualizacao } from './atualizacao.ts'
+import { procuraSalas } from './procura.ts'
 
 // pasta sem acento nem parêntese; a de desenvolvimento é outra, para não mexer na partida de verdade
 app.setPath('userData', join(app.getPath('appData'), app.isPackaged ? 'divida' : 'divida-dev'))
+// porta fixa: a tela guarda a chave do jogador pelo endereço, e o firewall do Windows pergunta uma vez só
+const PORTAS = { particular: 45869, aberta: 45870 }
 let janela: BrowserWindow | undefined
 
 if (app.requestSingleInstanceLock()) {
@@ -27,9 +30,10 @@ async function abre() {
   mkdirSync(dados, { recursive: true })
   if (app.isPackaged) globalThis.console = new Console(createWriteStream(join(dados, 'registro.log')))
 
-  const jogo = await ligaServidor({ raiz: app.getAppPath(), partidas: join(dados, 'partidas'), porta: 0 })
+  const jogo = await ligaServidor({ raiz: app.getAppPath(), dados, portas: PORTAS })
   const casa = `http://127.0.0.1:${jogo.porta}/`
   cuidaDaAtualizacao()
+  ligaProcura()
   Menu.setApplicationMenu(null)
   session.defaultSession.setPermissionRequestHandler((_, __, responde) => responde(false))
 
@@ -50,4 +54,16 @@ async function abre() {
     if (!e.url.startsWith(casa)) e.preventDefault()
   })
   await janela.loadURL(casa)
+}
+
+function ligaProcura() {
+  let para: (() => void) | undefined
+  ipcMain.on('procura-salas', ({ sender }) => {
+    para?.()
+    para = procuraSalas((salas) => sender.isDestroyed() || sender.send('salas', salas))
+  })
+  ipcMain.on('para-de-procurar', () => {
+    para?.()
+    para = undefined
+  })
 }

@@ -1,76 +1,142 @@
+import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { createServer, type RequestListener, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { extname, join, resolve, sep } from 'node:path'
-import { WebSocketServer } from 'ws'
-import { Pedido, PROTOCOLO, type Aviso } from '../contratos/mensagens.ts'
+import { join } from 'node:path'
+import { PROTOCOLO, type Aberta, type Pedido } from '../contratos/mensagens.ts'
+import { anuncia, enderecosDaRede } from './anuncio.ts'
+import { entrega } from './arquivos.ts'
 import { leConteudo } from './conteudo.ts'
+import { deCasa, recebeConexoes } from './entrada.ts'
 import { abreGuarda } from './guarda.ts'
-import { criaSala, type Tela } from './sala.ts'
+import { criaSala } from './sala.ts'
+import { criaTentativas } from './tentativas.ts'
+import { abreTunel } from './tunel.ts'
 
-const TIPOS: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.png': 'image/png',
+interface Opcoes {
+  /** onde estão `conteudo/`, `dist/tela/` e `package.json` */
+  raiz: string
+  /** onde ficam as partidas e o programa do túnel */
+  dados: string
+  /** preferidas; ocupada ou zero, o Windows escolhe */
+  portas: { particular: number; aberta: number }
 }
-// sem isto, um site aberto no navegador poderia mexer na partida
-const DESTE_PC = ['127.0.0.1', 'localhost']
-const deCasa = (url: string) => URL.canParse(url) && DESTE_PC.includes(new URL(url).hostname)
-const permitido = (req: IncomingMessage) =>
-  deCasa(`http://${req.headers.host}`) && (!req.headers.origin || deCasa(req.headers.origin))
 
-/** Liga o jogo neste PC. Com `porta` 0, o Windows escolhe uma livre. */
-export async function ligaServidor({ raiz, partidas, porta }: { raiz: string; partidas: string; porta: number }) {
+/** Liga o jogo neste PC. A sala só recebe gente de fora depois de o dono abrir. */
+export async function ligaServidor({ raiz, dados, portas }: Opcoes) {
   const conteudo = leConteudo(raiz)
-  const guarda = abreGuarda(partidas, conteudo)
+  const guarda = abreGuarda(join(dados, 'partidas'), conteudo)
   const { version } = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8')) as { version: string }
+  const pagina = join(raiz, 'dist', 'tela')
   const sala = criaSala(conteudo, guarda)
-  const http = createServer((req, res) => void entrega(req, res, join(raiz, 'dist', 'tela')))
-  const ws = new WebSocketServer({ server: http, path: '/ws', maxPayload: 4096, verifyClient: ({ req }: { req: IncomingMessage }) => permitido(req) })
+  const id = randomUUID()
+  const tentativas = criaTentativas()
 
-  ws.on('connection', (con) => {
-    const tela: Tela = { avisa: (a: Aviso) => con.send(JSON.stringify(a)) }
-    tela.avisa({ tipo: 'bem-vindo', protocolo: PROTOCOLO, versao: version, mapa: conteudo.mapa, personagens: conteudo.personagens, alerta: guarda.alerta })
-    sala.entra(tela)
-    con.on('message', (dados) => {
-      const pedido = lePedido(String(dados))
-      if (pedido) sala.recebe(tela, pedido)
-    })
-    con.on('error', (erro) => console.error(`Conexão com problema: ${erro.message}`))
-    con.on('close', () => sala.sai(tela))
-  })
+  let publica: { http: Server; nome: string; senha: string; link: Aberta['link']; desliga(): void } | null = null
+  let fechaTunel: (() => void) | undefined
+  let abrindo = false
 
-  await new Promise<void>((ok, erro) => http.once('error', erro).listen(porta, '127.0.0.1', ok))
+  const conta = () => {
+    const { http, nome, senha, link } = publica!
+    const porta = portaDe(http)
+    sala.abre({ nome, temSenha: !!senha, enderecos: enderecosDaRede().map((ip) => `${ip}:${porta}`), link })
+  }
+  const boasVindas = (dono: boolean) => () =>
+    ({
+      tipo: 'bem-vindo',
+      protocolo: PROTOCOLO,
+      versao: version,
+      dono,
+      sala: publica?.nome ?? null,
+      temSenha: !!publica?.senha,
+      mapa: conteudo.mapa,
+      personagens: conteudo.personagens,
+      alerta: dono ? guarda.alerta : null,
+    }) as const
+
+  async function abre(nome: string, senha: string) {
+    const http = await escuta((req, res) => (req.url === '/saude' ? void res.end(id) : void entrega(req, res, pagina)), portas.aberta, '0.0.0.0')
+    const paraConexoes = recebeConexoes(http, { sala, tentativas, dono: false, senha: () => publica?.senha ?? '', boasVindas: boasVindas(false), daRede: () => false })
+    const calaAnuncio = anuncia(() => ({ sala: id, porta: portaDe(http), nome: publica!.nome, temSenha: !!publica!.senha, ...sala.resumo() }))
+    publica = {
+      http, nome, senha, link: { estado: 'nao' },
+      desliga() {
+        fechaTunel?.()
+        fechaTunel = undefined
+        calaAnuncio()
+        paraConexoes()
+        http.close()
+      },
+    }
+    conta()
+  }
+  const fecha = () => {
+    if (!publica) return
+    const { desliga } = publica
+    publica = null
+    sala.fecha()
+    desliga()
+  }
+
+  const daRede = (p: Pedido): string | void | false => {
+    if (p.tipo === 'fechar') return fecha()
+    if (p.tipo === 'abrir') {
+      if (publica) {
+        Object.assign(publica, { nome: p.nome, senha: p.senha })
+        return conta()
+      }
+      if (abrindo) return
+      abrindo = true
+      return void abre(p.nome, p.senha)
+        .catch((erro) => console.error(`Não abriu a sala: ${erro}`))
+        .finally(() => (abrindo = false))
+    }
+    if (p.tipo === 'link') {
+      if (!publica) return 'Abra a sala antes.'
+      if (!publica.senha) return 'Para a internet, a sala precisa de senha.'
+      fechaTunel?.()
+      fechaTunel = abreTunel({
+        pasta: join(dados, 'ferramentas'),
+        porta: portaDe(publica.http),
+        sala: id,
+        aoMudar(link) {
+          if (!publica) return
+          publica.link = link
+          conta()
+        },
+      })
+      return
+    }
+    return false
+  }
+
+  const particular = await escuta(
+    (req, res) => (deCasa(`http://${req.headers.host}`) ? void entrega(req, res, pagina) : void res.writeHead(403).end()),
+    portas.particular,
+    '127.0.0.1',
+  )
+  const paraParticular = recebeConexoes(particular, { sala, tentativas, dono: true, senha: () => '', boasVindas: boasVindas(true), daRede })
   return {
-    porta: (http.address() as AddressInfo).port,
+    porta: portaDe(particular),
+    portaAberta: () => publica && portaDe(publica.http),
     desliga() {
-      ws.clients.forEach((c) => c.terminate())
-      http.close()
+      fecha()
+      paraParticular()
+      particular.close()
     },
   }
 }
 
-function lePedido(texto: string): Pedido | null {
-  try {
-    return Pedido.parse(JSON.parse(texto))
-  } catch {
-    console.error('Mensagem inválida ignorada.')
-    return null
-  }
-}
+const portaDe = (http: Server) => (http.address() as AddressInfo).port
 
-async function entrega(req: IncomingMessage, res: ServerResponse, pasta: string) {
-  if (!permitido(req)) return void res.writeHead(403).end()
+/** Tenta a porta preferida; ocupada, aceita qualquer uma livre. */
+async function escuta(aoPedir: RequestListener, porta: number, endereco: string): Promise<Server> {
+  const http = createServer(aoPedir)
   try {
-    const caminho = decodeURIComponent(req.url!.split('?')[0]!)
-    const arquivo = resolve(pasta, `.${caminho === '/' ? '/index.html' : caminho}`)
-    const tipo = TIPOS[extname(arquivo)]
-    if (!arquivo.startsWith(pasta + sep) || !tipo) throw new Error('fora da pasta publicada')
-    const corpo = await readFile(arquivo)
-    res.writeHead(200, { 'content-type': tipo, 'content-security-policy': "default-src 'self'", 'x-content-type-options': 'nosniff' }).end(corpo)
-  } catch {
-    res.writeHead(404).end()
+    await new Promise<void>((ok, erro) => http.once('error', erro).listen(porta, endereco, ok))
+    return http
+  } catch (erro) {
+    if (!porta) throw erro
+    return escuta(aoPedir, 0, endereco)
   }
 }

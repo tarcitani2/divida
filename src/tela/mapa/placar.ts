@@ -6,7 +6,8 @@ import { reais } from '../nucleo/texto.ts'
 export function placar(ctx: Contexto) {
   const p = ctx.sala.partida!
   const linhas = p.jogadores.map((j) => {
-    const situacao = j.chegou ? 'Chegou' : j.id === p.vez ? 'É a vez' : ''
+    const lugar = ctx.sala.aberta ? ctx.sala.lugares.find((l) => l.jogador === j.id) : undefined
+    const situacao = [lugar && !lugar.conectado ? 'Caiu' : '', j.chegou ? 'Chegou' : j.id === p.vez ? 'É a vez' : ''].filter(Boolean).join(', ')
     const votou = p.votacao?.includes(j.id) ?? false
     const voto = !p.votacao
       ? ''
@@ -25,7 +26,7 @@ export function placar(ctx: Contexto) {
     return el(
       'tr',
       { className: j.id === p.vez ? 'vez' : '' },
-      el('th', { scope: 'row' }, el('span', { className: `peao cor-${j.id}` }), ` ${ctx.nome(j.id)}`),
+      el('th', { scope: 'row' }, el('span', { className: `peao cor-${j.id}` }), ` ${ctx.nome(j.id)}${lugar ? `, ${lugar.apelido}` : ''}`),
       el('td', { textContent: j.totais ? reais(j.totais.dinheiro) : 'R$ ???' }),
       el('td', { textContent: j.totais ? reais(j.totais.divida) : 'R$ ???' }),
       el('td', { textContent: situacao }),

@@ -6,7 +6,14 @@ export interface Contexto {
   sala: Sala
   pede(p: Pedido): void
   navega(id: string): void
+  recado(texto: string): void
   nome(personagem: string): string
+  /** troca a sala deste PC por outra, da rede ou da internet */
+  entraNaSala(url: string): void
+  /** diz quem é; o apelido fica lembrado no aparelho */
+  apresenta(apelido: string, senha: string): void
+  /** sai da sala. O dono fecha a dele. */
+  sai(): void
 }
 
 /** Contrato de uma tela: monta e, a cada notícia do servidor, atualiza. */

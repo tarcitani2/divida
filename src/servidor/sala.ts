@@ -1,98 +1,223 @@
-import { randomInt } from 'node:crypto'
+import { randomInt, randomUUID } from 'node:crypto'
 import type { Conteudo } from '../contratos/conteudo.ts'
-import type { Aviso, Pedido } from '../contratos/mensagens.ts'
-import type { Acontecimento, Partida } from '../contratos/partida.ts'
-import { aplica, criaPartida } from '../regras/partida.ts'
+import type { Aberta, Aviso, FECHOU, Pedido } from '../contratos/mensagens.ts'
+import type { Acontecimento } from '../contratos/partida.ts'
+import { acaoSegura, aplica, criaPartida } from '../regras/partida.ts'
 import { acontecimentosVisiveis, visaoDe } from '../regras/visao.ts'
-import type { Guarda } from './guarda.ts'
+import type { Guarda, Salvo } from './guarda.ts'
 
 export interface Tela {
   avisa(a: Aviso): void
+  fecha(motivo: keyof typeof FECHOU): void
+}
+interface Pessoa {
+  id: string
+  chave: string
+  apelido: string
+  dono: boolean
+  tela: Tela
+  olhando: string | null
 }
 
 const POR_TELA = 4
+const PRAZO = 45_000
 
+/** A sala: quem está, quem é quem, e a partida. Não conhece rede nem senha. */
 export function criaSala(conteudo: Conteudo, guarda: Guarda) {
-  const telas = new Set<Tela>()
-  const escolhas = new Map<string, Tela>()
-  let donos = new Map<string, Tela>()
-  let partida: Partida | null = guarda.salva
+  const pessoas = new Map<string, Pessoa>() // conectadas, por chave
+  const escolhas = new Map<string, Pessoa>()
+  const pedidos = new Map<Pessoa, string>()
+  let partida = guarda.salva?.partida ?? null
+  let lugares: Salvo['lugares'] = guarda.salva?.lugares ?? {}
+  let momento: 'escolha' | 'partida' = partida ? 'partida' : 'escolha'
+  let aberta: Aberta | null = null
+  let relogio: NodeJS.Timeout | undefined
+  let vence: number | null = null
 
-  /** Lugar cujo dono fechou a tela responde a qualquer outra: aqui todas são do mesmo PC. */
-  const mexe = (tela: Tela, jogador: string) => {
-    const dono = donos.get(jogador)
-    return !dono || dono === tela
-  }
-  const conta = (tela: Tela, aconteceu: Acontecimento[] = []) => {
-    const meus = partida?.ordem.filter((id) => mexe(tela, id)) ?? []
-    tela.avisa({
+  const conectado = (jogador: string) => pessoas.has(lugares[jogador]?.chave ?? '')
+  const mexe = (p: Pessoa, jogador: string) =>
+    lugares[jogador]?.chave === p.chave || (p.dono && !aberta && !conectado(jogador))
+  const pegou = (p: Pessoa) => [...escolhas].filter(([, quem]) => quem === p).map(([id]) => id)
+
+  const conta = (p: Pessoa, aconteceu: Acontecimento[]) => {
+    const meus = partida?.ordem.filter((id) => mexe(p, id)) ?? []
+    p.tela.avisa({
       tipo: 'sala',
-      escolhas: [...escolhas].map(([personagem, dono]) => ({ personagem, minha: dono === tela })),
+      momento,
+      eu: p.id,
+      aberta,
+      pessoas: [...pessoas.values()].map((x) => ({ id: x.id, apelido: x.apelido, dono: x.dono, pegou: pegou(x), olhando: x.olhando })),
       meus,
+      lugares: (partida?.ordem ?? []).map((id) => ({ jogador: id, apelido: lugares[id]?.apelido ?? '', conectado: conectado(id) })),
+      pedidos: p.dono ? [...pedidos].map(([x, jogador]) => ({ pessoa: x.id, apelido: x.apelido, jogador })) : [],
+      prazo: vence && vence - Date.now(),
       partida: partida && visaoDe(partida, meus, conteudo),
       acontecimentos: partida ? acontecimentosVisiveis(aconteceu, partida, meus) : [],
     })
   }
-  const contaTodas = (aconteceu?: Acontecimento[]) => telas.forEach((t) => conta(t, aconteceu))
+  const contaTodas = (aconteceu: Acontecimento[] = []) => pessoas.forEach((p) => conta(p, aconteceu))
 
-  const muda = (tela: Tela, r: ReturnType<typeof aplica>) => {
-    if (!r.ok) return tela.avisa({ tipo: 'recusa', motivo: r.motivo })
+  /** Quem some por 45 segundos não trava a mesa. Só com a sala aberta e alguém para ver. */
+  const marcaPrazo = () => {
+    clearTimeout(relogio)
+    vence = null
+    if (!aberta || momento !== 'partida' || !partida || partida.etapa.tipo === 'fim' || !pessoas.size) return
+    vence = Date.now() + PRAZO
+    relogio = setTimeout(() => {
+      const r = aplica(partida!, acaoSegura(partida!, conteudo), conteudo, conectados())
+      if (r.ok) muda({ ...r, acontecimentos: [{ tipo: 'ausente', jogador: partida!.vez }, ...r.acontecimentos] })
+    }, PRAZO)
+  }
+  const conectados = () => (partida?.ordem ?? []).filter((id) => conectado(id) || !aberta)
+
+  const muda = (r: Extract<ReturnType<typeof aplica>, { ok: true }>) => {
+    const outraEtapa = r.partida.turno !== partida?.turno || r.partida.etapa !== partida.etapa
     partida = r.partida
+    if (outraEtapa) marcaPrazo()
+    grava()
+    contaTodas(r.acontecimentos)
+  }
+  const grava = () => {
     try {
-      guarda.grava(partida)
+      guarda.grava({ partida: partida!, lugares })
     } catch (erro) {
       console.error(`Não gravou a partida: ${erro}`)
-      telas.forEach((t) => t.avisa({ tipo: 'recusa', motivo: 'Não deu para salvar no disco. O jogo segue, mas não feche o app.' }))
+      pessoas.forEach((p) => p.dono && p.tela.avisa({ tipo: 'recusa', motivo: 'Não deu para salvar no disco. O jogo segue, mas não feche o app.' }))
     }
-    contaTodas(r.acontecimentos)
+  }
+  const solta = (p: Pessoa) => pegou(p).forEach((id) => escolhas.delete(id))
+  const doId = (id: string) => [...pessoas.values()].find((p) => p.id === id)
+
+  const sai = (p: Pessoa) => {
+    if (pessoas.get(p.chave) !== p) return // já foi trocada por outra janela
+    solta(p)
+    pedidos.delete(p)
+    pessoas.delete(p.chave)
+    if (!pessoas.size) marcaPrazo()
+    contaTodas()
+  }
+
+  /** Trata um pedido. Devolve o motivo quando recusa. */
+  const trata = (p: Pessoa, pedido: Pedido): string | void => {
+    switch (pedido.tipo) {
+      case 'olhar':
+        p.olhando = pedido.personagem
+        return contaTodas()
+      case 'pegar': {
+        const { personagem } = pedido
+        const quem = escolhas.get(personagem)
+        if (quem === p) return
+        if (quem) return `Esse já é de ${quem.apelido}.`
+        if (!conteudo.personagens.some((x) => x.id === personagem)) return 'Esse personagem não existe.'
+        if (!p.dono) solta(p)
+        else if (pegou(p).length >= POR_TELA) return `No mesmo PC, até ${POR_TELA}.`
+        escolhas.set(personagem, p)
+        return contaTodas()
+      }
+      case 'soltar':
+        if (escolhas.get(pedido.personagem) === p) escolhas.delete(pedido.personagem)
+        return contaTodas()
+      case 'jogar': {
+        if (!partida || momento !== 'partida') return 'Não há partida em andamento.'
+        const { acao } = pedido
+        if (acao.tipo === 'votar') {
+          if (!mexe(p, acao.jogador)) return 'Esse jogador não é seu.'
+        } else {
+          if (pedido.turno !== partida.turno) return
+          if (!mexe(p, partida.vez)) return 'Agora não é a sua vez.'
+        }
+        const r = aplica(partida, acao, conteudo, conectados())
+        return r.ok ? muda(r) : r.motivo
+      }
+      case 'reivindicar': {
+        const { jogador } = pedido
+        if (!partida?.ordem.includes(jogador)) return 'Esse lugar não existe nesta partida.'
+        if (conectado(jogador)) return 'Quem joga com esse está conectado.'
+        pedidos.set(p, jogador)
+        return p.dono ? trata(p, { tipo: 'responder', pessoa: p.id, aceita: true }) : contaTodas()
+      }
+    }
+    if (!p.dono) return 'Só o dono da sala pode fazer isso.'
+    switch (pedido.tipo) {
+      case 'nova':
+      case 'retomar':
+        if (pedido.tipo === 'retomar' && !partida) return 'Não há partida salva.'
+        momento = pedido.tipo === 'nova' ? 'escolha' : 'partida'
+        marcaPrazo()
+        return contaTodas()
+      case 'comecar': {
+        const falta = [...pessoas.values()].filter((x) => !pegou(x).length).map((x) => x.apelido)
+        if (falta.length) return `Falta escolher: ${falta.join(', ')}.`
+        const r = criaPartida([...escolhas.keys()], randomInt(2 ** 31), conteudo)
+        if (!r.ok) return r.motivo
+        lugares = Object.fromEntries([...escolhas].map(([id, x]) => [id, { chave: x.chave, apelido: x.apelido }]))
+        escolhas.clear()
+        pedidos.clear()
+        momento = 'partida'
+        partida = null // zera a comparação de etapa: o prazo começa agora
+        return muda(r)
+      }
+      case 'tirar': {
+        const quem = doId(pedido.pessoa)
+        if (!quem || quem.dono) return 'Essa pessoa não está na sala.'
+        quem.tela.fecha('tirado')
+        return sai(quem)
+      }
+      case 'responder': {
+        const quem = doId(pedido.pessoa)
+        const jogador = quem && pedidos.get(quem)
+        if (!jogador) return 'Esse pedido não existe mais.'
+        pedidos.delete(quem)
+        if (pedido.aceita && !conectado(jogador)) {
+          lugares = { ...lugares, [jogador]: { chave: quem.chave, apelido: quem.apelido } }
+          grava()
+        }
+        return contaTodas()
+      }
+    }
   }
 
   return {
-    entra(tela: Tela) {
-      telas.add(tela)
-      conta(tela)
-    },
-    sai(tela: Tela) {
-      telas.delete(tela)
-      for (const mapa of [escolhas, donos]) for (const [id, dono] of mapa) if (dono === tela) mapa.delete(id)
+    entra(tela: Tela, { chave, apelido, dono }: Pick<Pessoa, 'chave' | 'apelido' | 'dono'>) {
+      const antiga = pessoas.get(chave)
+      const p: Pessoa = { id: antiga?.id ?? randomUUID().slice(0, 8), chave, apelido, dono, tela, olhando: null }
+      if (antiga) {
+        antiga.tela.fecha('outraJanela')
+        pegou(antiga).forEach((id) => escolhas.set(id, p))
+        pedidos.delete(antiga)
+      }
+      pessoas.set(chave, p)
+      if (pessoas.size === 1) marcaPrazo()
       contaTodas()
-    },
-    recebe(tela: Tela, pedido: Pedido) {
-      const recusa = (motivo: string) => tela.avisa({ tipo: 'recusa', motivo })
-      switch (pedido.tipo) {
-        case 'pegar': {
-          const { personagem } = pedido
-          const dono = escolhas.get(personagem)
-          if (dono === tela) return
-          if (dono) return recusa('Esse já é de outra tela.')
-          if (!conteudo.personagens.some((p) => p.id === personagem)) return recusa('Esse personagem não existe.')
-          if ([...escolhas.values()].filter((t) => t === tela).length >= POR_TELA) return recusa(`No mesmo PC, até ${POR_TELA} por tela.`)
-          escolhas.set(personagem, tela)
-          return contaTodas()
-        }
-        case 'soltar':
-          if (escolhas.get(pedido.personagem) === tela) escolhas.delete(pedido.personagem)
-          return contaTodas()
-        case 'comecar': {
-          const r = criaPartida([...escolhas.keys()], randomInt(2 ** 31), conteudo)
-          if (r.ok) {
-            donos = new Map(escolhas)
-            escolhas.clear()
-          }
-          return muda(tela, r)
-        }
-        case 'jogar': {
-          if (!partida) return recusa('Não há partida em andamento.')
-          const { acao } = pedido
-          if (acao.tipo === 'votar') {
-            if (!mexe(tela, acao.jogador)) return recusa('Esse jogador é de outra tela.')
-          } else {
-            if (pedido.turno !== partida.turno) return
-            if (!mexe(tela, partida.vez)) return recusa('Agora não é a sua vez.')
-          }
-          return muda(tela, aplica(partida, acao, conteudo, partida.ordem))
-        }
+      return {
+        sai: () => sai(p),
+        renomeia(nome: string) {
+          p.apelido = nome
+          contaTodas()
+        },
+        recebe(pedido: Pedido) {
+          const motivo = trata(p, pedido)
+          if (motivo) tela.avisa({ tipo: 'recusa', motivo })
+        },
       }
     },
+    /** A sala passou a aceitar gente de fora, ou mudou de endereço. */
+    abre(a: Aberta) {
+      const antes = aberta
+      aberta = a
+      if (!antes) marcaPrazo()
+      contaTodas()
+    },
+    fecha() {
+      aberta = null
+      for (const p of [...pessoas.values()]) if (!p.dono) p.tela.fecha('salaFechada'), sai(p)
+      marcaPrazo()
+      contaTodas()
+    },
+    resumo: () => ({
+      quantos: pessoas.size,
+      dono: [...pessoas.values()].find((p) => p.dono)?.apelido ?? '',
+      comecou: momento === 'partida',
+    }),
   }
 }

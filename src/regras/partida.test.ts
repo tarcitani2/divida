@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import type { Acao, Partida } from '../contratos/partida.ts'
 import type { Conteudo } from '../contratos/conteudo.ts'
 import { conteudo, jogador, muda, soCasas } from './apoio-teste.ts'
-import { aplica, criaPartida } from './partida.ts'
+import { acaoSegura, aplica, criaPartida } from './partida.ts'
 
 const cria = (ids: string[], c: Conteudo = conteudo, semente = 1): Partida => {
   const r = criaPartida(ids, semente, c)
@@ -159,6 +159,20 @@ describe('casas', () => {
     expect(r).toBeGreaterThanOrEqual(1400)
     expect(r).toBeLessThanOrEqual(1800)
   })
+})
+
+test.each([
+  ['aposta', 'seguro'],
+  ['mista', 'cauteloso'],
+] as const)('jogada por quem sumiu escolhe a opção segura na %s', (tipo, opcao) => {
+  const c = soCasas(tipo)
+  const p = cria(['azul', 'verde'], c)
+  expect(acaoSegura(p, c)).toEqual(gira)
+  expect(acaoSegura(age(p, gira, c).partida, c)).toEqual({ tipo: 'escolher', opcao })
+})
+test('jogada por quem sumiu vai pela rua, não pela passarela', () => {
+  const p = cria(['azul', 'verde'])
+  expect(acaoSegura({ ...p, etapa: { tipo: 'caminho', passos: 1 } }, conteudo)).toEqual({ tipo: 'escolher', opcao: 'rua' })
 })
 
 test('empréstimo cobre a diferença com 20% de juros e o saldo fica em zero', () => {

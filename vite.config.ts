@@ -10,7 +10,7 @@ function servidorDoJogo(): Plugin {
     apply: 'serve',
     async config() {
       const raiz = import.meta.dirname
-      jogo = await ligaServidor({ raiz, partidas: join(raiz, 'partidas'), porta: 0 })
+      jogo = await ligaServidor({ raiz, dados: join(raiz, 'partidas'), portas: { particular: 0, aberta: 0 } })
       return { server: { proxy: { '/ws': { target: `ws://127.0.0.1:${jogo.porta}`, ws: true } } } }
     },
     configureServer: (vite) => void vite.httpServer?.once('close', () => jogo.desliga()),

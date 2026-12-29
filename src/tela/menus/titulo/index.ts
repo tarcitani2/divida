@@ -8,22 +8,28 @@ export const tela: Tela = {
     let montada = true
     const { partida } = ctx.sala
     const emAndamento = partida && partida.etapa !== 'fim'
-    const nova = el('button', {
-      textContent: 'Nova partida',
-      autofocus: !partida,
-      onclick() {
-        if (!emAndamento || confirm('A partida salva será trocada quando a nova começar. Continuar?')) ctx.navega('escolha')
-      },
-    })
-    const continua = el('button', {
-      textContent: emAndamento ? 'Continuar partida' : 'Ver último resultado',
-      autofocus: true,
-      onclick: () => ctx.navega(emAndamento ? 'partida' : 'final'),
-    })
+    const botao = (textContent: string, onclick: () => void) => el('button', { textContent, onclick })
+    const botoes = [
+      botao('Criar sala', () => ctx.navega('criar')),
+      botao('Procurar sala', () => ctx.navega('procurar')),
+      botao('Jogar neste PC', () => {
+        if (emAndamento && !confirm('A partida salva será trocada quando a nova começar. Continuar?')) return
+        ctx.pede({ tipo: 'nova' })
+        ctx.navega('escolha')
+      }),
+    ]
+    if (partida)
+      botoes.unshift(
+        botao(emAndamento ? 'Continuar neste PC' : 'Ver último resultado', () => {
+          ctx.pede({ tipo: 'retomar' })
+          ctx.navega(emAndamento ? 'partida' : 'final')
+        }),
+      )
+    botoes[0]!.autofocus = true
     raiz.append(
       el('h1', { textContent: '(Dí)vida' }),
       ...(ctx.jogo.alerta ? [el('p', { className: 'alerta', textContent: ctx.jogo.alerta })] : []),
-      el('div', { className: 'botoes' }, ...(partida ? [continua] : []), nova),
+      el('div', { className: 'botoes' }, ...botoes),
       el('p', { className: 'versao', textContent: `Versão ${ctx.jogo.versao}` }),
     )
     // a resposta pode chegar depois de a pessoa já ter entrado na partida: aí não abre

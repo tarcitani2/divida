@@ -6,19 +6,18 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**Fase 1 pronta, sem aprovação ainda**, no ramo `fase-1-esqueleto`, só com commits locais. Partida inteira sem arte, como app instalável que se atualiza.
+**Fases 1 e 2 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. A partida inteira roda sem arte, no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
-- Regras, servidor local, tela simples, instalador e atualização funcionando.
-- Mil partidas simuladas terminam e o extrato fecha. Médias: 58 turnos com 2, 115 com 4 e 259 com 9.
-- Último da metade que vence: 15,6% com 4 e 4,5% com 9 jogando na opção segura; escolhendo ao acaso, 13% e 3%.
+- Simulação: 58 turnos com 2, 115 com 4 e 259 com 9. Último da metade vence 15,6% com 4 e 4,5% com 9, na opção segura.
+- Online: três navegadores até o fim, com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
 
 ## Próxima tarefa
 
-Fase 2, online. A pessoa pediu para seguir por todas as fases sem consulta (D58).
+Fase 3, mapa. A pessoa pediu para seguir por todas as fases sem consulta (D58).
 
 ## Esperando o ok da pessoa
 
-- Jogar e aprovar a Fase 1, juntar na `main`, etiquetar `v0.1.0`, enviar e publicar.
+- Jogar e aprovar cada fase, juntar na `main`, etiquetar, enviar e publicar.
 
 ## Referência visual
 
@@ -27,6 +26,8 @@ Fase 2, online. A pessoa pediu para seguir por todas as fases sem consulta (D58)
 ## Não testado
 
 - Atualização pelo GitHub: testada de ponta a ponta com um servidor local no lugar dele (0.1.0 para 0.1.1).
-- Instalação em outro PC, e o aviso de "aplicativo desconhecido" do Windows.
-- Celular de verdade e duas redes diferentes.
+- Instalação em outro PC, e os avisos do Windows (aplicativo desconhecido e firewall).
+- Duas casas diferentes: o link da internet foi testado de verdade, mas com os dois lados neste PC.
+- Radmin e Hamachi com outra pessoa; o endereço do Radmin já aparece no convite.
+- Celular de verdade.
 - As montagens em JSON das situações: nenhum código as lê ainda.

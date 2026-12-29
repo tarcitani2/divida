@@ -45,6 +45,8 @@ export function relata(a: Acontecimento, nome: Contexto['nome']): string {
       return `${nome(a.jogador)} caiu em Profissão. Ela ainda não faz nada.`
     case 'chegou':
       return `${nome(a.jogador)} chegou em ${a.lugar}º. Os totais ficam cobertos até o final.`
+    case 'ausente':
+      return `${nome(a.jogador)} sumiu, e o jogo jogou na opção segura.`
     case 'votacao':
       return 'Três já chegaram: a votação para encerrar está aberta.'
     case 'fim':

@@ -56,6 +56,7 @@ export const Acontecimento = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('profissao'), jogador: Id }),
   z.object({ tipo: z.literal('chegou'), jogador: Id, lugar: z.int() }),
   z.object({ tipo: z.literal('votacao') }),
+  z.object({ tipo: z.literal('ausente'), jogador: Id }),
   z.object({ tipo: z.literal('fim'), porVoto: z.boolean() }),
 ])
 export type Acontecimento = z.infer<typeof Acontecimento>
