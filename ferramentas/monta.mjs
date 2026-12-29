@@ -19,7 +19,7 @@ const doApp = (arquivo, formato, saida) =>
     },
   })
 
-await build({ configFile: join(RAIZ, 'vite.config.ts'), logLevel: 'warn' })
+await build({ configFile: join(RAIZ, 'vite.config.ts'), logLevel: 'warn', build: { chunkSizeWarningLimit: 1500 } })
 await doApp('src/app/principal.ts', 'es', 'principal.js')
 await doApp('src/app/ponte.ts', 'cjs', 'ponte.cjs')
 

@@ -16,12 +16,15 @@ app.whenReady().then(async () => {
   const w = new BrowserWindow({ show: false, webPreferences: { webSecurity: false } })
   w.webContents.on('console-message', (e) => console.log(e.message))
   await w.loadFile(join(__dirname, 'ilha', 'oficina.html'))
-  const r = await w.webContents.executeJavaScript(`pinta(${JSON.stringify(le('conteudo/mapa.json'))}, ${JSON.stringify(le('arte/catalogo.json'))})`)
+  const r = await w.webContents.executeJavaScript(`pinta(${JSON.stringify(le('conteudo/mapa.json'))}, ${JSON.stringify(le('arte/catalogo.json'))}, ${JSON.stringify(le('conteudo/personagens.json'))})`)
   mkdirSync(SAIDA, { recursive: true })
   r.chao.forEach((url, i) => grava(`chao-${i}.webp`, url))
-  grava('mapa.webp', r.folha.imagem)
-  writeFileSync(join(SAIDA, 'mapa.json'), JSON.stringify(r.folha.dados, curto))
+  r.folhas.bonecos.dados.corpos = r.corpos
+  for (const [nome, { imagem, dados }] of Object.entries(r.folhas)) {
+    grava(`${nome}.webp`, imagem)
+    writeFileSync(join(SAIDA, `${nome}.json`), JSON.stringify(dados, curto))
+  }
   writeFileSync(join(SAIDA, 'ilha.json'), JSON.stringify(r.ilha, curto))
-  console.log(`Ilha pintada: ${r.ilha.area.slice(2).join(' × ')}, ${r.ilha.itens.length} enfeites, ${Object.keys(r.folha.dados.frames).length} peças na folha.`)
+  console.log(`Ilha pintada: ${r.ilha.area.slice(2).join(' × ')}, ${r.ilha.itens.length} enfeites, ${Object.keys(r.folhas.mapa.dados.frames).length} peças de mapa.`)
   app.exit()
 }).catch((erro) => { console.error(erro); app.exit(1) })

@@ -1,6 +1,6 @@
 import type { Acontecimento } from '../../../contratos/partida.ts'
 import { TEMPOS } from '../../../contratos/tempos.ts'
-import { el } from '../../nucleo/elementos.ts'
+import { comCor, el } from '../../nucleo/elementos.ts'
 import { calmo, espera } from '../../nucleo/ritmo.ts'
 import type { Contexto } from '../../nucleo/tela.ts'
 import { comSinal } from '../../nucleo/texto.ts'
@@ -30,7 +30,7 @@ export function criaCartaz(ctx: Contexto) {
       raiz.replaceChildren(el('h2', { textContent: 'Ordem de jogada' }), lista)
       raiz.hidden = false
       for (const id of ids) {
-        lista.append(el('li', { className: `cor-${id}`, textContent: ctx.nome(id) }))
+        lista.append(comCor(el('li', { textContent: ctx.nome(id) }), ctx.cor(id)))
         if (!calmo) await espera(TEMPOS.nomeDaOrdem)
       }
       await espera(TEMPOS.cartaz)

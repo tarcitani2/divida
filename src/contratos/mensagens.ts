@@ -1,9 +1,10 @@
 import { z } from 'zod'
 import { Mapa, Personagem } from './conteudo.ts'
+import { Turma } from './turma.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 2
+export const PROTOCOLO = 3
 
 const Id = z.string().max(40)
 const Nome = z.string().trim().min(1).max(24)
@@ -21,6 +22,7 @@ export const Pedido = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('abrir'), nome: Nome, senha: Senha }),
   z.object({ tipo: z.literal('fechar') }),
   z.object({ tipo: z.literal('link') }),
+  z.object({ tipo: z.literal('destrancar'), senha: z.string().max(200) }),
   z.object({ tipo: z.literal('nova') }),
   z.object({ tipo: z.literal('retomar') }),
   z.object({ tipo: z.literal('comecar') }),
@@ -53,8 +55,15 @@ export const Aviso = z.discriminatedUnion('tipo', [
     sala: z.string().nullable(),
     temSenha: z.boolean(),
     mapa: Mapa,
-    personagens: z.array(Personagem),
+    /** o pacote dos amigos: não veio, espera a senha ou já abriu */
+    turma: z.enum(['sem', 'trancada', 'aberta']),
     alerta: z.string().nullable(),
+  }),
+  // nome e rosto dos amigos só vão para quem já entrou na sala
+  z.object({
+    tipo: z.literal('elenco'),
+    personagens: z.array(Personagem),
+    turma: Turma.pick({ folha: true, imagem: true }).nullable(),
   }),
   z.object({
     tipo: z.literal('sala'),

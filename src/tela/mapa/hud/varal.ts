@@ -1,19 +1,21 @@
-import { retrato } from '../../nucleo/arte.ts'
-import { el } from '../../nucleo/elementos.ts'
+import { comCor, el } from '../../nucleo/elementos.ts'
 import type { Contexto } from '../../nucleo/tela.ts'
 import { comSinal, reais } from '../../nucleo/texto.ts'
+import { criaRetrato } from '../../personagens/retrato.ts'
 
 const curto = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 })
 
 /** Todos pendurados na ordem da vez, com nome e dinheiro. */
 export function criaVaral(ctx: Contexto) {
   const raiz = el('ol', { className: 'varal', ariaLabel: 'Placar' })
-  const cartoes = new Map<string, { li: HTMLElement; dinheiro: HTMLElement; quem: HTMLElement }>()
+  const cartoes = new Map<string, { li: HTMLElement; dinheiro: HTMLElement; quem: HTMLElement; retrato: ReturnType<typeof criaRetrato> }>()
   const cria = (id: string) => {
     const dinheiro = el('b')
     const quem = el('small')
-    const li = el('li', { className: `cor-${id}` }, retrato(id), el('div', {}, el('span', { textContent: ctx.nome(id) }), dinheiro, quem))
-    cartoes.set(id, { li, dinheiro, quem })
+    const retrato = criaRetrato(id)
+    const li = el('li', {}, retrato.raiz, el('div', {}, el('span', { textContent: ctx.nome(id) }), dinheiro, quem))
+    comCor(li, ctx.cor(id))
+    cartoes.set(id, { li, dinheiro, quem, retrato })
     raiz.append(li)
   }
   return {
@@ -44,13 +46,17 @@ export function criaVaral(ctx: Contexto) {
     },
     /** Balança o cartão e solta o valor ganho ou perdido. */
     reage(id: string, valor: number) {
-      const { li } = cartoes.get(id)!
+      const { li, retrato } = cartoes.get(id)!
+      retrato.mostra(valor < 0 ? 'triste' : 'riso')
       const solta = el('i', { textContent: comSinal(valor), className: valor < 0 ? 'perdeu' : 'ganhou' })
       li.classList.remove('ganhou', 'perdeu')
       void li.offsetWidth // reinicia a animação
       li.classList.add(valor < 0 ? 'perdeu' : 'ganhou')
       li.append(solta)
-      solta.onanimationend = () => solta.remove()
+      solta.onanimationend = () => {
+        solta.remove()
+        retrato.mostra('sorriso')
+      }
     },
   }
 }

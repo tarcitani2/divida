@@ -1,6 +1,6 @@
 // Peças pintadas por programa: casas da trilha, passarela, placas e bonecos genéricos.
 import { ALTURA, curva, paraTela } from './forma.js'
-import { CONTORNO, enche, escreve, linhaReta, oval, papel, recorta, retangulo, risco, tom } from './tinta.js'
+import { CONTORNO, enche, escreve, linhaReta, noite, oval, papel, recorta, retangulo, risco, tom } from './tinta.js'
 
 const MADEIRA = '#e6c48c'
 const CASAS = {
@@ -101,20 +101,33 @@ const enfeites = {
   lima: (g) => { papel(g, curva([[-13, -58], [-15, -72], [-6, -66], [0, -77], [6, -66], [15, -72], [13, -58]], true, 0.6), '#f6c232') }, // coroa de papel
   vinho: (g) => { papel(g, curva([[-16, -40], [-17, -60], [0, -69], [17, -60], [16, -40], [12, -55], [0, -60], [-12, -55]], true, 1), '#5a2a1c') }, // franja comprida
 }
-export const COR_DO_BONECO = {
-  azul: '#2f6fdd', vermelho: '#d5303a', verde: '#2f9a4d', amarelo: '#d9a90f', roxo: '#8146c9', laranja: '#e47a1c',
-  rosa: '#e261a4', ciano: '#21a7bd', marrom: '#86552f', cinza: '#7d8492', lima: '#85b521', vinho: '#7c1f3e',
-}
 
-/** Boneco de papel de corpo inteiro, em pé, com a âncora entre os pés. */
-export const boneco = (id) =>
+/** Do tamanho pintado para as 121 unidades de altura do esqueleto. */
+export const UNIDADE = 1.45
+const OLHO = {
+  sorriso: (g, x) => enche(g, oval(x, -47, 2, 2.8), CONTORNO),
+  riso: (g, x) => risco(g, curva([[x - 3, -46], [x, -49.5], [x + 3, -46]], false, 0.5), { largura: 1.7 }),
+  oh: (g, x) => { enche(g, oval(x, -48, 3.6, 4.4), '#fffaf0'); risco(g, oval(x, -48, 3.6, 4.4), { largura: 1, fechado: true }); enche(g, oval(x, -47.6, 1.3, 1.6), CONTORNO) },
+  triste: (g, x, s) => { enche(g, oval(x, -46, 1.9, 2.4), CONTORNO); risco(g, [[x - s * 3.4, -51.5], [x + s * 2.6, -49.6]], { largura: 1.5 }) },
+}
+const BOCA = {
+  sorriso: (g) => risco(g, curva([[-4, -39.5], [1, -37.4], [6, -40]], false, 1), { largura: 1.5 }),
+  riso: (g) => { enche(g, curva([[-6, -41.5], [1, -42], [8, -41.5], [5, -35.6], [1, -34.6], [-3, -35.6]], true, 0.6), '#7c1f3e'); risco(g, curva([[-6, -41.5], [1, -42], [8, -41.5], [5, -35.6], [1, -34.6], [-3, -35.6]], true, 0.6), { largura: 1.4, fechado: true }) },
+  oh: (g) => { enche(g, oval(1, -38, 3.2, 4), '#7c1f3e'); risco(g, oval(1, -38, 3.2, 4), { largura: 1.4, fechado: true }) },
+  triste: (g) => risco(g, curva([[-4, -36.6], [1, -39.4], [6, -36.8]], false, 1), { largura: 1.5 }),
+}
+export const CARAS = Object.keys(BOCA)
+const PELE = '#f6dcc0'
+
+/** Boneco de papel sem braços, em pé, com a âncora entre os pés. Os braços são do esqueleto. */
+export const corpo = (id, cor, cara) =>
   recorta([-26, -84, 26, 2], (g) => {
-    const cor = COR_DO_BONECO[id]
     for (const s of [-1, 1]) papel(g, curva([[s * 2, -12], [s * 8, -12], [s * 8, -2], [s * 11, 0], [s * 2, 0]], true, 1), PRETO, { semente: s + 5 })
-    for (const s of [-1, 1]) papel(g, curva([[s * 9, -30], [s * 15, -27], [s * 17, -14], [s * 13, -12], [s * 9, -22]], true, 1), tom(cor, -0.12), { semente: s + 9 })
     papel(g, curva([[-9, -32], [9, -32], [12, -11], [0, -8], [-12, -11]], true, 1), cor, { semente: 3 })
-    papel(g, curva([[-15, -46], [-11, -61], [0, -64], [11, -61], [15, -46], [10, -33], [0, -30], [-10, -33]], true, 1), '#f6dcc0', { semente: 7, largura: 1.9, crua: true })
+    papel(g, curva([[-15, -46], [-11, -61], [0, -64], [11, -61], [15, -46], [10, -33], [0, -30], [-10, -33]], true, 1), PELE, { semente: 7, largura: 1.9, crua: true })
     enfeites[id](g, cor)
-    for (const s of [-1, 1]) enche(g, oval(s * 5.2 + 1, -47, 2, 2.8), CONTORNO)
-    risco(g, curva([[-4, -39.5], [1, -37.4], [6, -40]], false, 1), { largura: 1.5 })
-  })
+    for (const s of [-1, 1]) OLHO[cara](g, s * 5.2 + 1, s)
+    BOCA[cara](g)
+  }, { sombra: 0.5 })
+/** O que o esqueleto precisa saber para pôr os braços. Medidas em unidades do esqueleto. */
+export const medidasDoCorpo = (cor) => ({ escala: UNIDADE, ombros: [[-8.5 * UNIDADE, -29 * UNIDADE], [8.5 * UNIDADE, -29 * UNIDADE]], manga: noite(tom(cor, -0.12)), pele: PELE, cobre: 1.6, grossura: 9.4, busto: 0.68 })

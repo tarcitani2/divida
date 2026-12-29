@@ -1,7 +1,7 @@
 # Animação: corpo de borracha
 
 Princípio aprovado no mockup "Loadings dos ratos" (28/12/2026). Vale para ratos, amigos e objetos de cena.
-Leia só este arquivo para criar ou ajustar movimento. Código de referência em `turma/referencia/tudo-junto/loading/`: `poses.js`, `ratos.js`, `objetos.js`, `nucleo.js`.
+Leia só este arquivo para criar ou ajustar movimento. No jogo: mola em `src/tela/nucleo/mola.ts`, ratos em `src/tela/ratos/`, pessoas em `src/tela/personagens/`. Objetos de cena: `turma/referencia/tudo-junto/loading/objetos.js`.
 
 ## A ideia em uma frase
 
@@ -49,7 +49,7 @@ Os ratos são vetor puro e dobram em qualquer ponto. Os amigos são recortes des
 
 - Braços: ângulo com mola. Já funciona em `turma/referencia/tudo-junto/turma.js`.
 - Corpo: respirar, esticar, amassar e inclinar com as mesmas molas de altura e rotação.
-- Tronco que curva: no protótipo, o recorte é fatiado e as fatias escorregam; a cabeça vai inteira. No PixiJS, usar malha com o mesmo limite.
+- Tronco que curva: malha do PixiJS com 10 linhas; pernas firmes, tronco dobra e a cabeça segue reta.
 - Cabeça: não esticar além de uns 8%, para a pessoa continuar reconhecível.
 
 ## Performance

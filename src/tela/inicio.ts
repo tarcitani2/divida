@@ -5,6 +5,7 @@ import type { Contexto } from './nucleo/tela.ts'
 import { tela as final } from './final/index.ts'
 import { tela as partida } from './mapa/index.ts'
 import { menus } from './menus/index.ts'
+import { corDe, nomeDe, usaElenco } from './personagens/elenco.ts'
 import { criaNavegador } from './menus/navegador.ts'
 
 const DAQUI = new URL('ws', location.href.replace(/^http/, 'ws')).href
@@ -23,7 +24,8 @@ const ctx: Contexto = Object.assign({} as Contexto, {
   pede: (p) => conexao!.pede(p),
   navega: (id) => navegador.vai(id, ctx),
   recado: (texto) => (recado.textContent = texto),
-  nome: (id) => ctx.jogo.personagens.find((p) => p.id === id)?.nome ?? id,
+  nome: nomeDe,
+  cor: corDe,
   entraNaSala: (url) => liga(url),
   apresenta(apelido, senha) {
     credencial = { apelido, senha }
@@ -57,10 +59,19 @@ function liga(url: string) {
   conexao = conecta(url, {
     aoEntrar(jogo) {
       ctx.jogo = jogo
+      ctx.turma = jogo.turma
       if (dentro) ctx.recado('') // era só uma queda, e já voltou
       if (jogo.dono) ctx.pede({ tipo: 'ola', chave: minhaChave(), apelido: meuApelido() || 'Dono', senha: '' })
       else if (credencial) ctx.pede({ tipo: 'ola', chave: minhaChave(), ...credencial })
       else ctx.navega('entrar')
+    },
+    aoEscalar(e) {
+      usaElenco(e)
+      if (e.turma) ctx.turma = 'aberta'
+      // mudou quem existe: a tela de título se refaz com a turma
+      if (!dentro || raiz.dataset.tela !== 'titulo') return
+      ctx.recado('')
+      ctx.navega('titulo')
     },
     aoMudar(sala) {
       const antes = ctx.sala?.momento

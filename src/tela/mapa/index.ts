@@ -34,7 +34,7 @@ export const tela: Tela = {
     const vez = criaVez(ctx)
     const roleta = criaRoleta(() => jogar({ tipo: 'girar' }))
     const escolhas = criaEscolhas((opcao) => jogar({ tipo: 'escolher', opcao }))
-    const minimapa = criaMinimapa((tudo) => cena?.mostraTudo(tudo))
+    const minimapa = criaMinimapa(ctx.cor, (tudo) => cena?.mostraTudo(tudo))
     const prazo = criaPrazo(ctx)
     const cartaz = criaCartaz(ctx)
     const pausa = criaPausa(ctx)
@@ -87,7 +87,11 @@ export const tela: Tela = {
         if (acontecimentos.some((a) => a.tipo === 'girou')) minimapa.fecha()
         for (const a of acontecimentos) await anima(a)
         const contar = acontecimentos.filter((a) => !ANIMADOS.includes(a.tipo))
-        for (const a of contar) if (a.tipo === 'dinheiro') varal.reage(a.jogador, a.valor)
+        for (const a of contar)
+          if (a.tipo === 'dinheiro') {
+            varal.reage(a.jogador, a.valor)
+            cena?.reage(a.jogador, a.valor)
+          }
         if (contar.length) await cartaz.mostra(contar)
       }
       const chegando = !visto
@@ -105,7 +109,7 @@ export const tela: Tela = {
       fila = fila.then(() => toca(sala)).catch((erro) => console.error(erro)).finally(() => naFila--)
     }
     libera(null)
-    fila = abreCena(palco).then((c) => {
+    fila = abreCena(palco, ctx.sala.partida!.jogadores.map((j) => j.id)).then((c) => {
       if (montada) cena = c
       else c.desmonta()
     })
@@ -116,6 +120,7 @@ export const tela: Tela = {
         montada = false
         soltaTeclado()
         prazo.desmonta()
+        roleta.desmonta()
         cena?.desmonta()
       },
     }

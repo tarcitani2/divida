@@ -5,11 +5,15 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { WebSocket } from 'ws'
 import type { Pedido } from '../contratos/mensagens.ts'
+import { fechaPacote } from './pacote.ts'
 import { ligaServidor } from './servidor.ts'
 
 const raiz = mkdtempSync(join(tmpdir(), 'divida-servidor-'))
 let s: Awaited<ReturnType<typeof ligaServidor>>
+const SENHA_DA_TURMA = 'cinco palavras soltas de teste'
 beforeAll(async () => {
+  const folha = { frames: {}, meta: { image: '', scale: '1', size: { w: 1, h: 1 } }, corpos: {} }
+  writeFileSync(join(raiz, 'turma.pacote'), await fechaPacote({ personagens: [{ id: 'fulano', nome: 'Fulano', cor: '#112233' }], folha, imagem: 'AAAA' }, SENHA_DA_TURMA))
   cpSync(join(import.meta.dirname, '../../conteudo'), join(raiz, 'conteudo'), { recursive: true })
   mkdirSync(join(raiz, 'dist/tela'), { recursive: true })
   writeFileSync(join(raiz, 'dist/tela/index.html'), 'jogo')
@@ -94,6 +98,24 @@ describe('sala aberta', () => {
     c.pede({ tipo: 'fechar' })
     expect((await c.espera(recusa)).motivo).toContain('dono da sala')
     expect(s.portaAberta()).toBe(porta)
+    c.ws.close()
+  })
+  test('nome e rosto dos amigos só vão para quem já entrou', async () => {
+    const c = await conecta(porta)
+    const bemVindo = await c.espera(() => true)
+    expect(JSON.stringify(bemVindo)).not.toMatch(/Fulano|personagens/)
+    dono.pede({ tipo: 'destrancar', senha: 'senha errada de teste' })
+    expect((await dono.espera(recusa)).motivo).toContain('não abre')
+    dono.pede({ tipo: 'destrancar', senha: SENHA_DA_TURMA })
+    const elenco = await dono.espera((m) => m.tipo === 'elenco' && m.turma)
+    expect(elenco.personagens).toHaveLength(12)
+    expect(elenco.personagens[0]).toMatchObject({ id: 'fulano', nome: 'Fulano' })
+    c.pede(ola('ana', 'errada'))
+    await c.espera(recusa)
+    c.pede(ola('ana', 'queijo'))
+    expect((await c.espera((m) => m.tipo === 'elenco')).turma.imagem).toBe('AAAA')
+    c.pede({ tipo: 'pegar', personagem: 'fulano' })
+    await c.espera((m) => sala(m) && m.pessoas.some((p: any) => p.pegou.includes('fulano')))
     c.ws.close()
   })
   test('cinco senhas erradas bloqueiam a origem, até com a senha certa; outra origem entra', async () => {

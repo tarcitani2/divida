@@ -29,7 +29,10 @@ O identificador **não muda nunca mais**: é por ele que o Windows sabe que a ve
 O principal precisa ser público porque o app busca atualização sem senha. Um repositório privado exigiria colocar uma chave do GitHub dentro do app, e qualquer um a extrairia.
 
 **Pacote da turma.** O instalador é público, então o que é dos amigos vai dentro dele **cifrado**: `turma.pacote`, com AES-256-GCM e chave tirada da *senha da turma* por scrypt. O app pede a senha uma vez e guarda com `safeStorage`. Use uma frase de cinco palavras ou mais: quem baixar o arquivo pode tentar adivinhar com calma.
-Sem o pacote ou sem a senha, o jogo funciona com 12 bonecos genéricos. Entra na Fase 4; antes disso o instalador não leva nada dos amigos.
+Sem o pacote ou sem a senha, o jogo funciona com 12 bonecos genéricos. Com ele, entram os amigos, e genéricos completam até 12.
+
+Para montar: `python turma/ferramentas/monta-pacote.py` faz a folha, e `npm run empacota` pede a senha e grava `turma.pacote`, fora do Git. O próximo `npm run instalador` leva o arquivo. Mudou a turma ou a senha? Monte de novo.
+Nome e rosto só viajam pela conexão de quem já entrou na sala com a senha; não existe endereço público para eles.
 
 ## Atualização
 

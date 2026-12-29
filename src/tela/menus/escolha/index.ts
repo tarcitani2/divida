@@ -1,25 +1,29 @@
 import { convite } from '../../nucleo/convite.ts'
-import { el } from '../../nucleo/elementos.ts'
+import { comCor, el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
+import { elenco } from '../../personagens/elenco.ts'
+import { criaRetrato } from '../../personagens/retrato.ts'
 import { gente } from './gente.ts'
 
 export const tela: Tela = {
   id: 'escolha',
   monta(raiz, ctx) {
     const olha = (personagem: string | null) => () => ctx.sala.aberta && ctx.pede({ tipo: 'olhar', personagem })
-    const botoes = ctx.jogo.personagens.map(({ id, nome }) => {
+    const botoes = elenco().map(({ id, nome, cor }) => {
       const marca = el('small')
       const b = el(
         'button',
         {
-          className: `personagem cor-${id}`,
+          className: 'personagem',
           onclick: () => ctx.pede({ tipo: b.ariaPressed === 'true' ? 'soltar' : 'pegar', personagem: id }),
           onmouseenter: olha(id),
           onfocus: olha(id),
         },
+        criaRetrato(id).raiz,
         nome,
         marca,
       )
+      comCor(b, cor)
       return { id, b, marca }
     })
     const chamada = el('div')

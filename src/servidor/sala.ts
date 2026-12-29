@@ -216,6 +216,12 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       marcaPrazo()
       contaTodas()
     },
+    /** Mudou quem pode ser escolhido: solta todo mundo e conta para quem está aqui. */
+    trocaElenco(elenco: Aviso) {
+      escolhas.clear()
+      pessoas.forEach((p) => p.tela.avisa(elenco))
+      contaTodas()
+    },
     resumo: () => ({
       quantos: pessoas.size,
       dono: [...pessoas.values()].find((p) => p.dono)?.apelido ?? '',

@@ -1,5 +1,6 @@
 import { el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
+import { janelaDaTurma } from '../pecas/turma.ts'
 import { janelaDeAtualizacao } from '../pecas/atualizacao.ts'
 
 export const tela: Tela = {
@@ -25,6 +26,7 @@ export const tela: Tela = {
           ctx.navega(emAndamento ? 'partida' : 'final')
         }),
       )
+    if (ctx.turma === 'trancada') botoes.push(botao('Destrancar a turma', () => janelaDaTurma(ctx)))
     botoes[0]!.autofocus = true
     raiz.append(
       el('h1', { textContent: '(Dí)vida' }),

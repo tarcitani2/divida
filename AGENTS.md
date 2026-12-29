@@ -67,6 +67,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | `npm test` | Testes |
 | `npm run confere` | Tipos, código sem uso, documentos e acervo |
 | `npm run pinta` | Repinta a ilha em `arte/folhas/`, depois de mudar o mapa ou uma peça de mapa |
+| `npm run empacota` | Cifra `turma/` em `turma.pacote`; pede a senha da turma |
 | `npm run simula` | Mil partidas por tamanho de mesa: duração e equilíbrio |
 | `npm run instalador` | Gera o instalador em `instalador/`, sem publicar |
 | `npm run publica` | Cria o **rascunho** da publicação; só com o ok da pessoa |

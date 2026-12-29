@@ -28,8 +28,10 @@ interface Porta {
   dono: boolean
   senha(): string
   boasVindas(): Aviso
+  /** nomes e rostos: só para quem já entrou */
+  elenco(): Aviso
   /** pedidos que mexem na rede, não na sala. Devolve o motivo se recusar. */
-  daRede(p: Pedido): string | void | false
+  daRede(p: Pedido, recusa: (motivo: string) => void): string | void | false
 }
 
 /** Recebe conexões numa das portas e entrega à sala quem se apresentou direito. */
@@ -73,6 +75,7 @@ export function recebeConexoes(http: Server, porta: Porta) {
         }
         porta.tentativas.acertou(origem)
       }
+      tela.avisa(porta.elenco())
       // a chave só existe no aparelho da pessoa; aqui fica embaralhada
       lugar = porta.sala.entra(tela, { chave: createHash('sha256').update(chave).digest('hex'), apelido, dono: porta.dono })
     }
@@ -89,8 +92,9 @@ export function recebeConexoes(http: Server, porta: Porta) {
         return
       }
       if (!lugar) return
-      const daRede = porta.dono && porta.daRede(pedido)
-      if (daRede) tela.avisa({ tipo: 'recusa', motivo: daRede })
+      const recusa = (motivo: string) => tela.avisa({ tipo: 'recusa', motivo })
+      const daRede = porta.dono && porta.daRede(pedido, recusa)
+      if (daRede) recusa(daRede)
       else if (daRede === false) lugar.recebe(pedido)
     })
     con.on('pong', () => vivas.add(con))

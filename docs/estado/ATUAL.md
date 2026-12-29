@@ -6,18 +6,19 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**Fases 1, 2 e 3 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. A partida roda na ilha desenhada, no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
+**Fases 1 a 4 prontas, sem aprovação ainda**, cada uma no seu ramo e só com commits locais. A partida roda na ilha desenhada, no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
 - Simulação: 58 turnos com 2, 115 com 4 e 259 com 9. Último da metade vence 15,6% com 4 e 4,5% com 9, na opção segura.
 - Online: três navegadores até o fim, com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
 
 ## Próxima tarefa
 
-Fase 4, turma. A pessoa pediu para seguir por todas as fases sem consulta (D58).
+Fase 5, palco. A pessoa pediu para seguir por todas as fases sem consulta (D58).
 
 ## Esperando o ok da pessoa
 
 - Jogar e aprovar cada fase, juntar na `main`, etiquetar, enviar e publicar.
+- Escolher a senha da turma e rodar `npm run empacota`: sem isso, o instalador sai só com genéricos.
 
 ## Referência visual
 

@@ -1,9 +1,9 @@
 import type { Visao } from '../../../contratos/partida.ts'
-import { el } from '../../nucleo/elementos.ts'
+import { comCor, el } from '../../nucleo/elementos.ts'
 import { AREA, CHAO, lugarDe } from '../ilha.ts'
 
 /** A ilha com a turma em pontos. É o botão de ver o mapa todo. */
-export function criaMinimapa(aoAlternar: (tudo: boolean) => void) {
+export function criaMinimapa(cor: (id: string) => string, aoAlternar: (tudo: boolean) => void) {
   const pontos = el('span', { className: 'pontos' })
   const raiz = el(
     'button',
@@ -25,7 +25,7 @@ export function criaMinimapa(aoAlternar: (tudo: boolean) => void) {
       pontos.replaceChildren(
         ...p.jogadores.map((j) => {
           const { x, y } = lugarDe(j)
-          const ponto = el('i', { className: `cor-${j.id}` })
+          const ponto = comCor(el('i'), cor(j.id))
           ponto.dataset.vez = String(j.id === p.vez)
           ponto.style.left = `${((x - AREA.x) / AREA.w) * 100}%`
           ponto.style.top = `${((y - AREA.y) / AREA.h) * 100}%`

@@ -22,5 +22,6 @@ Falta a pessoa decidir. Até lá, use o valor provisório e deixe-o em `conteudo
 | Bônus de chegada | 1º R$ 1.000, 2º R$ 600, 3º R$ 300 | Calibrar com partidas simuladas |
 | Animação do sorteio da ordem | Lista simples, aparecendo um nome por vez | Definir com os menus |
 | Votação para encerrar | Mais da metade dos conectados; quem não vota conta como não | Igual |
+| Senha da turma, para o pacote cifrado | Nenhuma; sem ela o instalador sai só com genéricos | A pessoa escolhe uma frase de 5 palavras ou mais e roda `npm run empacota` |
 | Personalidade, falas e história de cada um | Falas neutras, iguais para todos | A pessoa manda um áudio por amigo; precisa até a Fase 5 |
 | Consulta de marca do nome no INPI | Não feita | Fazer antes de divulgar para fora da turma |

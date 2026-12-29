@@ -3,6 +3,7 @@ import { TEMPOS } from '../../contratos/tempos.ts'
 import type { Visao } from '../../contratos/partida.ts'
 import { pecasDoMapa } from '../nucleo/arte.ts'
 import { anima, calmo } from '../nucleo/ritmo.ts'
+import { vestuario } from '../personagens/elenco.ts'
 import { criaCamera } from './camera.ts'
 import { AREA, arruma, CHAO, ENFEITES, PONTE, type Lugar } from './ilha.ts'
 import { criaPeao } from './peao.ts'
@@ -10,8 +11,8 @@ import { criaPeao } from './peao.ts'
 const NUVENS = [[-780, -420, 1], [40, -470, 2], [620, -120, 3], [-560, 260, 2], [330, 420, 1]] as const
 
 /** A ilha desenhada, com a turma em cima. Só mostra: quem manda é o roteiro da partida. */
-export async function abreCena(raiz: HTMLElement) {
-  const [pecas, chao] = await Promise.all([pecasDoMapa(), Promise.all(CHAO.map((c) => Assets.load<Texture>(c)))])
+export async function abreCena(raiz: HTMLElement, turma: string[]) {
+  const [pecas, textura, chao] = await Promise.all([pecasDoMapa(), vestuario(turma), Promise.all(CHAO.map((c) => Assets.load<Texture>(c)))])
   const app = new Application()
   await app.init({ background: '#1d4a8c', antialias: true, resolution: Math.min(2, devicePixelRatio), autoDensity: true, resizeTo: raiz })
   app.canvas.setAttribute('role', 'img')
@@ -51,6 +52,7 @@ export async function abreCena(raiz: HTMLElement) {
   app.ticker.add(({ deltaMS }) => {
     const s = Math.min(0.1, deltaMS / 1000)
     camera.atualiza(app.screen.width, app.screen.height, s)
+    for (const p of peoes.values()) p.vive(calmo ? 1 : s)
     if (calmo) return
     t += s
     for (const { s: peca, e, fase } of vivos) {
@@ -61,8 +63,6 @@ export async function abreCena(raiz: HTMLElement) {
       n.x += s * (3 + i)
       if (n.x > AREA.x + AREA.w + 60) n.x = AREA.x - 60
     })
-    let i = 0
-    for (const p of peoes.values()) p.vive(t, i++)
   })
 
   const segue = (id: string, andando: boolean) => {
@@ -76,12 +76,11 @@ export async function abreCena(raiz: HTMLElement) {
       for (const [id, lugar] of arruma(p.jogadores, p.vez)) {
         let peao = peoes.get(id)
         if (!peao) {
-          peao = criaPeao(pecas, id)
+          peao = criaPeao(pecas, textura, id, peoes.size * 1.3)
           peoes.set(id, peao)
           pecasSoltas.addChild(peao.raiz)
         }
         peao.poe(lugar)
-        peao.gesto(0, 1)
         peao.falta(null)
         peao.vez(id === p.vez && p.etapa !== 'fim')
       }
@@ -96,13 +95,16 @@ export async function abreCena(raiz: HTMLElement) {
         peao.falta(lugares.length - i)
         await anima(TEMPOS.passo, (k) => {
           peao.poe({ x: inicio.x + (ate.x - inicio.x) * k, y: inicio.y + (ate.y - inicio.y) * k, ordem: Math.max(inicio.ordem, ate.ordem) + 0.6 })
-          peao.gesto(Math.sin(k * Math.PI), ate.x < inicio.x - 1 ? -1 : 1)
+          peao.pula(Math.sin(k * Math.PI), ate.x < inicio.x - 1 ? -1 : 1)
           segue(id, true)
         })
+        peao.pousa()
         de = ate
       }
+      peao.pula(0, 1)
       peao.falta(null)
     },
+    reage: (id: string, valor: number) => peoes.get(id)?.reage(valor),
     desmonta: () => app.destroy({ removeView: true }, { children: true }),
   }
 }

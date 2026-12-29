@@ -1,7 +1,7 @@
 {
   "name": "divida",
   "productName": "(Dí)vida",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Jogo de tabuleiro para 2 a 12 amigos",
   "author": "Tarcitani Studios",
   "private": true,
@@ -16,6 +16,7 @@
     "start": "npm run monta && electron .",
     "test": "vitest run",
     "pinta": "electron ferramentas/arte/pinta-ilha.cjs",
+    "empacota": "node ferramentas/empacota.ts",
     "simula": "node ferramentas/simula.ts",
     "confere": "tsc && knip && node ferramentas/confere-docs.mjs && node ferramentas/confere-acervo.mjs",
     "instalador": "npm run monta && electron-builder --win --publish never",

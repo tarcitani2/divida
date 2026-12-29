@@ -1,6 +1,7 @@
 import { TEMPOS } from '../../../contratos/tempos.ts'
 import { el } from '../../nucleo/elementos.ts'
 import { calmo, espera } from '../../nucleo/ritmo.ts'
+import { criaRatoDaRoleta } from './rato-da-roleta.ts'
 
 const CORES = ['#f2ae2e', '#e2434b', '#20b39b', '#9a62e0', '#ee8a35', '#3f78b8']
 const FATIA = 360 / CORES.length
@@ -42,11 +43,14 @@ export function criaRoleta(aoGirar: () => void) {
     svg('path', { d: 'M-13 -127H13L0 -90Z', class: 'ponteiro' }),
   )
   const raiz = el('button', { className: 'roleta', ariaLabel: 'Girar a roleta', onclick: aoGirar })
-  raiz.append(desenho)
+  const rato = criaRatoDaRoleta()
+  raiz.append(rato.raiz, desenho)
   let angulo = 0
   return {
     raiz,
+    desmonta: rato.desmonta,
     libera(sim: boolean) {
+      rato.espera(sim)
       raiz.disabled = !sim
       raiz.dataset.some = String(!sim)
       miolo.textContent = sim ? 'Girar' : ''
@@ -54,6 +58,7 @@ export function criaRoleta(aoGirar: () => void) {
     async gira(valor: number) {
       raiz.dataset.some = 'false'
       miolo.textContent = '?'
+      rato.tranco()
       const alvo = -(valor - 0.5) * FATIA
       const de = angulo
       angulo = alvo - Math.ceil((alvo - de) / 360 + 4) * -360

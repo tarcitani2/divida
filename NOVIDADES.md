@@ -2,6 +2,16 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.4.0 (29/12/2026)
+
+**Novo**
+- Os bonecos ganharam braços, quatro caras e um corpo de borracha. Agora dá para ver a derrota chegando nos ombros.
+- Quem tem a senha da turma destranca gente conhecida no elenco. Sem ela, jogue com desconhecidos de papel, que também devem dinheiro.
+- Um rato assumiu a roleta. Não houve entrevista. Às vezes ele gira junto.
+
+**Melhorou**
+- Na sua vez, seu boneco acena até você perceber. Ele tem mais paciência que os seus amigos.
+
 ## 0.3.0 (29/12/2026)
 
 **Novo**

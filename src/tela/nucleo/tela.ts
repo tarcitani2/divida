@@ -4,10 +4,13 @@ import type { BemVindo, Sala } from './conexao.ts'
 export interface Contexto {
   jogo: BemVindo
   sala: Sala
+  /** o pacote dos amigos neste PC */
+  turma: BemVindo['turma']
   pede(p: Pedido): void
   navega(id: string): void
   recado(texto: string): void
   nome(personagem: string): string
+  cor(personagem: string): string
   /** troca a sala deste PC por outra, da rede ou da internet */
   entraNaSala(url: string): void
   /** diz quem é; o apelido fica lembrado no aparelho */

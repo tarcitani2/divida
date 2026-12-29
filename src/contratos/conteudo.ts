@@ -40,7 +40,7 @@ export const Economia = z.object({
   pagamento: z.object({ valor: Reais }),
 })
 
-export const Personagem = z.object({ id: z.string(), nome: z.string() })
+export const Personagem = z.object({ id: z.string(), nome: z.string(), cor: z.string() })
 export type Personagem = z.infer<typeof Personagem>
 
 export const Situacao = z.object({
