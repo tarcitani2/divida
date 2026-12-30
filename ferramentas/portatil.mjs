@@ -16,8 +16,9 @@ rmSync(DESTINO, { recursive: true, force: true })
 rmSync(ZIP, { force: true })
 mkdirSync(join(RAIZ, 'portatil'), { recursive: true })
 
-// um clone só tem o que foi gravado: arquivo solto, partida salva e pasta privada não vêm junto
-git(RAIZ, 'clone', '--quiet', '--no-hardlinks', '.', DESTINO)
+// um clone só tem o que está nos ramos: arquivo solto, partida salva e pasta privada não vêm junto.
+// `--no-local` importa: sem ele, o Git copia até objeto que nunca entrou em commit
+git(RAIZ, 'clone', '--quiet', '--no-local', '.', DESTINO)
 git(DESTINO, 'remote', 'set-url', 'origin', git(RAIZ, 'remote', 'get-url', 'origin'))
 git(DESTINO, 'config', 'core.hooksPath', 'ferramentas/git')
 writeFileSync(join(DESTINO, '.git/info/exclude'), '/node/\n/dados/\n/*.cmd\n/LEIA-PRIMEIRO.txt\n')
