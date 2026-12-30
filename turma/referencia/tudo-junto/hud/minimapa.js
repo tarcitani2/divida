@@ -1,0 +1,5 @@
+import{el,ajusta,papel}from'./base.js';
+// MINIMAPA: a ilha inteira com a turma em pontos. Fixo no 21:9; no 16:9 vira só o botão do mapa.
+export function criarMinimapa(raiz,botao){const c=el('canvas','mini',botao);let base=null,cont=0;
+ return{pinta(e,dt,t,u){if(cont++%3)return;const a=ajusta(c);if(!a)return;const{g,w,h}=a,m=window.jogo.mini(),X0=-560,Y0=-70,WW=1130,HH=850,k=Math.min(w/WW,h/HH);if(!base||base.w!=w){const b=document.createElement('canvas');b.width=w*2;b.height=h*2;const q=b.getContext('2d');q.scale(2*k,2*k);q.translate(-X0,-Y0);m.chao.forEach((im,i)=>q.drawImage(im,m.GX+i%2*m.GW/2,m.GY+(i>>1)*m.GH/2,m.GW/2,m.GH/2));base={c:b,w}}
+  const f=new Path2D;f.roundRect(6,6,w-12,h-12,10*u);papel(g,f,'#1d4a8c',2.4*u);g.save();g.clip(f);g.drawImage(base.c,0,0,w,h);m.pos.map((p,i)=>[p,i]).sort((a,b)=>(a[1]==e.cur)-(b[1]==e.cur)).forEach(([p,i])=>{const on=i==e.cur,x=(p[0]-X0)*k+(on?0:(i%3-1)*3*u),y=(p[1]-Y0)*k+(on?0:((i/3|0)-1)*3*u),r=(on?7+Math.sin(t*5)*1.6:4.2)*u;g.beginPath();g.arc(x,y,r+2*u,0,7);g.fillStyle='#160f30';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=p[2];g.fill()});g.restore()}}}

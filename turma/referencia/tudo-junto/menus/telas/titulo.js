@@ -1,0 +1,4 @@
+import{el}from'../pecas/basico.js';import{letreiro}from'../pecas/letreiro.js';import{morde}from'../pecas/bico.js';import{som}from'../../som/index.js';import{NOME,PARTES}from'../../conteudo.js';
+export default{id:'titulo',fundo:'voo',musica:'tema-titulo',monta(raiz,{vai}){let foi=false;const l=letreiro(PARTES,NOME[1]);
+ const segue=e=>{if(foi||e.type=='keydown'&&(e.repeat||['Tab','Shift','Control','Alt','Meta'].includes(e.key)))return;foi=true;e.preventDefault();som.toca('menu-escolhe');morde(b).then(()=>vai('principal'))},b=el('button',{class:'convite','data-foco':'',aoClick:segue},el('span',{class:'txt',texto:matchMedia('(pointer:coarse)').matches?'toque para começar':'aperte qualquer tecla'}));
+ raiz.append(l,b);const toque=e=>{if(!b.contains(e.target))segue(e)};addEventListener('keydown',segue);raiz.parentElement.addEventListener('pointerup',toque);return()=>{removeEventListener('keydown',segue);raiz.parentElement.removeEventListener('pointerup',toque)}}};

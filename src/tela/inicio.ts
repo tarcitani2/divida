@@ -11,7 +11,7 @@ import { formata } from './nucleo/formato.ts'
 import { lembraApelido, meuApelido, minhaChave } from './nucleo/memoria.ts'
 import type { Contexto } from './nucleo/tela.ts'
 import { tela as partida } from './partida.ts'
-import { corDe, nomeDe, usaElenco } from './personagens/elenco.ts'
+import { corDe, nomeDe, osAmigos, usaElenco } from './personagens/elenco.ts'
 import { som } from './som/index.ts'
 import { tela as final } from './final/index.ts'
 
@@ -76,6 +76,7 @@ let conexao: ReturnType<typeof conecta> | undefined
 /** como se apresentar de novo se a conexão cair */
 let credencial: { apelido: string; senha: string } | null = null
 let dentro = false
+let chegaram = () => {}
 
 /** Mesma mesa, mesma piada no loading. */
 const semente = () => (ctx.sala?.aberta ? [...(ctx.sala.partida?.jogadores.map((j) => j.id).join('') ?? ctx.sala.aberta.nome)].reduce((n, c) => n + c.charCodeAt(0), 0) : undefined)
@@ -88,6 +89,12 @@ const ctx: Contexto = Object.assign({} as Contexto, {
   nome: nomeDe,
   cor: corDe,
   entraNaSala: (url) => liga(url),
+  libera: () =>
+    new Promise((ok) => {
+      if (osAmigos().length) return ok()
+      chegaram = ok
+      ctx.pede({ tipo: 'liberar' })
+    }),
   apresenta(apelido, senha) {
     credencial = { apelido, senha }
     lembraApelido(apelido)
@@ -141,7 +148,6 @@ function liga(url: string, primeiraTela = 'titulo') {
   conexao = conecta(url, {
     aoEntrar(jogo) {
       ctx.jogo = jogo
-      ctx.turma = jogo.turma
       if (dentro) ctx.recado('') // era só uma queda, e já voltou
       if (jogo.dono) ctx.pede({ tipo: 'ola', chave: minhaChave(), apelido: meuApelido() || 'Dono', senha: '' })
       else if (credencial) ctx.pede({ tipo: 'ola', chave: minhaChave(), ...credencial })
@@ -149,11 +155,7 @@ function liga(url: string, primeiraTela = 'titulo') {
     },
     aoEscalar(e) {
       usaElenco(e)
-      if (e.turma) ctx.turma = 'aberta'
-      // mudou quem existe: o menu se refaz com a turma
-      if (!dentro || raiz.dataset.tela !== 'principal') return
-      ctx.recado('')
-      ctx.navega('principal')
+      if (osAmigos().length) chegaram()
     },
     aoMudar(sala) {
       const antes = ctx.sala

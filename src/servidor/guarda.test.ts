@@ -1,7 +1,7 @@
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { beforeEach, expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { criaPartida } from '../regras/partida.ts'
 import { leConteudo } from './conteudo.ts'
 import { abreGuarda } from './guarda.ts'
@@ -12,6 +12,7 @@ if (!r.ok) throw new Error(r.motivo)
 const { partida } = r
 let pasta: string
 beforeEach(() => { pasta = mkdtempSync(join(tmpdir(), 'divida-')) })
+afterEach(() => rmSync(pasta, { recursive: true, force: true }))
 
 test('sem partida salva, começa vazio e sem alerta', () => {
   expect(abreGuarda(join(pasta, 'nova'), conteudo)).toMatchObject({ salva: null, alerta: null })

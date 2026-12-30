@@ -1,2 +1,2 @@
 #!/bin/sh
-exec node ferramentas/git/confere-publico.mjs
+exec node ferramentas/git/confere-chaves.mjs

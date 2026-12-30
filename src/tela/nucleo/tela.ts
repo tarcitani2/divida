@@ -5,8 +5,6 @@ import type { BemVindo, Minigame, Plateia, Sala } from './conexao.ts'
 export interface Contexto {
   jogo: BemVindo
   sala: Sala
-  /** o pacote dos amigos neste PC */
-  turma: BemVindo['turma']
   pede(p: Pedido): void
   navega(id: string): void
   recado(texto: string): void
@@ -14,6 +12,8 @@ export interface Contexto {
   cor(personagem: string): string
   /** troca a sala deste PC por outra, da rede ou da internet */
   entraNaSala(url: string): void
+  /** o código secreto deu certo: espera os amigos chegarem */
+  libera(): Promise<void>
   /** diz quem é; o apelido fica lembrado no aparelho */
   apresenta(apelido: string, senha: string): void
   /** sai da sala. O dono fecha a dele. */

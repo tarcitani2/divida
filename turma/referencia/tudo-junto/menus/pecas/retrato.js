@@ -1,0 +1,5 @@
+// Um amigo desenhado dentro de um cartão, com pose e molas. Só anima enquanto está na página.
+import{el}from'./basico.js';
+let vivos=new Set,roda=false;const laco=()=>{for(const r of vivos){if(!r.c.isConnected){vivos.delete(r);continue}r.pinta()}if(vivos.size)requestAnimationFrame(laco);else roda=false};
+export function retrato(P,o={}){const c=el('canvas',{class:'retrato','aria-hidden':'true'}),r={c,pose:o.pose||'parado',id:o.id||'r',busto:o.busto,luz:o.luz??true,l:o.luz===false?0:1,pinta(){const p=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!=Math.round(w*p)){c.width=Math.round(w*p);c.height=Math.round(h*p)}const g=c.getContext('2d');g.setTransform(p,0,0,p,0,0);g.clearRect(0,0,w,h);const k=r.busto?h/66:h/140,t=performance.now()/1000+PL.indexOf(P)*.4;boneco(g,w/2,r.busto?h+62*k:h-6,k,P,{id:r.id,t,pose:r.pose,br:Math.sin(t*3)});r.l+=((r.luz?1:0)-r.l)*.16;if(r.l<.985){g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(13,8,38,${.93*(1-r.l)})`;g.fillRect(0,0,c.width,c.height);g.restore()}}};
+ vivos.add(r);if(!roda){roda=true;requestAnimationFrame(laco)}return r}

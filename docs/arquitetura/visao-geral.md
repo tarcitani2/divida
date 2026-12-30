@@ -40,7 +40,7 @@ arte/              biblioteca/ de peças, catálogo, entrada/ e folhas/ geradas
 som/               musica/, efeitos/, vozes/ e entrada/
 ferramentas/       scripts de arte, conferência, celular e versão portátil
 docs/              um assunto por arquivo
-turma/             repositório privado à parte: tudo o que é dos amigos, e os protótipos
+turma/             os amigos: arte, dados e piadas internas; e os protótipos
 ```
 
 ## Quem pode usar quem
@@ -88,7 +88,7 @@ Até 4 pessoas. Quem quiser tela própria entra pelo navegador do seu aparelho, 
 | 1. Esqueleto | Partida inteira sem arte, **já como app instalável que se atualiza sozinho**. Especificada em `docs/fases/fase-1.md` | 0.1.0 |
 | 2. Online | Sala, senha, procurar sala, link, quem escolhe quem, queda e volta, em duas redes diferentes. Ainda sem arte: é quando custa menos | 0.2.0 |
 | 3. Mapa | Ilha aumentada para cerca de 100 casas, câmera, bifurcação, passarela, HUD | 0.3.0 |
-| 4. Turma | Nove personagens, poses, molas, pacote cifrado da turma, e os ratos num desenho só | 0.4.0 |
+| 4. Turma | Nove personagens, poses, molas e os ratos num desenho só | 0.4.0 |
 | 5. Palco | Cortina, plateia, três situações montadas por JSON, primeiros sons | 0.5.0 |
 | 6. Menus | Abertura, título, menus, loadings e final | 0.6.0 |
 | 7. Profissões e minigames | Doze profissões ou mais e os três primeiros minigames | 0.7.0 |

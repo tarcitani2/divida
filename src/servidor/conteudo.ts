@@ -24,7 +24,7 @@ function prepara(x: unknown, cenarios: Cenarios): SituacaoPronta {
   return { ...comum, tipo: s.tipo, versoes: (versoes as (typeof s)[]).map(({ titulo, pergunta, opcoes, seguro, ganhou, perdeu }) => ({ titulo, pergunta, opcoes, seguro, ganhou, perdeu })) }
 }
 
-/** As piadas internas chegam dentro do pacote da turma, com os cenários e as peças daqui. */
+/** As piadas internas ficam em `turma/situacoes/` e usam os cenários e as peças daqui. */
 export const preparaInternas = (raiz: string, situacoes: unknown[]): SituacaoPronta[] => {
   const cenarios = leCenarios(raiz)
   return situacoes.map((x) => ({ ...prepara(x, cenarios), interna: true }))

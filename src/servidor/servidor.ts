@@ -1,35 +1,31 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer, type RequestListener, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { join } from 'node:path'
 import { PROTOCOLO, type Aberta, type Pedido } from '../contratos/mensagens.ts'
-import type { Turma } from '../contratos/turma.ts'
+import { criaAmigos } from './amigos.ts'
 import { anuncia, enderecosDaRede } from './anuncio.ts'
 import { entrega } from './arquivos.ts'
-import { leConteudo, preparaInternas } from './conteudo.ts'
+import { leConteudo } from './conteudo.ts'
 import { deCasa, recebeConexoes } from './entrada.ts'
 import { abreGuarda } from './guarda.ts'
-import { abrePacote } from './pacote.ts'
 import { criaSala } from './sala.ts'
 import { criaTentativas } from './tentativas.ts'
 import { abreTunel } from './tunel.ts'
+import { leTurma } from './turma.ts'
 
 interface Opcoes {
-  /** onde estão `conteudo/`, `dist/tela/` e `package.json` */
+  /** onde estão `conteudo/`, `turma/`, `dist/tela/` e `package.json` */
   raiz: string
   /** onde ficam as partidas e o programa do túnel */
   dados: string
   /** preferidas; ocupada ou zero, o Windows escolhe */
   portas: { particular: number; aberta: number }
-  /** onde a senha da turma fica lembrada neste PC */
-  cofre?: { le(): string | null; guarda(senha: string): void }
 }
 
-const ELENCO = 12
-
 /** Liga o jogo neste PC. A sala só recebe gente de fora depois de o dono abrir. */
-export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
+export async function ligaServidor({ raiz, dados, portas }: Opcoes) {
   const conteudo = leConteudo(raiz)
   const guarda = abreGuarda(join(dados, 'partidas'), conteudo)
   const { version } = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8')) as { version: string }
@@ -42,28 +38,18 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
   let fechaTunel: (() => void) | undefined
   let abrindo = false
 
-  const pacote = join(raiz, 'turma.pacote')
-  const genericos = conteudo.personagens
-  const publicas = conteudo.situacoes
-  let turma: Turma | null = null
-  const elenco = () => ({ tipo: 'elenco', personagens: conteudo.personagens, turma: turma && { folha: turma.folha, imagem: turma.imagem } }) as const
-  const destranca = async (senha: string) => {
-    turma = await abrePacote(readFileSync(pacote), senha)
-    if (!turma) return false
-    const amigos = turma.personagens
-    conteudo.personagens = [...amigos, ...genericos.filter((g) => !amigos.some((a) => a.id === g.id))].slice(0, ELENCO)
-    try {
-      conteudo.situacoes = [...publicas, ...preparaInternas(raiz, turma.situacoes)]
-    } catch (erro) {
-      console.error(`Sem as piadas internas: ${erro}`)
-    }
-    cofre?.guarda(senha)
+  /** este PC já fez o código secreto da tela inicial */
+  const marca = join(dados, 'amigos-liberados')
+  const { elenco, libera } = criaAmigos(conteudo, leTurma(raiz), existsSync(marca))
+  const liberar = () => {
+    if (!libera()) return
     sala.trocaElenco(elenco())
-    return true
+    try {
+      writeFileSync(marca, '')
+    } catch (erro) {
+      console.error(`Não deu para lembrar dos amigos: ${erro}`) // valem até fechar o jogo
+    }
   }
-  const lembrada = existsSync(pacote) && cofre?.le()
-  // pacote que não serve não impede o jogo de abrir: entram os genéricos
-  if (lembrada) await destranca(lembrada).catch((erro) => console.error(erro))
 
   const conta = () => {
     const { http, nome, senha, link } = publica!
@@ -80,7 +66,6 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
       temSenha: !!publica?.senha,
       mapa: conteudo.mapa,
       profissoes: conteudo.profissoes.map(({ cena: _, ...p }) => p),
-      turma: turma ? 'aberta' : existsSync(pacote) ? 'trancada' : 'sem',
       alerta: dono ? guarda.alerta : null,
     }) as const
 
@@ -108,11 +93,8 @@ export async function ligaServidor({ raiz, dados, portas, cofre }: Opcoes) {
     desliga()
   }
 
-  const daRede = (p: Pedido, recusa: (motivo: string) => void): string | void | false => {
-    if (p.tipo === 'destrancar') {
-      if (!existsSync(pacote)) return 'Este jogo veio sem o pacote da turma.'
-      return void destranca(p.senha).then((abriu) => abriu || recusa('Essa senha não abre o pacote da turma.'), (erro: Error) => recusa(erro.message))
-    }
+  const daRede = (p: Pedido): string | void | false => {
+    if (p.tipo === 'liberar') return liberar()
     if (p.tipo === 'fechar') return fecha()
     if (p.tipo === 'abrir') {
       if (publica) {

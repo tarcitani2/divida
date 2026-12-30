@@ -17,7 +17,6 @@
     "test": "vitest run",
     "celular": "node ferramentas/celular/monta.mjs --abre",
     "pinta": "electron ferramentas/arte/pinta-pecas.cjs && electron ferramentas/arte/pinta-ilha.cjs",
-    "empacota": "node ferramentas/empacota.ts",
     "simula": "node ferramentas/simula.ts",
     "confere": "tsc && knip && node ferramentas/confere-docs.mjs && node ferramentas/confere-acervo.mjs",
     "portatil": "node ferramentas/portatil.mjs",

@@ -11,7 +11,7 @@ Leia antes: `docs/game-design/situacoes.md`, `docs/som/musica.md`, `docs/som/voz
 4. Cinco cenários novos e 28 objetos, pintados por programa.
 5. **Música** gerada na hora: menu, mapa com uma camada por zona, tensão, minigame, loading, suspense e festa.
 6. **Vozes genéricas**, uma altura para cada personagem, até os amigos gravarem.
-7. Caminho pronto para as **piadas internas**: arquivos em `turma/situacoes/` entram no pacote cifrado e saem primeiro no sorteio.
+7. Caminho pronto para as **piadas internas**: arquivos em `turma/situacoes/` entram com os amigos e saem primeiro no sorteio.
 
 ## Não entra
 

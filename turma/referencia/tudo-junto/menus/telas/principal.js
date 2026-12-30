@@ -1,0 +1,4 @@
+import{el,botao,letras,ajuda}from'../pecas/basico.js';import{avisaAtualizacao}from'../pecas/atualizacao.js';import{NOME,VERSAO}from'../../conteudo.js';
+export default{id:'principal',fundo:'voo',musica:'tema-titulo',monta(raiz,{vai,mesa}){const joga=(modo,tela)=>()=>{mesa.modo=modo;vai(tela)};
+ raiz.append(el('nav',{class:'menu'},el('h1',{class:'marca mini','aria-label':NOME.join(' ')},...NOME.map((n,j)=>el('span',{class:'l'+j},...letras(n,j*6)))),botao('Criar sala',joga('dono','sala'),{foco:1}),botao('Procurar sala',joga('visita','procurar')),botao('Jogar neste PC',joga('local','sala')),botao('Configurações',()=>vai('configuracoes')),botao('Voltar ao título',()=>vai('titulo'),{tipo:'volta'})),ajuda()||'',el('p',{class:'versao',texto:'versão '+VERSAO}));
+ return avisaAtualizacao(raiz,vai)}};

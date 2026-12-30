@@ -1,5 +1,5 @@
 // Junta o repositório inteiro num zip que roda em outro Windows sem instalar nada e sem administrador:
-// código com o histórico, dependências, o Node e o jogo já montado. Só entra o que está em commit; `turma/` fica de fora.
+// código com o histórico, dependências, o Node e o jogo já montado. Só entra o que está em commit.
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -16,7 +16,7 @@ rmSync(DESTINO, { recursive: true, force: true })
 rmSync(ZIP, { force: true })
 mkdirSync(join(RAIZ, 'portatil'), { recursive: true })
 
-// um clone só tem o que está nos ramos: arquivo solto, partida salva e pasta privada não vêm junto.
+// um clone só tem o que está nos ramos: arquivo solto e partida salva não vêm junto.
 // `--no-local` importa: sem ele, o Git copia até objeto que nunca entrou em commit
 git(RAIZ, 'clone', '--quiet', '--no-local', '.', DESTINO)
 git(DESTINO, 'remote', 'set-url', 'origin', git(RAIZ, 'remote', 'get-url', 'origin'))
@@ -30,8 +30,6 @@ mkdirSync(node)
 copyFileSync(process.execPath, join(node, 'node.exe'))
 for (const a of ['npm.cmd', 'npx.cmd']) copyFileSync(join(dirname(process.execPath), a), join(node, a))
 cpSync(join(dirname(process.execPath), npm), join(node, npm), { recursive: true })
-// cifrado, igual ao que vai no instalador
-if (existsSync(join(RAIZ, 'turma.pacote'))) copyFileSync(join(RAIZ, 'turma.pacote'), join(DESTINO, 'turma.pacote'))
 
 // montar já com o Node e as dependências de dentro prova que a cópia se basta
 for (const passo of ['ferramentas/monta.mjs', 'ferramentas/celular/monta.mjs']) execFileSync(join(node, 'node.exe'), [passo], { cwd: DESTINO, stdio: 'inherit' })

@@ -3,7 +3,6 @@ import { createWriteStream, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell } from 'electron'
 import { ligaServidor } from '../servidor/servidor.ts'
-import { cofreDaTurma } from './cofre.ts'
 import { cuidaDaAtualizacao } from './atualizacao.ts'
 import { procuraSalas } from './procura.ts'
 
@@ -32,7 +31,7 @@ async function abre() {
   mkdirSync(dados, { recursive: true })
   if (app.isPackaged) globalThis.console = new Console(createWriteStream(join(dados, 'registro.log')))
 
-  const jogo = await ligaServidor({ raiz: app.getAppPath(), dados, portas: PORTAS, cofre: cofreDaTurma(dados) })
+  const jogo = await ligaServidor({ raiz: app.getAppPath(), dados, portas: PORTAS })
   const casa = `http://127.0.0.1:${jogo.porta}/`
   cuidaDaAtualizacao()
   ligaProcura()

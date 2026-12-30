@@ -47,13 +47,11 @@ export const Folha = z.object({
 })
 export type Folha = z.infer<typeof Folha>
 
-/** O conteúdo do pacote cifrado. */
+/** Os amigos, como estão na pasta `turma/`. */
 export const Turma = z.object({
   personagens: z.array(Personagem).min(1).max(12),
   folha: Folha,
   /** WebP em base64 */
   imagem: z.string(),
-  /** piadas internas, no mesmo formato de `conteudo/situacoes/` */
-  situacoes: z.array(z.unknown()).default([]),
 })
 export type Turma = z.infer<typeof Turma>
