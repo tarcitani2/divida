@@ -6,7 +6,7 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**A 0.10.0 é a versão publicada: um repositório só, com os amigos dentro.** O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
+**A 0.10.0 é a versão publicada: um repositório só, com os amigos dentro.** O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza (testado pelo GitHub, da 0.9.0 para a 0.10.0).
 
 - **Os amigos começam escondidos.** O código secreto na tela inicial os libera, por setas, WASD ou dedo: `docs/telas/titulo.md`.
 - **Modo teste** encena qualquer coisa sem jogar até ela: `docs/arquitetura/modo-teste.md`.
@@ -30,7 +30,6 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Não testado
 
-- Atualização pelo GitHub: testada com um servidor local no lugar dele (0.1.0 para 0.1.1). Pelo GitHub, só dá para ver quando sair a próxima versão.
 - Versão portátil em outro PC: aqui rodou sem usar o Node instalado.
 - Instalação em outro PC, e os avisos do Windows (aplicativo desconhecido e firewall).
 - Duas casas diferentes: o link da internet foi testado de verdade, mas com os dois lados neste PC.
