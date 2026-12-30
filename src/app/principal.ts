@@ -8,7 +8,8 @@ import { cuidaDaAtualizacao } from './atualizacao.ts'
 import { procuraSalas } from './procura.ts'
 
 // pasta sem acento nem parêntese; a de desenvolvimento é outra, para não mexer na partida de verdade
-app.setPath('userData', join(app.getPath('appData'), app.isPackaged ? 'divida' : 'divida-dev'))
+// a versão portátil guarda tudo ao lado dela e não deixa nada no PC
+app.setPath('userData', process.env.DIVIDA_DADOS ?? join(app.getPath('appData'), app.isPackaged ? 'divida' : 'divida-dev'))
 // porta fixa: a tela guarda a chave do jogador pelo endereço, e o firewall do Windows pergunta uma vez só
 const PORTAS = { particular: 45869, aberta: 45870 }
 let janela: BrowserWindow | undefined
@@ -54,7 +55,7 @@ async function abre() {
   janela.webContents.on('will-navigate', (e) => {
     if (!e.url.startsWith(casa)) e.preventDefault()
   })
-  await janela.loadURL(casa)
+  await janela.loadURL(process.argv.includes('--teste') ? `${casa}#teste` : casa)
 }
 
 function ligaProcura() {

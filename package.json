@@ -20,6 +20,7 @@
     "empacota": "node ferramentas/empacota.ts",
     "simula": "node ferramentas/simula.ts",
     "confere": "tsc && knip && node ferramentas/confere-docs.mjs && node ferramentas/confere-acervo.mjs",
+    "portatil": "node ferramentas/portatil.mjs",
     "instalador": "npm run monta && electron-builder --win --publish never",
     "publica": "node ferramentas/publica.mjs"
   },
