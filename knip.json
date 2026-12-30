@@ -6,6 +6,7 @@
     "src/app/ponte.ts",
     "ferramentas/*.{ts,mjs}",
     "ferramentas/{git,arte}/*.{mjs,cjs}",
+    "ferramentas/celular/*.{ts,mjs}",
     "src/**/*.test.ts"
   ],
   "project": [
