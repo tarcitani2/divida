@@ -47,6 +47,15 @@ Biblioteca: `electron-updater`, com `autoDownload` desligado e instalador NSIS, 
 
 O Windows avisa "aplicativo desconhecido" na primeira instalação, porque certificado custa dinheiro. Explique isso no texto do download.
 
+## Versão portátil
+
+`npm run portatil` junta o repositório inteiro num zip em `portatil/`: código com o histórico, dependências, Node e jogo montado. Roda extraído em qualquer pasta, **sem instalar e sem administrador**.
+
+- Sai de um clone: só entra o que está em commit. Partida salva e `turma/` ficam de fora; `turma.pacote`, cifrado, vai se existir.
+- Os atalhos `.cmd` abrem o jogo, o modo teste, o celular e uma janela com Node e npm.
+- Os dados ficam em `dados/`, ao lado, por `DIVIDA_DADOS`. Não se atualiza sozinha.
+- PC da empresa pode proibir programa desconhecido, e o firewall pode barrar a sala na rede de casa. Contra isso não há o que fazer daqui.
+
 ## Publicar uma versão
 
 Só depois de a pessoa aprovar a fase ou o conserto:

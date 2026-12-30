@@ -35,6 +35,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | Pódio, final da partida | `docs/telas/final.md` |
 | Servidor, sala, conexão | `docs/arquitetura/rede.md` |
 | App, instalador, atualização, publicar | `docs/arquitetura/app.md` |
+| Ver qualquer coisa funcionando, sem jogar até ela | `docs/arquitetura/modo-teste.md` |
 | Lentidão | `docs/arquitetura/performance.md` |
 | Commit, ramo, pull, push, merge | `docs/receitas/commit.md` |
 | Versão e novidades | `docs/receitas/versao.md` |
@@ -67,6 +68,8 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | `npm start` | Monta e abre o app de Windows, com partidas numa pasta só de desenvolvimento |
 | `npm test` | Testes |
 | `npm run confere` | Tipos, código sem uso, documentos e acervo |
+| `npm run celular` | Monta o jogo numa moldura de celular e abre no navegador |
+| `npm run portatil` | Junta o repositório inteiro num zip que roda sem instalar, em `portatil/` |
 | `npm run pinta` | Repinta a ilha em `arte/folhas/`, depois de mudar o mapa ou uma peça de mapa |
 | `npm run empacota` | Cifra `turma/` em `turma.pacote`; pede a senha da turma |
 | `npm run simula` | Mil partidas por tamanho de mesa: duração e equilíbrio |

@@ -18,7 +18,7 @@ Código: `src/tela/loading/abertura/`, com o interruptor em `src/tela/loading/in
 - Grafia: "Tarcitani Studios" e "Claude AI", sem acento. Só texto: nenhum logotipo ou mascote.
 - Sem porcentagem: não é loading.
 - O carregamento de verdade acontece por trás dela.
-- Endereço terminado em `#direto` pula a abertura, para testar mais rápido.
+- Endereço terminado em `#direto` pula a abertura, para testar mais rápido. `#teste` vai além: `docs/arquitetura/modo-teste.md`.
 
 ## Som
 

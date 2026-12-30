@@ -2,6 +2,17 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.9.1 (30/12/2026)
+
+**Novo**
+- Modo teste, nas configurações: escolha qualquer situação, profissão, minigame ou final e veja na hora. É como a vida, só que com botão. A partida salva não muda.
+
+**Corrigido**
+- No celular em pé, o palco cortava o peixe, o título e a dignidade. O peixe e o título voltaram.
+- Nos minigames em pé, os botões eram pequenos e o vazio era enorme. Trocaram de lugar.
+- O pódio no celular agora fica no meio da tela, e o placar dá para ler sem lupa.
+- O botão de pular tapava o placar da zoeira. Zoeira é assunto sério, então ele mudou de canto.
+
 ## 0.9.0 (29/12/2026)
 
 **Mudou**

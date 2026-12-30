@@ -69,3 +69,6 @@ Só o que foi decidido. Uma linha cada. Mudou? Edite a linha e a data.
 | D62 | 29/12/2026 | Toda casa que mexe com dinheiro sobe ao palco. Aposta e Mista perguntam no mapa e encenam depois da escolha | IA |
 | D63 | 29/12/2026 | Música gerada na hora, com uma camada por zona no mesmo tom: sem arquivo, sem licença e sem peso | IA |
 | D64 | 29/12/2026 | Economia calibrada para a dívida aparecer em um de cada quatro, sem jeito certo de jogar. Teste de regra usa valores próprios | IA |
+| D65 | 30/12/2026 | Modo teste encena qualquer parte do jogo sem jogar a partida; fica no app, só com a sala fechada, e nunca mexe na partida salva | G |
+| D66 | 30/12/2026 | Versão portátil do repositório inteiro, que roda sem instalar e sem administrador | G |
+| D67 | 30/12/2026 | As fases 1 a 9 entram na `main` juntas, na publicação da 0.9.1, a primeira versão pública | IA, ao publicar a pedido do G |

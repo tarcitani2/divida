@@ -23,6 +23,8 @@ Onde cada situação acontece. A ação cabe em 400 × 480 unidades no centro; o
 | Fala final | balão de alguém da plateia |
 | Escala do palco em tela larga | 0,87, para sobrar o fosso |
 
+No celular em pé, a cena inteira cabe na largura, com a cortina mais fina, e a sobra se divide entre cima e baixo. A conta é uma só, em `src/tela/nucleo/enquadra.ts`, para palco, minigame e final.
+
 ## Objetos
 
 Grandes, maiores que o natural e fáceis de ler: o boleto tem o tamanho do tronco. Um objeto por cena.
