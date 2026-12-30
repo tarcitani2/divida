@@ -20,6 +20,19 @@ Sozinho: o voo usa as mesmas peças e posições da ilha do jogo. `npm run pinta
 - Com "reduzir movimento", a câmera para.
 - O voo desliga na partida e no final.
 
+## Código secreto
+
+Os amigos começam escondidos. **↑ ↑ ↓ ↓ ← → ← → B A** na tela inicial libera todos; quem não tem setas usa **W W S S A D A D B A**, e dá para misturar.
+
+- Cada acerto acende uma lâmpada e toca uma nota mais aguda. Errou, tudo apaga.
+- No celular: deslizar o dedo nas oito direções; o B e o A aparecem na tela para tocar.
+- Só vale no título. Depois de "Começar", só abrindo o jogo de novo.
+- O PC lembra. Repetir o código repete só a festa.
+
+**A estreia** dura 9 segundos: a luz cai, os nove despencam um a um sob um facho da própria cor, dois ratos trazem a faixa pela corda bamba e todos pulam com confete. Tecla ou toque pula. Com "reduzir movimento", a cena fica parada até uma tecla. Em pé, a turma se divide em duas filas.
+
+Código: `src/tela/nucleo/codigo.ts` (sequência), `src/tela/menus/titulo/segredo.ts` (teclas, dedo e lâmpadas) e `src/tela/menus/titulo/estreia.ts` (a festa).
+
 ## Letreiro
 
 O nome tem *vida* dentro de *dívida*, e também de *dúvida*. Os ratos contam isso, uma vez por abertura do jogo:

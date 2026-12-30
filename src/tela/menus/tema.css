@@ -78,6 +78,15 @@ button:disabled { opacity: 0.45; cursor: default; }
 .vaga { position: relative; white-space: nowrap; }
 .certa { position: absolute; left: 0; right: 0; text-align: center; }
 .marca b { -webkit-text-stroke: 0.17em var(--noite); paint-order: stroke; animation: quica 2.6s calc(var(--i) * -0.13s) infinite cubic-bezier(0.4, 0, 0.5, 1); }
+/* código secreto: uma lâmpada por acerto; com o dedo, B e A aparecem no fim */
+#jogo[data-tela='titulo'] { touch-action: none; }
+.lampadas, .ultimas { position: absolute; left: 50%; display: flex; translate: -50%; }
+.lampadas { bottom: calc(var(--jh) * 0.235); gap: calc(var(--base) * 0.45); padding: calc(var(--base) * 0.45) calc(var(--base) * 0.8); border-radius: 99px; background: #0d0826d9; }
+.lampadas i { width: calc(var(--base) * 0.95); aspect-ratio: 1; border: 3px solid var(--noite); border-radius: 50%; background: #5c5388; }
+.lampadas .acesa { background: var(--destaque); box-shadow: 0 0 14px 4px #ffc23c99; animation: carimba 0.32s var(--pula); }
+.ultimas { bottom: calc(var(--jh) * 0.03); gap: calc(var(--base) * 1.4); }
+.ultimas button { width: 64px; height: 64px; border-radius: 50%; font-size: calc(var(--base) * 1.5); }
+.estreia { position: fixed; inset: 0; z-index: 10; width: var(--jw); height: var(--jh); margin: auto; touch-action: none; }
 .convite.botao { position: absolute; bottom: calc(var(--jh) * 0.13); left: 50%; translate: -50%; }
 .focinho { position: fixed; top: 0; left: 0; z-index: 9; width: 176px; height: 110px; pointer-events: none; transform-origin: 150px 54px; will-change: transform; }
 
