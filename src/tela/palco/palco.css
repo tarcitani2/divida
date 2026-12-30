@@ -13,3 +13,7 @@
 .medidor[hidden] { display: none; }
 .medidor span:last-child { grid-area: 1 / 2; color: #1f6d4a; text-align: right; }
 .medidor i { grid-area: 2 / 1 / 3 / 3; height: calc(var(--u) * 11); border: 2px solid var(--traco); background: linear-gradient(90deg, #d8432f var(--parte, 50%), var(--destaque) var(--parte, 50%) calc(var(--parte, 50%) + 4px), #3fa06a 0); }
+:root[data-em-pe] {
+  .medidor { top: calc(var(--u) * 18); }
+  .pular { top: calc(var(--u) * 16); right: auto; left: calc(var(--u) * 16); }
+}

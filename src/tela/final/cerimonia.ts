@@ -3,6 +3,7 @@ import type { Resultado } from '../../contratos/partida.ts'
 import type { Cara } from '../../contratos/turma.ts'
 import { montaCenario } from '../nucleo/cenario.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
+import { enquadra } from '../nucleo/enquadra.ts'
 import { ALTURA, criaBoneco } from '../personagens/boneco.ts'
 import { elenco } from '../personagens/elenco.ts'
 import { reacao, timbre } from '../personagens/jeitos.ts'
@@ -37,7 +38,10 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
   const ceu = montaCenario({ cenario: { id: 'final', camadas: [{ peca: 'ceu-noite', plano: 'fundo', x: 0, y: 0 }] } }, peca, -1200, 1600).raiz
   const gente = new Container({ sortableChildren: true })
   const festa = new Container()
-  const podio = criaPodio(passos, 128)
+  // no celular em pé, o pódio e a turma pequena se apertam para a cena ficar maior
+  const estreita = app.screen.width < app.screen.height && fila.length <= 6
+  const minima = estreita ? 420 : 560
+  const podio = criaPodio(passos, estreita ? 104 : 128)
   const telaDosRatos = document.createElement('canvas')
   const g = telaDosRatos.getContext('2d')!
   const texturaDosRatos = Texture.from(telaDosRatos)
@@ -70,15 +74,17 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
 
   let t = 0
   let z = 1
+  let topo = 0
   let W = 853
-  const casa = (i: number) => W / 2 + (i - (fila.length - 1) / 2) * min(94, (W - 150) / fila.length)
+  const casa = (i: number) => W / 2 + (i - (fila.length - 1) / 2) * min(94, (W - (estreita ? 90 : 150)) / fila.length)
   const chao = 436
   /** Quem não subiu abre espaço para o pódio. */
   const doLado = (id: string) => {
     const resto = fila.filter((q) => !passoDe(q))
     const k = resto.indexOf(id)
     const vao = max(34, (W / 2 - 250) / max(1, Math.ceil(resto.length / 2)))
-    return k % 2 ? W - 104 - (k >> 1) * vao : 104 + (k >> 1) * vao
+    const beira = estreita ? 44 : 104
+    return k % 2 ? W - beira - (k >> 1) * vao : beira + (k >> 1) * vao
   }
   const lugarNoDegrau = (p: Passo, id: string) => W / 2 + podio.x(p.lugar) + (p.quem.indexOf(id) - (p.quem.length - 1) / 2) * 52
   const onde = (id: string) => {
@@ -158,7 +164,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     g.clearRect(0, 0, telaDosRatos.width, telaDosRatos.height)
     g.setTransform(nitidez, 0, 0, nitidez, 0, 0)
     const f = t - fim
-    const [esq, dir] = [W / 2 - 250, W / 2 + 250]
+    const [esq, dir] = [max(28, W / 2 - 250), min(W - 28, W / 2 + 250)]
     if (f < 0) {
       // um no tambor, outra regendo o suspense
       const p = passos.find((q) => t >= q.inicio && t < q.cai + 1.8)
@@ -196,11 +202,15 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     const dt = min(0.05, deltaMS / 1000)
     t += dt
     const { width: w, height: h } = app.screen
-    // no celular em pé, o palco encolhe até o pódio caber
-    z = min((h / 480) * (1 - FOSSO * suave(entre(t, fim + PLACAR - 0.5, fim + PLACAR + 0.1))), w / 560)
+    // o palco abre espaço para o placar: encolhe na tela deitada e sobe no celular em pé
+    const abre = suave(entre(t, fim + PLACAR - 0.5, fim + PLACAR + 0.1))
+    const quadro = enquadra(w, h, 1 - FOSSO * abre, minima)
+    z = quadro.z
+    topo = quadro.topo * (1 - abre)
     W = w / z
     cena.scale.set(z)
-    fosso.clear().rect(0, 480 * z, w, max(0, h - 480 * z)).fill(0x120c2e)
+    cena.y = cortina.raiz.y = topo
+    fosso.clear().rect(0, 0, w, topo).rect(0, topo + 480 * z, w, max(0, h - topo - 480 * z)).fill(0x120c2e)
     ceu.position.x = (W - 400) / 2
     const f = foco()
     podio.atualiza(t, chao, W / 2)
@@ -270,8 +280,10 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     cabeca(id: string) {
       const o = onde(id)
       const daCoroa = coroa.visible && id === passos.at(-1)!.quem[0] ? 24 : 0
-      return { x: o.x * z, y: (o.y - ALTURA * TAMANHO - 6 - daCoroa) * z }
+      return { x: o.x * z, y: topo + (o.y - ALTURA * TAMANHO - 6 - daCoroa) * z }
     },
+    /** Onde o palco termina na tela: dali para baixo é do placar. */
+    piso: () => topo + 480 * z,
     /** Direto para a festa. */
     pula: () => void (t = max(t, fim + 1.8)),
   }

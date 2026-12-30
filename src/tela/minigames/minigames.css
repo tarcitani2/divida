@@ -26,3 +26,14 @@
 .premios b { font-size: calc(var(--u) * 24); }
 .premios .ganhou { color: #7be0a0; }
 .premios .perdeu { color: #ff8a8a; }
+/* em pé, o fosso é maior: os botões crescem e se arrumam em duas colunas */
+:root[data-em-pe] {
+  .resta { top: calc(var(--u) * 32); }
+  .controles { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-evenly; gap: calc(var(--u) * 26); padding: 0; }
+  .controles:not(:has(> :nth-child(2))) { grid-template-columns: auto; }
+  .aperta { width: calc(var(--u) * 196); height: calc(var(--u) * 196); font-size: calc(var(--u) * 40); }
+  .aperta small { font-size: calc(var(--u) * 26); }
+  .premios { height: 34%; gap: calc(var(--u) * 14) calc(var(--u) * 26); }
+  .premios li { min-width: calc(var(--u) * 150); font-size: calc(var(--u) * 26); }
+  .premios b { font-size: calc(var(--u) * 34); }
+}

@@ -23,9 +23,10 @@ export function criaBaloes(semente: number, cor: (id: string) => string) {
     const b = comCor(el('p', { textContent: texto, className: grande ? 'fala final' : 'fala' }), cor(a.id))
     // rente à plateia, para não tapar quem está no palco; as alturas se desencontram
     const sobe = grande ? 112 : 108 + (n % 2) * 40
-    b.style.left = `${Math.max(90, Math.min(w - 90, a.em.x))}px`
     b.style.top = `${a.em.y - sobe * k}px`
     raiz.append(b)
+    const beira = b.offsetWidth / 2 + 8
+    b.style.left = `${Math.max(beira, Math.min(w - beira, a.em.x))}px`
     vivos.add(b)
     som.toca('murmurio', { timbre: timbre(a.id), x: (a.em.x / w) * 2 - 1 })
     const some = () => (b.remove(), vivos.delete(b))

@@ -11,6 +11,7 @@ import type { Humor } from './assento.ts'
 import { criaBaloes } from './baloes.ts'
 import { montaCenario } from '../nucleo/cenario.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
+import { enquadra } from '../nucleo/enquadra.ts'
 import { criaEquipe } from './equipe.ts'
 import { criaFinal, type Final } from './finais.ts'
 import { montaObjetos } from './objetos.ts'
@@ -36,6 +37,8 @@ const s = (ms: number) => ms / 1000
 const [MONTA, VIRADA, FIM] = [s(TEMPOS.monta), s(TEMPOS.plateia), s(TEMPOS.plateia + TEMPOS.resultado)]
 /** Escala do palco sobre 480 de altura: sobra o fosso da plateia. */
 const PALCO = 0.87
+/** O que precisa caber de lado a lado no celular em pé. */
+const LARGURA = 392
 const [CHAO, PES, TAMANHO] = [466, 405, 1.6]
 /** Se o final não chegar do servidor, a cena não espera para sempre. */
 const PACIENCIA = 3
@@ -74,10 +77,10 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
   app.stage.addChild(raiz)
   camada.append(baloes.raiz)
 
-  const z = (app.screen.height / 480) * PALCO
+  const { z, topo } = enquadra(app.screen.width, app.screen.height, PALCO, LARGURA)
   const [esquerda, direita] = [200 - app.screen.width / 2 / z, 200 + app.screen.width / 2 / z]
   miolo.scale.set(z)
-  miolo.position.set(app.screen.width / 2 - 200 * z, 0)
+  miolo.position.set(app.screen.width / 2 - 200 * z, topo)
 
   const cenario = montaCenario(cena, peca, esquerda, direita)
   const objetos = montaObjetos(cena.objetos, peca)
@@ -177,12 +180,12 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     const aberta = t < -MONTA ? 1 - suave((t + MONTA + s(TEMPOS.fecha)) / s(TEMPOS.fecha)) : saida < 0 ? suave((t + MONTA - 0.3) / 1.1) : saida < s(TEMPOS.volta) / 2 ? 1 - suave(saida / (s(TEMPOS.volta) / 2)) : suave((saida * 1000) / (TEMPOS.volta / 2) - 1)
     cobre(t >= -MONTA && saida < s(TEMPOS.volta) / 2)
     // sobre o mapa, a cortina vai até embaixo; no palco, para nas tábuas
-    cortina.atualiza(aberta, t, w, coberto ? chao : h, coberto ? 58 * z * 0.6 : 0)
-    cortina.raiz.alpha = 1
+    cortina.atualiza(aberta, t, w, coberto ? chao : h, coberto ? Math.min(35 * z, w * 0.05) : 0)
+    cortina.raiz.y = coberto ? topo : 0
 
     if (coberto) {
-      fosso.clear().rect(0, chao, w, h - chao).fill(0x120c2e)
-      corte.clear().rect(0, 0, w, chao).fill(0)
+      fosso.clear().rect(0, 0, w, h).fill(0x120c2e)
+      corte.clear().rect(0, topo, w, chao).fill(0)
       cenario.atualiza(t, falta, vibra)
       const [qual, cara] = pose()
       ator.faz(qual, cara)

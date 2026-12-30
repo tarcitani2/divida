@@ -17,11 +17,12 @@ export const racha: Jogo<VistaRacha> = {
       { peca: 'rua', plano: 'chao', x: 0, y: 342 },
     ],
   },
+  largura: (n) => (n > 5 ? 560 : 410),
   demonstra: (t) => (t % 2.4 < 1.2 ? 'acena' : 'corre'),
   monta({ peca, pessoas, raiz, largura, toca }) {
     const n = pessoas.length
     const tamanho = n > 8 ? 1 : 1.25
-    const vao = Math.min(100, (largura - 160) / n)
+    const vao = Math.min(100, (largura - 90) / n)
     const casa = (i: number) => largura / 2 + (i - (n - 1) / 2) * vao
     const quantas = Math.max(1, Math.round((vao * n) / 170))
     const mesas = Array.from({ length: quantas }, (_, i) => {

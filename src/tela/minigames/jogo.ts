@@ -31,6 +31,8 @@ export interface Jogo<V extends Vista = Vista> {
   /** o que está escrito no botão; dois botões quando é escolha */
   botoes: { gesto: 'aperta' | 'pagar' | 'fugir'; texto: string }[]
   cenario: Cena['cenario']
+  /** o que precisa caber de lado a lado com `n` pessoas, no celular em pé */
+  largura(n: number): number
   /** o rato mostra o que fazer enquanto se lê a explicação */
   demonstra(t: number): PoseDoRato
   monta(kit: Kit): {

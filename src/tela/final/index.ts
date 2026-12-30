@@ -52,7 +52,10 @@ export const tela: Tela = {
     }
     const relogio = setInterval(() => {
       const t = cerimonia?.tempo() ?? 0
-      if (t > roteiro.fim + PLACAR) mostraPlacar()
+      if (t > roteiro.fim + PLACAR) {
+        mostraPlacar()
+        placar.style.setProperty('--piso', `${cerimonia!.piso()}px`)
+      }
       while (proxima && t >= proxima.quando) {
         const { quem, texto, quando } = proxima
         proxima = falas.next().value

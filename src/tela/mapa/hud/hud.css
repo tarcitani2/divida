@@ -102,7 +102,7 @@ li.perdeu { animation: sacode 0.5s; }
 @keyframes pula { 30% { transform: translateY(-8px) rotate(3deg); } }
 @keyframes sacode { 20%, 60% { transform: rotate(-5deg); } 40%, 80% { transform: rotate(5deg); } }
 :root[data-em-pe] {
-  .varal { inset: calc(var(--u) * 56) 8px auto; flex-wrap: wrap; }
+  .varal { inset: calc(var(--u) * 16 + 44px) 8px auto; flex-wrap: wrap; }
   .varal::before { display: none; }
   .ingresso { bottom: calc(var(--u) * 270); }
   .escolhas { bottom: calc(var(--u) * 24); max-width: 94vw; }

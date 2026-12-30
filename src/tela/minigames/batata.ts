@@ -18,6 +18,7 @@ export const batata: Jogo<VistaBatata> = {
       ...[-240, 82, 318, 640].map((x, i) => ({ peca: 'quadro', plano: 'parede', x, y: 120 + (i % 2) * 14 })),
     ],
   },
+  largura: (n) => (n > 6 ? 560 : 400),
   demonstra: (t) => (t % 1.6 < 0.8 ? 'ergue' : 'acena'),
   monta({ peca, pessoas, raiz, largura, toca }) {
     const n = pessoas.length
@@ -25,7 +26,7 @@ export const batata: Jogo<VistaBatata> = {
     // roda em volta do palco: quem está atrás fica mais alto e menor. O quarto de passo evita um na frente do outro
     const lugares = pessoas.map((_, i) => {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2 + (n % 2 ? 0 : Math.PI / (2 * n))
-      return { x: largura / 2 + Math.cos(a) * Math.min(300, largura / 2 - 80), y: 380 + Math.sin(a) * 54 }
+      return { x: largura / 2 + Math.cos(a) * Math.min(300, largura / 2 - 74), y: 380 + Math.sin(a) * 54 }
     })
     pessoas.forEach(({ boneco }, i) => {
       const { x, y } = lugares[i]!

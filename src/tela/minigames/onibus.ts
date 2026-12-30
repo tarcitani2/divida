@@ -16,6 +16,7 @@ export const onibus: Jogo<VistaOnibus> = {
       { peca: 'rua', plano: 'chao', x: 0, y: 348 },
     ],
   },
+  largura: (n) => (n > 6 ? 560 : 480),
   demonstra: (t) => (t % 2.6 < 1.7 ? 'corre' : t % 2.6 < 2.2 ? 'cai' : 'tonto'),
   monta({ peca, pessoas, raiz, largura, toca }) {
     const n = pessoas.length
@@ -25,8 +26,9 @@ export const onibus: Jogo<VistaOnibus> = {
     const fila = (i: number) => Math.floor(i / 4)
     const passo = Math.max(46, Math.min(66, largura * 0.06))
     const raia = (i: number) => 444 - (filas - 1 - fila(i)) * 32 - (i % 4) * 4
-    const largada = (i: number) => 56 + ((i % 4) + (fila(i) % 2) / 2) * passo
-    const pista = largura - 232 - (56 + 3.5 * passo)
+    const beira = 64
+    const largada = (i: number) => beira + ((i % 4) + (fila(i) % 2) / 2) * passo
+    const pista = largura - 232 - (beira + 3.5 * passo)
     const carro = new Sprite(peca('onibus'))
     const ponto = largura - 160
     carro.zIndex = 385
