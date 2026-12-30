@@ -6,7 +6,7 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**0.10.0 pronta: um repositório só, com os amigos dentro.** O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
+**A 0.10.0 é a versão publicada: um repositório só, com os amigos dentro.** O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
 - **Os amigos começam escondidos.** O código secreto na tela inicial os libera, por setas, WASD ou dedo: `docs/telas/titulo.md`.
 - **Modo teste** encena qualquer coisa sem jogar até ela: `docs/arquitetura/modo-teste.md`.
