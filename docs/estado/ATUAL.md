@@ -6,21 +6,21 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Onde estamos
 
-**Fases 1 a 9 prontas e juntas na `main`. A 0.9.1 é a primeira versão publicada**, só com genéricos. O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
+**A 0.10.0 é a versão publicada: um repositório só, com os amigos dentro.** O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
+- **Os amigos começam escondidos.** O código secreto na tela inicial os libera, por setas, WASD ou dedo: `docs/telas/titulo.md`.
 - **Modo teste** encena qualquer coisa sem jogar até ela: `docs/arquitetura/modo-teste.md`.
 - `npm run celular` abre numa moldura de celular; `npm run portatil` leva o repositório inteiro num zip.
 - Equilíbrio medido: `docs/game-design/equilibrio.md`.
-- Online, na Fase 6: três navegadores com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
 
 ## Próxima tarefa
 
 **Noite de teste com a turma**, com o roteiro de `docs/game-design/equilibrio.md`. Depois dela, corrigir e fechar a 1.0.
 
-## Esperando o ok da pessoa
+## Esperando a pessoa
 
 - Jogar e dizer o que não gostou. Cada versão nova continua esperando o pedido dela para ser publicada.
-- Escolher a senha da turma e rodar `npm run empacota`: sem isso, o instalador sai só com genéricos.
+- Apagar o repositório antigo `divida-turma` no GitHub: a IA não tem acesso para isso.
 - Trocar o que não gostar nas profissões, nos minigames, nos textos e na música.
 - Contar personalidade e piadas internas, e gravar as vozes, se quiserem.
 

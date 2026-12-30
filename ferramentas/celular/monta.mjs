@@ -1,15 +1,17 @@
-// Monta o jogo inteiro em duas páginas avulsas, dentro de uma moldura de celular: dist/celular/. Só com genéricos e sem sala online.
+// Monta o jogo inteiro em duas páginas avulsas, dentro de uma moldura de celular: dist/celular/. Sem sala online.
 import { execFile } from 'node:child_process'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { build } from 'vite'
 import { leConteudo } from '../../src/servidor/conteudo.ts'
+import { leTurma } from '../../src/servidor/turma.ts'
 
 const AQUI = import.meta.dirname
 const RAIZ = join(AQUI, '../..')
 const [OBRA, SAIDA] = [join(RAIZ, 'dist/celular-obra'), join(RAIZ, 'dist/celular')]
 const { version } = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'))
-const conteudo = `export default JSON.parse(${JSON.stringify(JSON.stringify(leConteudo(RAIZ)))})`
+const embute = (dados) => `JSON.parse(${JSON.stringify(JSON.stringify(dados))})`
+const conteudo = `export default ${embute(leConteudo(RAIZ))}\nexport const turma = ${embute(leTurma(RAIZ))}`
 
 /** Troca um trecho que precisa existir: se o jogo mudar, a montagem reclama em vez de sair quebrada. */
 const troca = (texto, de, para) => {

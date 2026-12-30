@@ -59,4 +59,4 @@ Uma partida de 4 pessoas tem cerca de 115 paradas; uma de 12, cerca de 350. **Re
 
 ## Piadas internas
 
-Ficam em `turma/situacoes/`, no mesmo formato, e entram no pacote com `npm run empacota`. Usam os cenários e as peças públicas. **Só entram com o ok de quem é o alvo**, e nunca são citadas aqui.
+Ficam em `turma/situacoes/`, no mesmo formato, e valem quando os amigos estão liberados. Usam os mesmos cenários e peças. **Só entram com o ok de quem é o alvo**: a pasta é pública.

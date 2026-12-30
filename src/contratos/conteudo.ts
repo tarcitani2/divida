@@ -99,7 +99,7 @@ const comum = {
   id: z.string(),
   /** só sai para estas profissões; vazia vale para todos */
   profissoes: z.array(z.string()).default([]),
-  /** piada da turma: vem do pacote e sai primeiro */
+  /** piada da turma: vem de `turma/situacoes/` e sai primeiro */
   interna: z.boolean().default(false),
 }
 const Sorte = Fala.extend({ efeito: z.object({ dinheiro: Reais }) })

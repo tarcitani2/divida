@@ -4,13 +4,13 @@ import type { Cara } from '../../contratos/turma.ts'
 import { montaCenario } from '../nucleo/cenario.ts'
 import { criaCortina } from '../nucleo/cortina.ts'
 import { enquadra } from '../nucleo/enquadra.ts'
+import { criaLuz, type Holofote } from '../nucleo/luz.ts'
 import { ALTURA, criaBoneco } from '../personagens/boneco.ts'
-import { elenco } from '../personagens/elenco.ts'
+import { nomeDe, ordemDe } from '../personagens/elenco.ts'
 import { reacao, timbre } from '../personagens/jeitos.ts'
 import type { NomeDaPose } from '../personagens/poses/index.ts'
 import { criaRato, type TipoDeRato } from '../ratos/rato.ts'
 import { som } from '../som/index.ts'
-import { criaLuz, type Holofote } from './luz.ts'
 import { criaPodio } from './podio.ts'
 import type { Passo, Roteiro } from './roteiro.ts'
 
@@ -29,8 +29,7 @@ const PROVOCA: [NomeDaPose, Cara?][] = [['palmas'], ['raiva'], ['zoa'], ['ombros
 export function abreCerimonia(app: Application, peca: (id: string) => Texture, textura: (id: string, cara: Cara) => Texture, resultado: Resultado[], roteiro: Roteiro) {
   const { passos, fim } = roteiro
   // na ordem do elenco: a fila não pode entregar o resultado
-  const ordem = elenco().map((p) => p.id)
-  const fila = resultado.map((r) => r.jogador).sort((a, b) => ordem.indexOf(a) - ordem.indexOf(b))
+  const fila = resultado.map((r) => r.jogador).sort((a, b) => ordemDe(a) - ordemDe(b))
   const passoDe = (id: string) => passos.find((p) => p.quem.includes(id))
 
   // tudo se mede com 480 de altura; a largura sobra
@@ -141,9 +140,9 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
       a = f.p.lugar === 1 ? 'E quem venceu na vida foi…' : `Em ${f.p.lugar}º lugar…`
       if (f.errado) {
         const e = f.p.engano!
-        if (t < e.acha + 1.2) [b, quando] = [nomes(e.quem), e.acha]
+        if (t < e.acha + 1.2) [b, quando] = [nomeDe(e.quem), e.acha]
         else a = 'Ops. Folha errada.'
-      } else if (t > f.p.acha + 0.1) [b, quando] = [f.p.quem.map(nomes).join(' e '), f.p.acha + 0.1]
+      } else if (t > f.p.acha + 0.1) [b, quando] = [f.p.quem.map(nomeDe).join(' e '), f.p.acha + 0.1]
     }
     anuncio.text = a
     nome.text = b && `${b}!`
@@ -152,7 +151,6 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     const d = t - quando
     nome.scale.set(d < 0.45 ? 1 - Math.exp(-d * 11) * Math.cos(d * 21) : 1)
   }
-  const nomes = (id: string) => elenco().find((p) => p.id === id)?.nome ?? id
 
   const desenhaRatos = (dt: number, w: number) => {
     const nitidez = 1.5

@@ -42,4 +42,4 @@ O pedido está em `src/contratos/ensaio.ts`; o que ele faz, em `src/regras/ensai
 
 ## O celular
 
-`npm run celular` monta `dist/celular/`: o jogo inteiro numa página avulsa, com a sala rodando nela mesma. Só genéricos, sem sala online. O endereço da moldura também aceita `#teste&…`.
+`npm run celular` monta `dist/celular/`: o jogo inteiro numa página avulsa, com a sala rodando nela mesma. Sem sala online. O código secreto vale lá também, com o dedo ou com o teclado. O endereço da moldura também aceita `#teste&…`.

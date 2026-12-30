@@ -6,7 +6,7 @@ import { Turma } from './turma.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 7
+export const PROTOCOLO = 8
 
 const Id = z.string().max(40)
 const Nome = z.string().trim().min(1).max(24)
@@ -30,7 +30,8 @@ export const Pedido = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('abrir'), nome: Nome, senha: Senha }),
   z.object({ tipo: z.literal('fechar') }),
   z.object({ tipo: z.literal('link') }),
-  z.object({ tipo: z.literal('destrancar'), senha: z.string().max(200) }),
+  /** o código secreto da tela inicial: os amigos entram no elenco */
+  z.object({ tipo: z.literal('liberar') }),
   z.object({ tipo: z.literal('nova') }),
   z.object({ tipo: z.literal('retomar') }),
   z.object({ tipo: z.literal('comecar') }),
@@ -66,14 +67,16 @@ export const Aviso = z.discriminatedUnion('tipo', [
     temSenha: z.boolean(),
     mapa: Mapa,
     profissoes: z.array(Profissao.omit({ cenario: true })),
-    /** o pacote dos amigos: não veio, espera a senha ou já abriu */
-    turma: z.enum(['sem', 'trancada', 'aberta']),
     alerta: z.string().nullable(),
   }),
   // nome e rosto dos amigos só vão para quem já entrou na sala
   z.object({
     tipo: z.literal('elenco'),
+    /** quem dá para escolher */
     personagens: z.array(Personagem),
+    /** todos os genéricos: partida salva pode citar um que saiu da escolha */
+    genericos: z.array(Personagem),
+    /** a arte dos amigos; nula enquanto ninguém fez o código */
     turma: Turma.pick({ folha: true, imagem: true }).nullable(),
   }),
   z.object({

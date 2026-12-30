@@ -2,6 +2,16 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.10.0 (30/12/2026)
+
+**Novo**
+- Tem gente conhecida escondida no jogo. Um código antigo de videogame, feito na tela inicial, traz todo mundo de volta. Quem tem setas usa setas; quem não tem usa WASD; quem não sabe o código tem um amigo que sabe.
+- No celular dá para fazer o código deslizando o dedo. Fica ridículo, mas funciona.
+- Na sala online, basta o dono ter feito o código: os amigos aparecem para a mesa inteira. Trabalho em equipe é isso, um faz e o resto aproveita.
+
+**Mudou**
+- Acabou a senha da turma. Ninguém tinha decorado mesmo.
+
 ## 0.9.1 (30/12/2026)
 
 **Novo**

@@ -3,19 +3,9 @@
 Um jogo **sem arte**, que funciona do sorteio da ordem ao resultado, com dois ou mais lugares no mesmo PC.
 Leia antes: `docs/game-design/regras.md`, `docs/arquitetura/visao-geral.md`, `docs/arquitetura/testes.md`.
 
-## Antes de tudo: preparar os repositórios
+## Antes de tudo
 
-Só na primeira vez. Se já existir repositório nestas pastas ou no GitHub com estes nomes, **pare e pergunte**.
-
-1. Confira Windows, Node 24+, Git e `gh` com a conta certa conectada. Falta algo? Diga o que instalar e pare.
-2. **Turma, privado:** dentro de `turma/`, `git init -b main`, primeiro commit e envio para `divida-turma`, **privado**. Confirme que ficou privado antes de seguir.
-3. **Principal, público:** na raiz, `git init -b main` e `git config core.hooksPath ferramentas/git`.
-4. Rode `node ferramentas/confere-docs.mjs`, `node ferramentas/confere-acervo.mjs` e, depois do `git add`, `node ferramentas/git/confere-publico.mjs`. Os três têm que passar.
-5. Primeiro commit: `config: registra planejamento e arte do jogo`.
-6. Teste as travas: mensagem em inglês recusada, cópia de uma imagem de `turma/arte/` em outra pasta recusada, e `git add -f turma/personagens.md` sem efeito. Desfaça os testes.
-7. Crie os nove ramos da tabela de `docs/receitas/commit.md`.
-8. **Mostre à pessoa a lista do que vai ficar público e espere o ok.** Só então crie `divida`, público, e envie a `main` e os ramos.
-9. Entre em `fase-1-esqueleto` e comece a construir.
+A preparação já foi feita. Hoje há **um repositório só**, público: ver `docs/arquitetura/app.md`. Clonou de novo? Rode `git config core.hooksPath ferramentas/git`.
 
 ## Entra
 
@@ -47,7 +37,6 @@ Arte, PixiJS, sons, menus, loadings, cenas, minigames, online, procurar sala, pa
 - Há teste de: empréstimo, bifurcação, chegada, votação aprovada, votação recusada, voto que muda, vencedor que ainda estava na trilha, personagem repetido recusado, faixas da reviravolta com 2 e 3 jogadores e com empate, totais escondidos depois da primeira chegada.
 - Fechar o app no meio e reabrir continua a partida.
 - **Atualização testada de verdade:** instalar a 0.1.0, publicar uma 0.1.1 de teste com o ok da pessoa, ver a janela, atualizar e continuar a partida salva. Também *Depois* e sem internet.
-- Nada de `turma/` dentro do instalador: abra e confira.
 - Uma partida inteira foi jogada no navegador, sem erro no console.
 - Nenhuma função repetida ou sem uso: revise o conjunto inteiro antes de encerrar, não só o último arquivo.
 - `package.json` em `0.1.0`, `NOVIDADES.md` com a data e a versão aparecendo na tela.

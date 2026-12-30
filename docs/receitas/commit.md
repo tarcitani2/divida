@@ -43,24 +43,16 @@ Na dúvida: daria para desfazer este commit sozinho sem quebrar o resto?
 - Título com até 72 letras, no presente, sem ponto final. Diz o que muda no jogo, não o arquivo mexido.
 - Só entra com os testes passando.
 - **IA não assina commit.** Nada de coautoria, "gerado com" ou link de conversa. O autor é a pessoa. No Claude Code isso já vem desligado em `.claude/settings.json`; as outras IAs seguem a mesma regra.
-- Nunca: senha, chave ou qualquer coisa de `turma/`: rosto, nome, voz, história. Nem em exemplo, teste ou mensagem de commit. Uma checagem recusa, mas não confie só nela: **o que vai para o público não volta**.
+- Nunca: senha ou chave. Uma checagem recusa, mas não confie só nela: **o repositório é público, e o que vai para lá não volta**. Pelo mesmo motivo, nada novo sobre um amigo entra em `turma/` sem o ok dele.
 
 ## Ramos
 
 | Ramo | Para quê |
 |---|---|
 | `main` | Sempre funciona. Ninguém trabalha direto nela depois da preparação |
-| `fase-1-esqueleto` | Fase 1 |
-| `fase-2-online` | Fase 2 |
-| `fase-3-mapa` | Fase 3 |
-| `fase-4-turma` | Fase 4 |
-| `fase-5-palco` | Fase 5 |
-| `fase-6-menus` | Fase 6 |
-| `fase-7-profissoes` | Fase 7 |
-| `fase-8-conteudo` | Fase 8 |
-| `fase-9-equilibrio` | Fase 9 |
+| `<assunto>`, como `turma-no-jogo` | Uma novidade ou um conserto, criado a partir da `main` e apagado depois de juntar |
 
-Todos nascem na preparação. Trabalhe em um de cada vez, na ordem. O repositório principal é **público**. A pasta `turma/` é outro repositório, **privado**, e não aparece aqui.
+Trabalhe em um de cada vez. As fases 1 a 9 tiveram ramo próprio até a 0.9.1; estão todas na `main`.
 
 ## Quando fazer cada coisa
 
@@ -69,40 +61,33 @@ Todos nascem na preparação. Trabalhe em um de cada vez, na ordem. O repositór
 | **pull** | No começo de toda sessão, antes de mexer em algo | IA, sempre |
 | **commit** | Ao fechar uma história completa, com os testes passando | IA, livre |
 | **push** | Quando a pessoa pedir. Ao encerrar a sessão, a IA avisa quantos commits faltam enviar | Pessoa |
-| **merge na `main`** | Fase inteira pronta e aprovada depois de a pessoa jogar | Pessoa |
-| **merge da `main` no ramo** | Ao começar uma fase, ou depois de um conserto urgente | IA, livre |
+| **merge na `main`** | Assunto pronto e aprovado pela pessoa | Pessoa |
+| **merge da `main` no ramo** | Depois de um conserto urgente | IA, livre |
 
 ### Começar a sessão
 
 ```
 git status                 # tem que estar limpo; se não, pare e conte o que achou
-git switch fase-1-esqueleto
+git switch main
 git pull --ff-only         # recusou? os dois lados andaram: pare e pergunte
+git switch -c <assunto>    # ou volte ao ramo que já existe
 ```
 
-### Começar uma fase
-
-```
-git switch fase-2-online
-git merge --ff-only main   # o ramo nasceu vazio e está atrasado
-```
-
-### Fechar uma fase, só depois do "aprovado"
+### Fechar um assunto, só depois do "aprovado"
 
 ```
 git switch main
 git pull --ff-only
-git merge --no-ff fase-1-esqueleto -m "novo: conclui a fase 1, esqueleto"
+git merge --no-ff <assunto> -m "novo: libera os amigos com código secreto"
 npm test                   # falhou? não envie; avise
-git tag v0.1.0             # versão e novidades já entraram no ramo; ver docs/receitas/versao.md
-git push origin main fase-1-esqueleto v0.1.0   # aprovar a fase já autoriza este envio
+git tag v0.10.0            # versão e novidades já entraram no ramo; ver docs/receitas/versao.md
+git push origin main v0.10.0
+git branch -d <assunto>    # o `-d` só apaga o que já está na main
 ```
-
-O ramo da fase fica como história e não recebe mais trabalho.
 
 ### Conserto urgente em algo que já está na `main`
 
-Crie `corrige-<assunto>` a partir da `main`, conserte, peça aprovação e junte. A correção muda a versão, de `0.1.0` para `0.1.1`. Depois leve a `main` para o ramo da fase atual com `git merge main -m "config: traz a correção para a fase"`. A mensagem automática do Git, em inglês, é recusada.
+Crie `corrige-<assunto>` a partir da `main`, conserte, peça aprovação e junte. A correção muda a versão, de `0.1.0` para `0.1.1`. Há outro ramo em andamento? Leve a `main` para ele com `git merge main -m "config: traz a correção para o ramo"`. A mensagem automática do Git, em inglês, é recusada.
 
 ### Nunca sem a pessoa pedir
 
@@ -110,10 +95,6 @@ Crie `corrige-<assunto>` a partir da `main`, conserte, peça aprovação e junte
 - Resolver conflito no palpite. Mostre os dois lados em palavras simples e pergunte.
 
 Não usamos pull request: é uma pessoa só decidindo. Se outro amigo for programar, isso muda.
-
-## O repositório da turma
-
-Segue as mesmas regras de mensagem, só com a `main`, sem ramos nem versão. Mexeu em `turma/`? O commit é feito lá dentro, à parte.
 
 ## Exemplos
 

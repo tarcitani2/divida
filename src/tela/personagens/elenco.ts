@@ -16,17 +16,24 @@ interface Origem {
 const generica: Origem = { folha: genericos as unknown as Folha, url: imagemGenerica }
 let amigos: Origem | null = null
 let personagens: Personagem[] = []
+let genericosTodos: Personagem[] = []
 
 /** O servidor contou quem pode jogar. Os amigos chegam junto, com a folha deles. */
 export function usaElenco(e: Elenco) {
   personagens = e.personagens
+  genericosTodos = e.genericos
   amigos = e.turma && { folha: e.turma.folha, url: `data:image/webp;base64,${e.turma.imagem}` }
 }
 export const elenco = () => personagens
-export const nomeDe = (id: string) => personagens.find((p) => p.id === id)?.nome ?? id
-export const corDe = (id: string) => personagens.find((p) => p.id === id)?.cor ?? '#7d8492'
+/** Vazio enquanto ninguém fez o código secreto. */
+export const osAmigos = () => personagens.filter((p) => amigos?.folha.corpos[p.id]).map((p) => p.id)
+/** Partida salva antes do código pode ter um genérico que saiu da escolha: ele continua com nome e cor. */
+const todos = () => [...personagens, ...genericosTodos]
+export const nomeDe = (id: string) => todos().find((p) => p.id === id)?.nome ?? id
+export const corDe = (id: string) => todos().find((p) => p.id === id)?.cor ?? '#7d8492'
+export const ordemDe = (id: string) => Math.max(0, todos().findIndex((p) => p.id === id))
 
-// partida salva pode citar um amigo sem o pacote estar aberto: entra um genérico no lugar
+// partida salva pode citar um amigo num PC sem o código: entra um genérico no lugar
 const RESERVA = 'cinza'
 const origemDe = (id: string): [origem: Origem, id: string] =>
   amigos?.folha.corpos[id] ? [amigos, id] : generica.folha.corpos[id] ? [generica, id] : [generica, RESERVA]

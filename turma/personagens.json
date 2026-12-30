@@ -1,0 +1,11 @@
+[
+  {"id": "gustavo", "nome": "Gustavo", "cor": "#6f86b8"},
+  {"id": "juninho", "nome": "Juninho", "cor": "#de3444"},
+  {"id": "lucas", "nome": "Lucas", "cor": "#5f8a78"},
+  {"id": "vitor", "nome": "Vitor", "cor": "#e09a2c"},
+  {"id": "matheus", "nome": "Matheus", "cor": "#2f8a78"},
+  {"id": "suzu", "nome": "Suzu", "cor": "#d79a5a"},
+  {"id": "baiano", "nome": "Baiano", "cor": "#efe0d2"},
+  {"id": "stone", "nome": "Stone", "cor": "#a184c4"},
+  {"id": "chines", "nome": "Chinês", "cor": "#4a62c0"}
+]

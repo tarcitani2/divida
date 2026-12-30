@@ -60,6 +60,7 @@
   {"id": "menu-passa", "canal": "efeitos", "desc": "Papel raspando", "etiquetas": ["menu", "foco"], "variacoes": 1, "max": 2, "estado": "rascunho"},
   {"id": "menu-escolhe", "canal": "efeitos", "desc": "Carimbo leve", "etiquetas": ["menu", "confirma"], "variacoes": 1, "max": 2, "estado": "rascunho"},
   {"id": "menu-volta", "canal": "efeitos", "desc": "Folha voltando", "etiquetas": ["menu", "volta"], "variacoes": 1, "max": 2, "estado": "rascunho"},
+  {"id": "codigo-nota", "canal": "efeitos", "desc": "Nota que sobe a cada acerto do código secreto", "etiquetas": ["menu", "codigo", "segredo", "luz"], "variacoes": 1, "max": 2, "estado": "rascunho"},
   {"id": "menu-erro", "canal": "efeitos", "desc": "Buzina de bicicleta murcha", "etiquetas": ["menu", "erro"], "variacoes": 1, "max": 2, "estado": "rascunho"},
   {"id": "plateia-riso", "canal": "vozes", "desc": "Risada geral", "etiquetas": ["plateia", "riso"], "variacoes": 3, "max": 2, "estado": "rascunho"},
   {"id": "plateia-ooh", "canal": "vozes", "desc": "Suspiro coletivo", "etiquetas": ["plateia", "ooh"], "variacoes": 3, "max": 2, "estado": "rascunho"},

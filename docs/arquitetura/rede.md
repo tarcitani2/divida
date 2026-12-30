@@ -58,5 +58,5 @@ A janela do app usa uma porta só deste PC (45869): quem entra por ela é o **do
 - Sala com senha curta. Cinco erros seguidos bloqueiam a origem por um minuto.
 - Nome de jogador é texto, nunca HTML.
 - O servidor só entrega arquivos da pasta publicada.
-- A arte da turma só é entregue depois da senha: o link pode vazar, e são os rostos dos amigos.
+- O elenco só é entregue a quem já entrou na sala. Os amigos aparecem para todos se o dono fez o código secreto.
 - Registro sem senha, chave ou endereço das pessoas.

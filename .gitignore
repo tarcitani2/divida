@@ -5,8 +5,4 @@ partidas/
 .env
 instalador/
 portatil/
-*.pacote
 chaves/
-
-# rosto, nome, voz e histórias dos amigos: repositório privado à parte
-turma/

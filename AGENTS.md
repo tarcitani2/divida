@@ -24,13 +24,13 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | Som, música, voz | `docs/som/direcao.md` e o documento que ele indicar |
 | Peça de arte: achar ou criar | `docs/visual/biblioteca.md`, `docs/receitas/novo-asset.md` |
 | Pedir arte ao Gemini ou ChatGPT | `docs/visual/prompts.md` |
-| Personagem da turma | `turma/personagens.md` |
+| Personagem da turma | `turma/personagens.md`, `docs/receitas/novo-personagem.md` |
 | Personalidade e falas | `docs/game-design/personalidades.md` |
 | Mapa, zona, caminho | `docs/visual/mapa.md` |
 | Tela de menu | `docs/telas/menus.md`, `docs/receitas/nova-tela.md` |
 | HUD da partida | `docs/telas/hud.md` |
 | Loading | `docs/telas/loading.md` |
-| Título, voo sobre a ilha | `docs/telas/titulo.md` |
+| Título, voo sobre a ilha, código secreto | `docs/telas/titulo.md` |
 | Abertura do jogo | `docs/telas/abertura.md` |
 | Pódio, final da partida | `docs/telas/final.md` |
 | Servidor, sala, conexão | `docs/arquitetura/rede.md` |
@@ -46,7 +46,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 - **Modular.** Uma coisa por arquivo: uma tela, uma situação, um loading, uma pose. Listas ficam num `index.ts` por pasta. Mudar um item nunca exige abrir outro.
 - O servidor decide tudo. A tela mostra e envia intenção.
 - `src/regras` não conhece rede, tela, relógio nem sorteio próprio: tempo e semente chegam como parâmetro.
-- **Este repositório é público.** Rosto, nome, voz e história dos amigos ficam só em `turma/`, que é outro repositório, privado. Não copie nada de lá para cá.
+- **Este repositório é um só e é público**, com os amigos em `turma/`. Rosto, nome, voz, personalidade ou piada interna só entram com o ok de quem é, anotado em `turma/consentimento.md`. Chave e senha não entram nunca.
 - Dinheiro é número inteiro de reais, sem centavos.
 - Plateia e deformação mudam o show, **nunca** o resultado. Só minigame é exceção.
 - **Procure antes de criar** arte, movimento ou som: `node ferramentas/arte/procura.mjs <palavras>` (com `--som` para áudio).
@@ -71,7 +71,6 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | `npm run celular` | Monta o jogo numa moldura de celular e abre no navegador |
 | `npm run portatil` | Junta o repositório inteiro num zip que roda sem instalar, em `portatil/` |
 | `npm run pinta` | Repinta a ilha em `arte/folhas/`, depois de mudar o mapa ou uma peça de mapa |
-| `npm run empacota` | Cifra `turma/` em `turma.pacote`; pede a senha da turma |
 | `npm run simula` | Mil partidas por tamanho de mesa: duração e equilíbrio |
 | `npm run instalador` | Gera o instalador em `instalador/`, sem publicar |
 | `npm run publica` | Cria o **rascunho** da publicação; só com o ok da pessoa |

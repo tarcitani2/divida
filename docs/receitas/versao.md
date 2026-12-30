@@ -8,7 +8,7 @@
 | Correção, ajuste, desempenho, polimento | O último número | `0.1.3` → `0.1.4` |
 | Só documentação, teste ou organização interna | Nada | |
 
-- As fases seguem o número: fase 1 é `0.1.0`, fase 2 é `0.2.0`, até `0.9.0`.
+- As fases 1 a 9 foram de `0.1.0` a `0.9.0`. Dali em diante, cada novidade grande soma um: `0.10.0`.
 - **`1.0.0`** é o lançamento para a turma, e quem decide é a pessoa. Depois dele, a conta é a mesma: `1.1.0`, `1.1.1`.
 - Vários consertos aprovados juntos são uma versão só.
 - Depois do nove vem o dez: `0.1.9` → `0.1.10`.
@@ -22,7 +22,7 @@ No ramo, antes de juntar na `main`:
 2. Escreva em `NOVIDADES.md`.
 3. Commit: `config: prepara a versão 0.1.1`.
 4. Depois do merge, com testes passando, etiqueta `v0.1.1` na `main`.
-5. Publicar para os amigos: `docs/arquitetura/app.md`. As novidades aparecem na janela de atualização, então **o repositório é público: sem nome de amigo**.
+5. Publicar para os amigos: `docs/arquitetura/app.md`. As novidades aparecem na janela de atualização e no GitHub: **sem nome de amigo**.
 
 ## Como escrever as novidades
 

@@ -2,7 +2,6 @@ import { el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
 import { janelaDeAtualizacao } from '../pecas/atualizacao.ts'
 import { botao, titulo } from '../pecas/botao.ts'
-import { janelaDaTurma } from '../pecas/turma.ts'
 
 export const tela: Tela = {
   id: 'principal',
@@ -26,7 +25,6 @@ export const tela: Tela = {
         ctx.pede({ tipo: 'nova' })
         ctx.navega('escolha')
       }),
-      ...(ctx.turma === 'trancada' ? [botao('Destrancar a turma', () => janelaDaTurma(ctx))] : []),
       botao('Configurações', () => ctx.navega('configuracoes')),
     ]
     itens[0]!.autofocus = true

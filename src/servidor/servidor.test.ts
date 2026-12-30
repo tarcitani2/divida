@@ -1,26 +1,26 @@
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { WebSocket } from 'ws'
 import type { Pedido } from '../contratos/mensagens.ts'
-import { fechaPacote } from './pacote.ts'
 import { ligaServidor } from './servidor.ts'
 
 const raiz = mkdtempSync(join(tmpdir(), 'divida-servidor-'))
 let s: Awaited<ReturnType<typeof ligaServidor>>
-const SENHA_DA_TURMA = 'cinco palavras soltas de teste'
+const liga = () => ligaServidor({ raiz, dados: raiz, portas: { particular: 0, aberta: 0 } })
 beforeAll(async () => {
-  const folha = { frames: {}, meta: { image: '', scale: '1', size: { w: 1, h: 1 } }, corpos: {} }
-  writeFileSync(join(raiz, 'turma.pacote'), await fechaPacote({ personagens: [{ id: 'fulano', nome: 'Fulano', cor: '#112233' }], folha, imagem: 'AAAA', situacoes: [] }, SENHA_DA_TURMA))
-  cpSync(join(import.meta.dirname, '../../conteudo'), join(raiz, 'conteudo'), { recursive: true })
+  for (const pasta of ['conteudo', 'turma/pacote', 'turma/personagens.json']) cpSync(join(import.meta.dirname, '../..', pasta), join(raiz, pasta), { recursive: true })
   mkdirSync(join(raiz, 'dist/tela'), { recursive: true })
   writeFileSync(join(raiz, 'dist/tela/index.html'), 'jogo')
   writeFileSync(join(raiz, 'package.json'), '{"version":"9.9.9"}')
-  s = await ligaServidor({ raiz, dados: raiz, portas: { particular: 0, aberta: 0 } })
+  s = await liga()
 })
-afterAll(() => s.desliga())
+afterAll(() => {
+  s.desliga()
+  rmSync(raiz, { recursive: true, force: true })
+})
 
 // fetch arruma o caminho e o Host; aqui eles precisam chegar crus
 const pega = (port: number, path: string, headers = {}) =>
@@ -100,23 +100,36 @@ describe('sala aberta', () => {
     expect(s.portaAberta()).toBe(porta)
     c.ws.close()
   })
-  test('nome e rosto dos amigos só vão para quem já entrou', async () => {
+  test('os amigos só aparecem depois do código, e só para quem já entrou', async () => {
     const c = await conecta(porta)
-    const bemVindo = await c.espera(() => true)
-    expect(JSON.stringify(bemVindo)).not.toMatch(/Fulano|personagens/)
-    dono.pede({ tipo: 'destrancar', senha: 'senha errada de teste' })
-    expect((await dono.espera(recusa)).motivo).toContain('não abre')
-    dono.pede({ tipo: 'destrancar', senha: SENHA_DA_TURMA })
-    const elenco = await dono.espera((m) => m.tipo === 'elenco' && m.turma)
-    expect(elenco.personagens).toHaveLength(12)
-    expect(elenco.personagens[0]).toMatchObject({ id: 'fulano', nome: 'Fulano' })
-    c.pede(ola('ana', 'errada'))
-    await c.espera(recusa)
+    expect(JSON.stringify(await c.espera(() => true))).not.toMatch(/Juninho|personagens/)
     c.pede(ola('ana', 'queijo'))
-    expect((await c.espera((m) => m.tipo === 'elenco')).turma.imagem).toBe('AAAA')
-    c.pede({ tipo: 'pegar', personagem: 'fulano' })
-    await c.espera((m) => sala(m) && m.pessoas.some((p: any) => p.pegou.includes('fulano')))
+    const antes = await c.espera((m) => m.tipo === 'elenco')
+    expect(antes.turma).toBeNull()
+    expect(JSON.stringify(antes)).not.toContain('Juninho')
+    c.pede({ tipo: 'liberar' })
+    expect((await c.espera(recusa)).motivo).toContain('dono da sala')
+    dono.pede({ tipo: 'liberar' })
+    for (const quem of [dono, c]) {
+      const elenco = await quem.espera((m) => m.tipo === 'elenco' && m.turma)
+      expect(elenco.personagens).toHaveLength(12)
+      expect(elenco.personagens[1]).toMatchObject({ id: 'juninho', nome: 'Juninho' })
+    }
+    c.pede({ tipo: 'pegar', personagem: 'juninho' })
+    await c.espera((m) => sala(m) && m.pessoas.some((p: any) => p.pegou.includes('juninho')))
+    // repetir o código não desfaz a escolha de ninguém
+    dono.pede({ tipo: 'liberar' })
+    dono.pede({ tipo: 'olhar', personagem: 'suzu' })
+    expect((await dono.espera((m) => sala(m) && m.pessoas.some((p: any) => p.olhando === 'suzu'))).pessoas.some((p: any) => p.pegou.includes('juninho'))).toBe(true)
     c.ws.close()
+  })
+  test('o PC lembra: ligado de novo, o jogo já abre com os amigos', async () => {
+    const outro = await liga()
+    const c = await conecta(outro.porta)
+    c.pede(ola('dono'))
+    expect((await c.espera((m) => m.tipo === 'elenco')).personagens[0].id).toBe('gustavo')
+    c.ws.close()
+    outro.desliga()
   })
   test('cinco senhas erradas bloqueiam a origem, até com a senha certa; outra origem entra', async () => {
     const pelo = (ip: string) => ({ headers: { 'cf-connecting-ip': ip } })

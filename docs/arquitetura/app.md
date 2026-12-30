@@ -19,20 +19,15 @@ O identificador **não muda nunca mais**: é por ele que o Windows sabe que a ve
 - A janela só carrega o que o servidor do próprio app entrega, em `127.0.0.1` e numa porta livre. O servidor recusa página de outro site. Link de fora abre no navegador da pessoa.
 - `npm run dev` abre no navegador, sem o app: é o caminho rápido para construir e testar.
 
-## Dois repositórios
+## Um repositório só
 
-| Repositório | Visível | Tem |
-|---|---|---|
-| Principal | **Público** | Código, documentos, arte sem rostos, instaladores |
-| Turma | **Privado** | A pasta `turma/`: rostos, nomes, vozes, falas, piadas internas, protótipos |
+Tudo fica em `divida`, **público**: código, documentos, arte, instaladores e a pasta `turma/`, com os amigos. Precisa ser público porque o app busca atualização sem senha; um privado exigiria uma chave do GitHub dentro do app, e qualquer um a extrairia.
 
-O principal precisa ser público porque o app busca atualização sem senha. Um repositório privado exigiria colocar uma chave do GitHub dentro do app, e qualquer um a extrairia.
+**O que entra em `turma/` fica à vista de qualquer pessoa, e o que foi copiado não volta.** O código secreto da tela inicial é brincadeira, não proteção. Por isso, só com o ok de quem é: `turma/consentimento.md`.
 
-**Pacote da turma.** O instalador é público, então o que é dos amigos vai dentro dele **cifrado**: `turma.pacote`, com AES-256-GCM e chave tirada da *senha da turma* por scrypt. O app pede a senha uma vez e guarda com `safeStorage`. Use uma frase de cinco palavras ou mais: quem baixar o arquivo pode tentar adivinhar com calma.
-Sem o pacote ou sem a senha, o jogo funciona com 12 bonecos genéricos. Com ele, entram os amigos, e genéricos completam até 12.
+O jogo lê `turma/personagens.json`, `turma/pacote/` e, se existir, `turma/situacoes/`. O resto da pasta (recortes, protótipos, ferramentas) não vai no instalador. Mudou um amigo? `python turma/ferramentas/monta-pacote.py` refaz a folha.
 
-Para montar: `python turma/ferramentas/monta-pacote.py` faz a folha, e `npm run empacota` pede a senha e grava `turma.pacote`, fora do Git. O próximo `npm run instalador` leva o arquivo. Mudou a turma ou a senha? Monte de novo.
-Nome e rosto só viajam pela conexão de quem já entrou na sala com a senha; não existe endereço público para eles.
+Antes do código, o elenco são os 12 genéricos. Depois, os amigos vêm na frente e três genéricos completam os 12. Quem guarda isso é o servidor de cada PC, no arquivo `amigos-liberados`, ao lado das partidas. Na sala online, vale o PC do dono. Código: `src/servidor/amigos.ts`; a tela está em `docs/telas/titulo.md`.
 
 ## Atualização
 
@@ -51,7 +46,7 @@ O Windows avisa "aplicativo desconhecido" na primeira instalação, porque certi
 
 `npm run portatil` junta o repositório inteiro num zip em `portatil/`: código com o histórico, dependências, Node e jogo montado. Roda extraído em qualquer pasta, **sem instalar e sem administrador**.
 
-- Sai de um clone: só entra o que está em commit. Partida salva e `turma/` ficam de fora; `turma.pacote`, cifrado, vai se existir.
+- Sai de um clone: só entra o que está em commit. Partida salva fica de fora.
 - Os atalhos `.cmd` abrem o jogo, o modo teste, o celular e uma janela com Node e npm.
 - Os dados ficam em `dados/`, ao lado, por `DIVIDA_DADOS`. Não se atualiza sozinha.
 - PC da empresa pode proibir programa desconhecido, e o firewall pode barrar a sala na rede de casa. Contra isso não há o que fazer daqui.

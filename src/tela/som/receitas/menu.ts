@@ -16,6 +16,12 @@ export const menu: Record<string, Receita> = {
     chiado(f, 0, 2400, 500, 0.9, 0.16, 0.28)
     nota(f, 0.12, 587, 440, 0.24, 0.16, 'triangle')
   },
+  // cada passo certo do código secreto, um degrau acima
+  'codigo-nota': (f) => {
+    const altura = 440 * 2 ** (Math.round(f.peso * 10) / 6)
+    toc(f, 0, 900, 0.4)
+    nota({ ...f, tom: 1 }, 0.01, altura, altura, 0.3, 0.22, 'triangle')
+  },
   // buzina de bicicleta murcha
   'menu-erro': (f) => {
     nota(f, 0, 330, 300, 0.12, 0.16, 'sawtooth', 0.01)

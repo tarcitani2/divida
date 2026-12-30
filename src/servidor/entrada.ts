@@ -32,7 +32,7 @@ interface Porta {
   /** nomes e rostos: só para quem já entrou */
   elenco(): Aviso
   /** pedidos que mexem na rede, não na sala. Devolve o motivo se recusar. */
-  daRede(p: Pedido, recusa: (motivo: string) => void): string | void | false
+  daRede(p: Pedido): string | void | false
 }
 
 /** Recebe conexões numa das portas e entrega à sala quem se apresentou direito. */
@@ -94,7 +94,7 @@ export function recebeConexoes(http: Server, porta: Porta) {
       }
       if (!lugar) return
       const recusa = (motivo: string) => tela.avisa({ tipo: 'recusa', motivo })
-      const daRede = porta.dono && porta.daRede(pedido, recusa)
+      const daRede = porta.dono && porta.daRede(pedido)
       if (daRede) recusa(daRede)
       else if (daRede === false) lugar.recebe(pedido)
     })
