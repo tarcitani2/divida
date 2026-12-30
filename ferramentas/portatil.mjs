@@ -59,6 +59,8 @@ O Windows pode avisar que o aplicativo é desconhecido: "Mais informações" e "
 Esta versão não se atualiza sozinha. Usar o Git exige ter o Git no PC.
 `.replaceAll('\n', '\r\n'),
 )
-// o tar do Windows faz zip de verdade
-execFileSync(join(process.env.SystemRoot, 'System32/tar.exe'), ['-a', '-cf', ZIP, '-C', join(RAIZ, 'portatil'), NOME])
+// o 7-Zip vem com o electron-builder e usa todos os núcleos; o tar do Windows faz o mesmo zip, bem mais devagar
+const sete = join(RAIZ, 'node_modules/electron-winstaller/vendor/7z.exe')
+if (existsSync(sete)) execFileSync(sete, ['a', '-tzip', '-mx=5', '-mmt=on', '-bso0', '-bsp0', ZIP, NOME], { cwd: join(RAIZ, 'portatil') })
+else execFileSync(join(process.env.SystemRoot, 'System32/tar.exe'), ['-a', '-cf', ZIP, '-C', join(RAIZ, 'portatil'), NOME])
 console.log(`Pronto: ${ZIP}, ${(statSync(ZIP).size / 1e6).toFixed(0)} MB.`)
