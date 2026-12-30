@@ -4,6 +4,7 @@ export type BemVindo = Extract<Aviso, { tipo: 'bem-vindo' }>
 type Elenco = Extract<Aviso, { tipo: 'elenco' }>
 export type Plateia = Extract<Aviso, { tipo: 'plateia' }>
 export type Minigame = Extract<Aviso, { tipo: 'minigame' }>
+type Repertorio = Extract<Aviso, { tipo: 'repertorio' }>
 export type Sala = Extract<Aviso, { tipo: 'sala' }>
 
 interface Ouvinte {
@@ -13,6 +14,7 @@ interface Ouvinte {
   aoGritar(p: Plateia): void
   aoEmbalar(v: number): void
   aoBrincar(m: Minigame): void
+  aoListar(r: Repertorio): void
   aoRecado(texto: string): void
   /** acabou de vez: não adianta tentar de novo */
   aoEncerrar(motivo: string): void
@@ -50,6 +52,7 @@ export function conecta(url: string, ouvinte: Ouvinte) {
       else if (a.tipo === 'minigame') ouvinte.aoBrincar(a)
       else if (a.tipo === 'embalo') ouvinte.aoEmbalar(a.v)
       else if (a.tipo === 'elenco') ouvinte.aoEscalar(a)
+      else if (a.tipo === 'repertorio') ouvinte.aoListar(a)
       else {
         abriu = true
         ouvinte.aoEntrar(a)

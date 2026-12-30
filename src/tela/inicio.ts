@@ -1,4 +1,5 @@
 import './nucleo/validacao.ts'
+import { Ensaio } from '../contratos/ensaio.ts'
 import { criaLoading } from './loading/index.ts'
 import { criaAbertura } from './loading/interruptor.ts'
 import { abreVoo, type Enquadramento } from './mapa/voo.ts'
@@ -26,6 +27,10 @@ const VISTAS: Record<string, Enquadramento> = {
 const VISTA_COMUM: Enquadramento = { longe: 1450, alto: 460, desvio: 0.42 }
 
 const pega = <E extends HTMLElement>(seletor: string) => document.querySelector<E>(seletor)!
+/** Atalhos no endereço: `#direto` pula a abertura; `#teste` abre o modo teste. Ver docs/arquitetura/testes.md */
+const atalho = new URLSearchParams(location.hash.slice(1))
+const testando = atalho.has('teste')
+
 const raiz = pega('#jogo')
 const recado = pega('#recado')
 const fundo = pega('#voo')
@@ -58,7 +63,7 @@ const loading = criaLoading(telaPreta, () => {
 const faixaDe = (id: string) => ({ partida: 'mapa', final: 'final-suspense' })[id] ?? 'tema-titulo'
 const comMusica = {
   async espera(semente?: number) {
-    await loading.espera(semente)
+    if (!testando) await loading.espera(semente)
     som.musica(faixaDe(raiz.dataset.tela!))
   },
 }
@@ -78,6 +83,7 @@ const semente = () => (ctx.sala?.aberta ? [...(ctx.sala.partida?.jogadores.map((
 const ctx: Contexto = Object.assign({} as Contexto, {
   pede: (p) => conexao!.pede(p),
   navega: (id) => void navegador.vai(id, ctx, semente()),
+  repertorio: [],
   recado: (texto) => (recado.textContent = texto),
   nome: nomeDe,
   cor: corDe,
@@ -89,6 +95,7 @@ const ctx: Contexto = Object.assign({} as Contexto, {
   },
   sai() {
     if (!ctx.jogo.dono) return volta('')
+    if (ctx.sala.ensaio) return ctx.pede({ tipo: 'ensaiar', ensaio: null })
     if (ctx.sala.aberta) {
       if (!confirm('Isso fecha a sala para todos. A partida fica salva. Fechar?')) return
       ctx.pede({ tipo: 'fechar' })
@@ -100,8 +107,22 @@ const ctx: Contexto = Object.assign({} as Contexto, {
     await loading.abertura()
     som.musica(faixaDe(raiz.dataset.tela!))
   },
+  async loading() {
+    await loading.espera()
+    som.musica(faixaDe(raiz.dataset.tela!))
+  },
   formata,
 } satisfies Partial<Contexto>)
+
+/** Abre a partida de teste e, se o endereço pediu uma cena, já manda acontecer. */
+async function estreiaTeste() {
+  await navegador.vai('partida', ctx)
+  if (!atalho.has('tipo')) return
+  const pedido = Ensaio.safeParse(Object.fromEntries(atalho))
+  for (const nome of [...atalho.keys()]) atalho.delete(nome) // vale uma vez: recomeçar pelo painel não repete
+  if (!pedido.success) ctx.recado('Não entendi o teste que está no endereço.')
+  else if (pedido.data.tipo !== 'comecar') ctx.pede({ tipo: 'ensaiar', ensaio: pedido.data })
+}
 
 /** Sai da sala dos outros: no app, volta para a deste PC; no navegador, não há outra. */
 function volta(motivo: string) {
@@ -135,17 +156,21 @@ function liga(url: string, primeiraTela = 'titulo') {
       ctx.navega('principal')
     },
     aoMudar(sala) {
-      const antes = ctx.sala?.momento
+      const antes = ctx.sala
       ctx.sala = sala
       const primeira = !dentro
       dentro = true
-      if (primeira) ctx.navega(ctx.jogo.dono ? primeiraTela : sala.momento)
-      else if (sala.momento !== antes && DA_SALA.includes(raiz.dataset.tela!)) ctx.navega(sala.momento)
+      if (primeira && testando && ctx.jogo.dono) ctx.pede({ tipo: 'ensaiar', ensaio: Ensaio.parse({ tipo: 'comecar', quantos: atalho.get('quantos') ?? undefined }) })
+      else if (sala.ensaio && sala.acontecimentos.some((a) => a.tipo === 'ordem')) void estreiaTeste()
+      else if (antes?.ensaio && !sala.ensaio) ctx.navega('principal')
+      else if (primeira) ctx.navega(ctx.jogo.dono ? primeiraTela : sala.momento)
+      else if (sala.momento !== antes?.momento && DA_SALA.includes(raiz.dataset.tela!)) ctx.navega(sala.momento)
       else navegador.atualiza()
     },
     aoGritar: navegador.plateia,
     aoEmbalar: loading.embala,
     aoBrincar: navegador.brinca,
+    aoListar: ({ situacoes }) => (ctx.repertorio = situacoes),
     aoRecado: ctx.recado,
     aoEncerrar: volta,
   })
@@ -160,7 +185,6 @@ raiz.addEventListener('click', ({ target }) => {
 })
 formata()
 criaFocinho(raiz)
-// terminou em #direto? Pula a abertura, para testar mais rápido
-const direto = location.hash === '#direto'
+const direto = testando || atalho.has('direto')
 if (!direto) await criaAbertura(loading.abertura)
 liga(DAQUI, direto ? 'principal' : 'titulo')

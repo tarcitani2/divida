@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto'
 import type { IncomingMessage, Server } from 'node:http'
 import { WebSocketServer, type WebSocket } from 'ws'
 import { FECHOU, Pedido, type Aviso } from '../contratos/mensagens.ts'
-import type { criaSala, Tela } from './sala.ts'
+import type { Tela } from './pessoa.ts'
+import type { criaSala } from './sala.ts'
 import type { criaTentativas } from './tentativas.ts'
 
 const MAXIMO = 40

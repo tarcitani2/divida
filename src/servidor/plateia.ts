@@ -5,6 +5,8 @@ type Plateia = Extract<Aviso, { tipo: 'plateia' }>
 const POR_SEGUNDO = 12
 const RITMO = 100
 
+const ZERO: Plateia = { tipo: 'plateia', zoeira: 0, ajuda: 0, jogador: null, qual: null, final: null, pulou: false }
+
 /** Soma os toques de quem assiste e decide o final da cena. Não conhece dinheiro nem partida. */
 export function criaPlateia(avisa: (a: Plateia) => void) {
   let placar: Plateia
@@ -14,6 +16,7 @@ export function criaPlateia(avisa: (a: Plateia) => void) {
   let conta: NodeJS.Timeout | undefined
   let toques = new Map<string, number[]>()
 
+  const queremPular = new Set<string>()
   const encerra = (pulou: boolean) => {
     if (estado === 'parada') return
     estado = 'parada'
@@ -22,12 +25,18 @@ export function criaPlateia(avisa: (a: Plateia) => void) {
     avisa({ ...placar, jogador: null, qual: null, pulou, final: zoeira > ajuda ? 'zoado' : ajuda > zoeira ? 'ajudado' : 'neutro' })
   }
   return {
+    estreia: () => queremPular.clear(),
+    /** A cerimônia final só pula se todos os conectados quiserem. */
+    pulaFinal(pessoa: string, todos: string[]) {
+      queremPular.add(pessoa)
+      if (todos.every((id) => queremPular.has(id))) avisa({ ...ZERO, final: 'neutro', pulou: true })
+    },
     /** Antes da hora: alguém pulou, ou a partida andou. */
     encerra: () => encerra(true),
     /** A cena começa daqui a `atraso` milissegundos: é quando os toques passam a valer. */
     marca(atraso: number) {
       encerra(true)
-      placar = { tipo: 'plateia', zoeira: 0, ajuda: 0, jogador: null, qual: null, final: null, pulou: false }
+      placar = ZERO
       toques = new Map()
       conta = undefined
       estado = 'marcada'

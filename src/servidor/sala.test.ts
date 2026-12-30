@@ -278,3 +278,58 @@ describe('minigame', () => {
     expect(so.recebidos.flatMap((a: any) => a.acontecimentos ?? []).some((a: any) => a.motivo === 'minigame')).toBe(false)
   })
 })
+
+describe('modo teste', () => {
+  const comecar: Pedido = { tipo: 'ensaiar', ensaio: { tipo: 'comecar', quantos: 5 } }
+  const salva = () => {
+    const { m } = comeca()
+    return m.gravadas.at(-1)!
+  }
+  test('a tela do dono joga por todos, recebe a lista de situações, e nada é gravado', () => {
+    const m = abre(null, false)
+    const dono = m.entra('dono', true)
+    dono.pede(comecar)
+    expect(dono.sala()).toMatchObject({ ensaio: true, momento: 'partida' })
+    expect(dono.sala().meus).toHaveLength(5)
+    expect(dono.recebidos.find((x) => x.tipo === 'repertorio').situacoes).toHaveLength(conteudo.situacoes.length)
+    dono.pede({ tipo: 'ensaiar', ensaio: { tipo: 'situacao', id: 'boleto', versao: 0 } })
+    expect(dono.sala().acontecimentos[0].tipo).toBe('situacao')
+    expect(m.gravadas).toEqual([])
+  })
+  test('a partida salva volta inteira: ao sair, ao continuar, ao abrir a sala e quando a tela cai', () => {
+    const antes = salva()
+    const voltas: ((d: Gente, m: ReturnType<typeof abre>) => void)[] = [
+      (d) => d.pede({ tipo: 'ensaiar', ensaio: null }),
+      (d) => d.pede({ tipo: 'retomar' }),
+      (_, m) => m.sala.abre(ABERTA),
+      (d, m) => (d.sai(), m.entra('dono', true)),
+    ]
+    for (const volta of voltas) {
+      const m = abre(antes, false)
+      const dono = m.entra('dono', true)
+      const original = dono.sala().partida
+      dono.pede(comecar)
+      expect(dono.sala().partida).not.toEqual(original)
+      volta(dono, m)
+      const outra = m.entra('dono', true)
+      expect(outra.sala()).toMatchObject({ ensaio: false, partida: original })
+    }
+  })
+  test('o minigame pedido é o que abre, mesmo com a tela dividida', () => {
+    const dono = abre(null, false).entra('dono', true)
+    dono.pede(comecar)
+    dono.pede({ tipo: 'ensaiar', ensaio: { tipo: 'minigame', qual: 'racha' } })
+    expect(dono.ultimo()).toMatchObject({ tipo: 'minigame', qual: 'racha', fase: 'explica' })
+  })
+  test('não funciona com a sala aberta, nem para convidado, nem antes de começar', () => {
+    const m = abre()
+    const [dono, ana] = [m.entra('dono', true), m.entra('ana')]
+    dono.pede(comecar)
+    expect(dono.ultimo().motivo).toContain('sala fechada')
+    ana.pede(comecar)
+    expect(ana.ultimo().motivo).toContain('Só o dono')
+    const so = abre(null, false).entra('dono', true)
+    so.pede({ tipo: 'ensaiar', ensaio: { tipo: 'fim' } })
+    expect(so.ultimo().tipo).toBe('recusa')
+  })
+})

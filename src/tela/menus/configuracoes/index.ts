@@ -31,6 +31,7 @@ export const tela: Tela = {
         'div',
         { className: 'pe' },
         botao('Tela cheia', () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => ctx.recado('Aqui não dá para usar a tela cheia.'))),
+        ...(ctx.jogo.dono ? [botao('Modo teste', () => ctx.pede({ tipo: 'ensaiar', ensaio: { tipo: 'comecar', quantos: 4 } }))] : []),
         botao('Rever a abertura', () => void ctx.abertura()),
         volta(() => ctx.navega('principal'), 'Voltar', { autofocus: true }),
       ),

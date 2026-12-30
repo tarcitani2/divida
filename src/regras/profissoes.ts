@@ -14,10 +14,11 @@ export function ajusta(c: Conteudo, j: Jogador, motivo: Motivo, valor: number) {
   return vale ? Math.round(valor * v.fator) : valor
 }
 
-/** Sorteia uma profissão que ninguém tem. */
-export function daProfissao({ p, c, aconteceu }: Jogada) {
-  const livres = c.profissoes.filter((x) => !p.jogadores.some((j) => j.profissao === x.id))
-  const x = retira(p, livres)
+const sorteada = ({ p, c }: Jogada) => retira(p, c.profissoes.filter((x) => !p.jogadores.some((j) => j.profissao === x.id)))
+
+/** Dá uma profissão a quem está na vez: a pedida, ou uma que ninguém tem. */
+export function daProfissao(j: Jogada, x = sorteada(j)) {
+  const { p, aconteceu } = j
   jogadorDe(p, p.vez).profissao = x.id
   aconteceu.push({ tipo: 'profissao', jogador: p.vez, profissao: x.id, cena: x.cena })
 }

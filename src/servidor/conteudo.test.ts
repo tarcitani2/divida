@@ -1,6 +1,8 @@
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import { patrimonio } from '../regras/dinheiro.ts'
+import { ensaia } from '../regras/ensaio.ts'
+import { criaPartida } from '../regras/partida.ts'
 import { joga } from '../regras/simulacao.ts'
 import { leConteudo, preparaInternas } from './conteudo.ts'
 
@@ -46,4 +48,10 @@ test('com os valores de verdade: a dívida aparece, ninguém domina e quem está
   expect(devem).toBeLessThan(0.45)
   expect(viradas).toBeGreaterThan(0.1) // o justo seria 0,25
   for (const [id, { soma, vezes }] of oficio) expect(soma / vezes, id).toBeLessThan(1.5)
+})
+test('o modo teste encena toda situação, em todos os textos, e toda profissão', () => {
+  const nova = criaPartida(['azul', 'verde'], 1, c)
+  if (!nova.ok) throw new Error(nova.motivo)
+  for (const { id, versoes } of c.situacoes) for (const versao of versoes.keys()) expect(ensaia(nova.partida, { tipo: 'situacao', id, versao }, c).ok, id).toBe(true)
+  for (const { id } of c.profissoes) expect(ensaia(nova.partida, { tipo: 'profissao', id }, c).ok, id).toBe(true)
 })

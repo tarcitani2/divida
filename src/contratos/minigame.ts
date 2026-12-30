@@ -2,6 +2,8 @@ import { z } from 'zod'
 
 const Id = z.string().max(40)
 
+export const QualMinigame = z.enum(['batata', 'onibus', 'racha'])
+
 /** O que uma pessoa pode fazer num minigame: uma tecla que aperta e solta, ou uma escolha. */
 export const Gesto = z.enum(['aperta', 'solta', 'pagar', 'fugir'])
 export type Gesto = z.infer<typeof Gesto>

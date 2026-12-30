@@ -9,6 +9,22 @@ export interface Jogada {
   aconteceu: Acontecimento[]
 }
 
+/** Copia a partida: a recebida nunca muda. */
+export const rascunho = (partida: Partida, c: Conteudo, conectados: string[]): Jogada => ({
+  p: {
+    ...partida,
+    jogadores: partida.jogadores.map((x) => ({ ...x })),
+    chegadas: [...partida.chegadas],
+    votos: [...partida.votos],
+    baralho: [...partida.baralho],
+    versoes: { ...partida.versoes },
+    extrato: [...partida.extrato],
+  },
+  c,
+  conectados,
+  aconteceu: [],
+})
+
 export const jogadorDe = (p: Partida, id: string): Jogador => {
   const j = p.jogadores.find((x) => x.id === id)
   if (!j) throw new Error(`Jogador "${id}" não está na partida`)

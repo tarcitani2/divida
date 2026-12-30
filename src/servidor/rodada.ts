@@ -1,6 +1,6 @@
 import type { Aviso } from '../contratos/mensagens.ts'
-import type { Gesto } from '../contratos/minigame.ts'
-import { minigames, qualMinigame } from '../regras/minigames/index.ts'
+import type { Gesto, Vista } from '../contratos/minigame.ts'
+import { minigames } from '../regras/minigames/index.ts'
 import type { Valores } from '../regras/minigames/minigame.ts'
 
 type Minigame = Extract<Aviso, { tipo: 'minigame' }>
@@ -26,9 +26,8 @@ export function criaRodada(valores: Valores, avisa: (a: Minigame) => void, aoAca
     atual: () => atual && { ...atual, faltam: Math.max(0, larga - Date.now()) },
     gesto: (quem: string, g: Gesto) => gesto(quem, g),
     /** `quem` só é perguntado na largada: dá tempo de alguém voltar. */
-    comeca(numero: number, quem: () => string[], telaDividida: boolean, atraso: number) {
+    comeca(qual: Vista['qual'], quem: () => string[], atraso: number) {
       para()
-      const qual = qualMinigame(numero, telaDividida)
       const base = { tipo: 'minigame', qual, faltam: atraso, vista: null, premios: null } as const
       larga = Date.now() + atraso
       conta({ ...base, fase: 'explica' })

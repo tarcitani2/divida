@@ -3,7 +3,7 @@ import type { Contexto } from '../nucleo/tela.ts'
 import { nomeDaOpcao } from './hud/escolhas.ts'
 import { comSinal, reais } from '../nucleo/texto.ts'
 
-const TRECHOS: Record<string, string> = { inicio: 'Início', passarela: 'Passarela, vale em dobro', rua: 'Rua de baixo', final: 'Trecho final' }
+export const TRECHOS: Record<string, string> = { inicio: 'Início', passarela: 'Passarela, vale em dobro', rua: 'Rua de baixo', final: 'Trecho final' }
 
 const MOTIVOS: Record<Motivo, string> = {
   inicio: 'Dinheiro inicial',

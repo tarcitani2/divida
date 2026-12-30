@@ -2,7 +2,7 @@ import type { Conteudo, SituacaoPronta } from '../contratos/conteudo.ts'
 import type { Motivo, Partida, Visao } from '../contratos/partida.ts'
 import { faixa, movimenta } from './dinheiro.ts'
 import { jogadorDe, trechoDe, type Jogada } from './jogada.ts'
-import { dilemaDe, tira } from './baralho.ts'
+import { dilemaDe, tira, type DoTipo } from './baralho.ts'
 import { ajusta, daProfissao } from './profissoes.ts'
 import { sorteia, sorteiaInteiro } from './sorteio.ts'
 
@@ -65,29 +65,32 @@ export function resolveEscolha(j: Jogada, etapa: Extract<Partida['etapa'], { sit
   encena(j, etapa.tipo, s, texto.titulo, fala, valor)
 }
 
+type Carta<T extends 'sorte' | 'reviravolta'> = { s: DoTipo<T>; texto: DoTipo<T>['versoes'][number] }
+
 /** Tudo que mexe com dinheiro numa casa passa pelo palco. */
 function encena(j: Jogada, motivo: Motivo, { cena }: SituacaoPronta, titulo: string, fala: string, valor: number) {
   j.aconteceu.push({ tipo: 'situacao', jogador: j.p.vez, titulo, fala, valor, cena })
   movimenta(j, j.p.vez, motivo, valor)
 }
 
-function sorte(j: Jogada) {
+/** `carta` só vem do modo teste; sem ela, sai do baralho. */
+export function sorte(j: Jogada, carta: Carta<'sorte'> = tira(j, 'sorte')) {
   const { p, c } = j
-  const { s, texto } = tira(j, 'sorte')
+  const { s, texto } = carta
   encena(j, 'sorte', s, texto.titulo, texto.fala, ajusta(c, jogadorDe(p, p.vez), 'sorte', texto.dinheiro * fator(p, c)))
 }
 
-function reviravolta(j: Jogada) {
+export function reviravolta(j: Jogada, carta?: Carta<'reviravolta'>) {
   const { p, c } = j
   const r = c.economia.reviravolta
   const eu = jogadorDe(p, p.vez)
   const noFinal = !trechoDe(c, eu.posicao.trecho).segue.length
   const chance = (noFinal ? r.chanceBoaNoFinal : r.chanceBoa)[faixa(p, eu.id)]
-  const boa = sorteia(p) < chance
+  const boa = carta ? carta.s.lado === 'ganha' : sorteia(p) < chance
   const valor = boa
     ? sorteiaInteiro(p, r.ganhoDe, r.ganhoAte) * (noFinal ? r.ganhoNoFinal : 1)
     : -eu.dinheiro * (r.perdaDe + sorteia(p) * (r.perdaAte - r.perdaDe))
-  const { s, texto } = tira(j, 'reviravolta', boa ? 'ganha' : 'perde')
+  const { s, texto } = carta ?? tira(j, 'reviravolta', boa ? 'ganha' : 'perde')
   // `|| 0` tira o zero negativo de quem já não tinha nada
   encena(j, 'reviravolta', s, texto.titulo, texto.fala, ajusta(c, eu, 'reviravolta', Math.round(valor)) || 0)
 }

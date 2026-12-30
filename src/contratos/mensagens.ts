@@ -1,11 +1,12 @@
 import { z } from 'zod'
 import { Mapa, Personagem, Profissao } from './conteudo.ts'
-import { Gesto, Vista } from './minigame.ts'
+import { Ensaio, Repertorio } from './ensaio.ts'
+import { Gesto, QualMinigame, Vista } from './minigame.ts'
 import { Turma } from './turma.ts'
 import { Acao, Acontecimento, Visao } from './partida.ts'
 
 /** Aumente quando uma mensagem mudar de forma incompatível. */
-export const PROTOCOLO = 6
+export const PROTOCOLO = 7
 
 const Id = z.string().max(40)
 const Nome = z.string().trim().min(1).max(24)
@@ -33,6 +34,8 @@ export const Pedido = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('nova') }),
   z.object({ tipo: z.literal('retomar') }),
   z.object({ tipo: z.literal('comecar') }),
+  /** modo teste; nulo volta para a partida de verdade */
+  z.object({ tipo: z.literal('ensaiar'), ensaio: Ensaio.nullable() }),
   z.object({ tipo: z.literal('tirar'), pessoa: Id }),
   z.object({ tipo: z.literal('responder'), pessoa: Id, aceita: z.boolean() }),
 ])
@@ -78,6 +81,8 @@ export const Aviso = z.discriminatedUnion('tipo', [
     momento: z.enum(['escolha', 'partida']),
     eu: Id,
     aberta: Aberta.nullable(),
+    /** a partida é do modo teste: não fica salva */
+    ensaio: z.boolean(),
     pessoas: z.array(z.object({ id: Id, apelido: z.string(), dono: z.boolean(), pegou: z.array(Id), olhando: Id.nullable() })),
     /** quem esta tela pode jogar */
     meus: z.array(Id),
@@ -103,13 +108,14 @@ export const Aviso = z.discriminatedUnion('tipo', [
   }),
   z.object({
     tipo: z.literal('minigame'),
-    qual: z.enum(['batata', 'onibus', 'racha']),
+    qual: QualMinigame,
     fase: z.enum(['explica', 'joga', 'acabou']),
     /** milissegundos até a largada */
     faltam: z.number(),
     vista: Vista.nullable(),
     premios: z.record(Id, z.int()).nullable(),
   }),
+  z.object({ tipo: z.literal('repertorio'), situacoes: Repertorio }),
   /** embalo somado do loading, de 0 a 1 */
   z.object({ tipo: z.literal('embalo'), v: z.number() }),
   z.object({ tipo: z.literal('recusa'), motivo: z.string() }),

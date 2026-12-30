@@ -20,6 +20,7 @@ import { CHEGADA, lugarDa, zonaDe } from './mapa/ilha.ts'
 import { relata } from './mapa/relato.ts'
 import { criaTeclado } from './nucleo/teclado.ts'
 import './mapa/hud/hud.css'
+import { criaPainelDeTeste } from './ensaio.ts'
 import { abreMinigame } from './minigames/index.ts'
 import { abrePalco, type Ato } from './palco/palco.ts'
 import { criaTorcida } from './palco/torcida.ts'
@@ -56,13 +57,14 @@ export const tela: Tela = {
     const prazo = criaPrazo(ctx)
     const cartaz = criaCartaz(ctx)
     const pausa = criaPausa(ctx)
+    const teste = criaPainelDeTeste(ctx)
     const contaTurno = el('p', { className: 'rodada' })
     const avisos = el('div', { className: 'avisos' })
     const resultado = el('button', { className: 'placa', textContent: 'Ver resultado', hidden: true, onclick: () => ctx.navega('final') })
-    const hud = el('div', { className: 'hud' }, varal.raiz, contaTurno, pausa.botao, avisos, vez.raiz, escolhas.raiz, resultado, minimapa.raiz, roleta.raiz, prazo.raiz, cartaz.raiz)
+    const hud = el('div', { className: 'hud' }, varal.raiz, contaTurno, pausa.botao, teste.botao, avisos, vez.raiz, escolhas.raiz, resultado, minimapa.raiz, roleta.raiz, prazo.raiz, cartaz.raiz)
     frente.append(torcida.raiz)
-    raiz.append(fundo, hud, frente, pausa.janela)
-    const soltaTeclado = criaTeclado({ ' ': roleta.raiz, m: minimapa.raiz, escape: pausa.botao, ...torcida.teclas }, escolhas.raiz)
+    raiz.append(fundo, hud, frente, pausa.janela, teste.janela)
+    const soltaTeclado = criaTeclado({ ' ': roleta.raiz, m: minimapa.raiz, escape: pausa.botao, t: teste.botao, ...torcida.teclas }, escolhas.raiz)
 
     let app: Awaited<ReturnType<typeof abreQuadro>> | undefined
     let cena: Awaited<ReturnType<typeof abreCena>> | undefined
@@ -175,7 +177,8 @@ export const tela: Tela = {
       visto = partida
       if (!montada) return
       mostra(partida)
-      if (chegando) for (const a of acontecimentos) if (a.tipo === 'ordem') await cartaz.ordem(a.ordem)
+      // no modo teste, a ordem não interessa: vai direto ao que foi pedido
+      if (chegando && !ctx.sala.ensaio) for (const a of acontecimentos) if (a.tipo === 'ordem') await cartaz.ordem(a.ordem)
       if (partida.etapa === 'minigame') await brinca()
       else if (naFila === 1) libera(partida)
     }

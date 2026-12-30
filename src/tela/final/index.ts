@@ -23,7 +23,11 @@ export const tela: Tela = {
     const botoes = el(
       'div',
       { className: 'botoes' },
-      ...(ctx.jogo.dono ? [el('button', { textContent: 'Jogar de novo', onclick: () => (ctx.pede({ tipo: 'nova' }), ctx.navega('escolha')) })] : []),
+      ...(ctx.sala.ensaio
+        ? [el('button', { textContent: 'Testar mais', onclick: () => ctx.pede({ tipo: 'ensaiar', ensaio: { tipo: 'comecar', quantos: resultado.length } }) })]
+        : ctx.jogo.dono
+          ? [el('button', { textContent: 'Jogar de novo', onclick: () => (ctx.pede({ tipo: 'nova' }), ctx.navega('escolha')) })]
+          : []),
       el('button', { textContent: ctx.jogo.dono ? 'Voltar ao menu' : 'Sair da sala', onclick: () => ctx.sai() }),
     )
     const placar = el(

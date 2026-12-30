@@ -20,7 +20,7 @@ import { racha } from './racha.ts'
 import './minigames.css'
 
 // cada jogo só recebe a vista dele: quem garante é o `qual`
-const JOGOS = { batata, onibus, racha } as unknown as Record<Minigame['qual'], Jogo>
+export const JOGOS = { batata, onibus, racha } as unknown as Record<Minigame['qual'], Jogo>
 /** O palco encolhe e sobra embaixo o fosso, onde moram os botões. */
 const PALCO = 0.8
 const [FECHA, ABRE, SAI] = [0.7, 0.9, 0.35]
@@ -41,7 +41,8 @@ interface Opcoes {
 export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, aoCobrir }: Opcoes) {
   const jogo = JOGOS[rodada.qual]
   const jogadores = ctx.sala.partida!.jogadores.map((j) => j.id)
-  const meus = jogadores.filter((id) => ctx.sala.meus.includes(id)).slice(0, 4)
+  // escolha secreta é uma por tela; no modo teste, os outros da tela ficam sem escolher
+  const meus = jogadores.filter((id) => ctx.sala.meus.includes(id)).slice(0, jogo.botoes.length > 1 ? 1 : 4)
   const minima = jogo.largura(jogadores.length)
   const largura = Math.max(minima, ((app.screen.width / app.screen.height) * ALTURA_DA_CENA) / PALCO)
   const cena = new Container()

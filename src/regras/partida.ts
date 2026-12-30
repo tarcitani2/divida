@@ -2,14 +2,14 @@ import type { Conteudo } from '../contratos/conteudo.ts'
 import type { Acao, Acontecimento, Partida, Premiacao } from '../contratos/partida.ts'
 import { opcoes, resolveCasa, resolveEscolha } from './casas.ts'
 import { movimenta } from './dinheiro.ts'
-import { jogadorDe, trechoDe, type Jogada } from './jogada.ts'
+import { jogadorDe, rascunho, trechoDe, type Jogada } from './jogada.ts'
 import { salario } from './profissoes.ts'
 import { retira, sorteiaInteiro } from './sorteio.ts'
 
-type Resposta = { ok: true; partida: Partida; acontecimentos: Acontecimento[] } | { ok: false; motivo: string }
+export type Resposta = { ok: true; partida: Partida; acontecimentos: Acontecimento[] } | { ok: false; motivo: string }
 
-const recusa = (motivo: string): Resposta => ({ ok: false, motivo })
-const pronta = (j: Jogada): Resposta => ({ ok: true, partida: j.p, acontecimentos: j.aconteceu })
+export const recusa = (motivo: string): Resposta => ({ ok: false, motivo })
+export const pronta = (j: Jogada): Resposta => ({ ok: true, partida: j.p, acontecimentos: j.aconteceu })
 
 export function criaPartida(personagens: string[], semente: number, c: Conteudo): Resposta {
   if (personagens.length < 2 || personagens.length > 12) return recusa('A partida é de 2 a 12 jogadores.')
@@ -45,16 +45,8 @@ export function criaPartida(personagens: string[], semente: number, c: Conteudo)
 export function aplica(partida: Partida, acao: Acao | Premiacao, c: Conteudo, conectados: string[]): Resposta {
   const { etapa } = partida
   if (etapa.tipo === 'fim') return recusa('A partida já acabou.')
-  const p: Partida = {
-    ...partida,
-    jogadores: partida.jogadores.map((x) => ({ ...x })),
-    chegadas: [...partida.chegadas],
-    votos: [...partida.votos],
-    baralho: [...partida.baralho],
-    versoes: { ...partida.versoes },
-    extrato: [...partida.extrato],
-  }
-  const j: Jogada = { p, c, conectados, aconteceu: [] }
+  const j = rascunho(partida, c, conectados)
+  const { p } = j
 
   if (acao.tipo === 'votar') {
     if (p.chegadas.length < 3) return recusa('A votação só abre com três na chegada.')
@@ -76,8 +68,7 @@ export function aplica(partida: Partida, acao: Acao | Premiacao, c: Conteudo, co
     if (etapa.tipo !== 'girar') return recusa('Falta escolher antes de girar.')
     const { roleta } = c.economia
     const valor = roleta[sorteiaInteiro(p, 0, roleta.length - 1)]!
-    j.aconteceu.push({ tipo: 'girou', jogador: p.vez, valor })
-    anda(j, valor)
+    gira(j, valor)
     return pronta(j)
   }
 
@@ -93,6 +84,12 @@ export function aplica(partida: Partida, acao: Acao | Premiacao, c: Conteudo, co
     anda(j, etapa.passos)
   }
   return pronta(j)
+}
+
+/** A roleta parou em `valor`: o peão anda e a casa acontece. */
+export function gira(j: Jogada, valor: number) {
+  j.aconteceu.push({ tipo: 'girou', jogador: j.p.vez, valor })
+  anda(j, valor)
 }
 
 function anda(j: Jogada, passos: number) {
@@ -126,7 +123,7 @@ function chega(j: Jogada) {
   passaVez(j)
 }
 
-function passaVez({ p, conectados, aconteceu }: Jogada) {
+export function passaVez({ p, conectados, aconteceu }: Jogada) {
   const todosChegaram = p.chegadas.length === p.ordem.length
   const aprovada = p.votos.filter((id) => conectados.includes(id)).length > conectados.length / 2
   if (todosChegaram || aprovada) {

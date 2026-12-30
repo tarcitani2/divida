@@ -1,4 +1,5 @@
 import type { Pedido } from '../../contratos/mensagens.ts'
+import type { Repertorio } from '../../contratos/ensaio.ts'
 import type { BemVindo, Minigame, Plateia, Sala } from './conexao.ts'
 
 export interface Contexto {
@@ -19,6 +20,10 @@ export interface Contexto {
   sai(): void
   /** toca as vinhetas de novo */
   abertura(): Promise<void>
+  /** toca um loading qualquer */
+  loading(): Promise<void>
+  /** o que o modo teste sabe encenar */
+  repertorio: Repertorio
   /** reaplica letra e formato de tela */
   formata(): void
 }

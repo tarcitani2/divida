@@ -3,7 +3,7 @@ import { jogadorDe, type Jogada } from './jogada.ts'
 import { retira, sorteia, sorteiaInteiro } from './sorteio.ts'
 
 type Situacao = Conteudo['situacoes'][number]
-type DoTipo<T extends Situacao['tipo']> = Situacao & { tipo: T }
+export type DoTipo<T extends Situacao['tipo']> = Situacao & { tipo: T }
 
 /** Tira uma situação do tipo pedido. Nenhuma volta antes de a lista rodar, e ao voltar vem com outra variação. */
 export function tira<T extends Situacao['tipo']>({ p, c }: Jogada, tipo: T, lado?: 'ganha' | 'perde') {

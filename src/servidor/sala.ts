@@ -1,31 +1,22 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import type { Conteudo } from '../contratos/conteudo.ts'
-import type { Aberta, Aviso, FECHOU, Pedido } from '../contratos/mensagens.ts'
+import type { Ensaio } from '../contratos/ensaio.ts'
+import type { Aberta, Aviso, Pedido } from '../contratos/mensagens.ts'
 import type { Acontecimento } from '../contratos/partida.ts'
 import { TEMPOS } from '../contratos/tempos.ts'
+import { ensaia } from '../regras/ensaio.ts'
+import { qualMinigame } from '../regras/minigames/index.ts'
 import { acaoSegura, aplica, criaPartida } from '../regras/partida.ts'
 import { acontecimentosVisiveis, visaoDe } from '../regras/visao.ts'
 import { ateACena, duracao } from './duracao.ts'
 import { criaEmbalo } from './embalo.ts'
 import type { Guarda, Salvo } from './guarda.ts'
+import type { Pessoa, Tela } from './pessoa.ts'
 import { criaPlateia } from './plateia.ts'
+import { criaPrazo } from './prazo.ts'
 import { criaRodada } from './rodada.ts'
 
-export interface Tela {
-  avisa(a: Aviso): void
-  fecha(motivo: keyof typeof FECHOU): void
-}
-interface Pessoa {
-  id: string
-  chave: string
-  apelido: string
-  dono: boolean
-  tela: Tela
-  olhando: string | null
-}
-
 const POR_TELA = 4
-const PRAZO = 45_000
 
 /** A sala: quem está, quem é quem, e a partida. Não conhece rede nem senha. */
 export function criaSala(conteudo: Conteudo, guarda: Guarda) {
@@ -36,8 +27,8 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   let lugares: Salvo['lugares'] = guarda.salva?.lugares ?? {}
   let momento: 'escolha' | 'partida' = partida ? 'partida' : 'escolha'
   let aberta: Aberta | null = null
-  let relogio: NodeJS.Timeout | undefined
-  let vence: number | null = null
+  /** a partida de verdade, intacta, enquanto a do modo teste usa a sala */
+  let guardada: { partida: typeof partida; lugares: typeof lugares; momento: typeof momento } | null = null
   /** quem está no palco agora */
   let emCena: string | null = null
   const plateia = criaPlateia((a) => pessoas.forEach((p) => p.tela.avisa(a)))
@@ -52,6 +43,10 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     },
   )
 
+  const prazo = criaPrazo(() => {
+    const r = aplica(partida!, acaoSegura(partida!, conteudo), conteudo, conectados())
+    if (r.ok) muda({ ...r, acontecimentos: [{ tipo: 'ausente', jogador: partida!.vez }, ...r.acontecimentos] })
+  })
   const conectado = (jogador: string) => pessoas.has(lugares[jogador]?.chave ?? '')
   const mexe = (p: Pessoa, jogador: string) =>
     lugares[jogador]?.chave === p.chave || (p.dono && !aberta && !conectado(jogador))
@@ -64,11 +59,12 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       momento,
       eu: p.id,
       aberta,
+      ensaio: !!guardada,
       pessoas: [...pessoas.values()].map((x) => ({ id: x.id, apelido: x.apelido, dono: x.dono, pegou: pegou(x), olhando: x.olhando })),
       meus,
       lugares: (partida?.ordem ?? []).map((id) => ({ jogador: id, apelido: lugares[id]?.apelido ?? '', conectado: conectado(id) })),
       pedidos: p.dono ? [...pedidos].map(([x, jogador]) => ({ pessoa: x.id, apelido: x.apelido, jogador })) : [],
-      prazo: vence && vence - Date.now(),
+      prazo: prazo.falta(),
       partida: partida && visaoDe(partida, meus, conteudo),
       acontecimentos: partida ? acontecimentosVisiveis(aconteceu, partida, meus) : [],
     })
@@ -77,18 +73,10 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
 
   /** Quem some por 45 segundos não trava a mesa. Só com a sala aberta e alguém para ver. */
   const marcaPrazo = (aconteceu: Acontecimento[] = []) => {
-    clearTimeout(relogio)
-    vence = null
-    if (!aberta || momento !== 'partida' || !partida || ['fim', 'minigame'].includes(partida.etapa.tipo) || !pessoas.size) return
-    const espera = PRAZO + duracao(aconteceu)
-    vence = Date.now() + espera
-    relogio = setTimeout(() => {
-      const r = aplica(partida!, acaoSegura(partida!, conteudo), conteudo, conectados())
-      if (r.ok) muda({ ...r, acontecimentos: [{ tipo: 'ausente', jogador: partida!.vez }, ...r.acontecimentos] })
-    }, espera)
+    const ninguem = !aberta || momento !== 'partida' || !partida || ['fim', 'minigame'].includes(partida.etapa.tipo) || !pessoas.size
+    prazo.marca(ninguem ? null : duracao(aconteceu))
   }
   const conectados = () => (partida?.ordem ?? []).filter((id) => conectado(id) || !aberta)
-
   const muda = (r: Extract<ReturnType<typeof aplica>, { ok: true }>) => {
     const outraEtapa = r.partida.turno !== partida?.turno || r.partida.etapa !== partida.etapa
     partida = r.partida
@@ -103,7 +91,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     rodada.para()
     if (momento !== 'partida' || partida?.etapa.tipo !== 'minigame' || !pessoas.size) return
     const dividida = [...pessoas.values()].some((p) => partida!.ordem.filter((id) => mexe(p, id)).length > 1)
-    rodada.comeca(partida.etapa.numero, conectados, dividida, atraso + TEMPOS.explica)
+    rodada.comeca(partida.etapa.qual ?? qualMinigame(partida.etapa.numero, dividida), conectados, atraso + TEMPOS.explica)
   }
   const sobeAoPalco = (aconteceu: Acontecimento[]) => {
     plateia.encerra()
@@ -111,6 +99,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     if (emCena) plateia.marca(ateACena(aconteceu) + TEMPOS.fecha + TEMPOS.monta)
   }
   const grava = () => {
+    if (guardada) return
     try {
       guarda.grava({ partida: partida!, lugares })
     } catch (erro) {
@@ -118,12 +107,34 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       pessoas.forEach((p) => p.dono && p.tela.avisa({ tipo: 'recusa', motivo: 'Não deu para salvar no disco. O jogo segue, mas não feche o app.' }))
     }
   }
-  /** A cerimônia final só pula se todos os conectados quiserem. */
-  const queremPular = new Set<Pessoa>()
-  const pulaFinal = (p: Pessoa) => {
-    queremPular.add(p)
-    if ([...pessoas.values()].some((x) => !queremPular.has(x))) return
-    pessoas.forEach((x) => x.tela.avisa({ tipo: 'plateia', zoeira: 0, ajuda: 0, jogador: null, qual: null, final: 'neutro', pulou: true }))
+  /** Estreia uma partida nova, com cada personagem na mão de alguém. */
+  const estreia = (r: Extract<ReturnType<typeof criaPartida>, { ok: true }>, donos: [string, Pessoa][]) => {
+    lugares = Object.fromEntries(donos.map(([id, x]) => [id, { chave: x.chave, apelido: x.apelido }]))
+    pedidos.clear()
+    plateia.estreia()
+    momento = 'partida'
+    partida = null // zera a comparação de etapa: o prazo começa agora
+    muda(r)
+  }
+  const ensaiar = (p: Pessoa, e: Ensaio): string | void => {
+    if (aberta) return 'O modo teste só funciona com a sala fechada.'
+    if (e.tipo !== 'comecar') {
+      if (!guardada) return 'Comece o teste antes.'
+      const r = ensaia(partida!, e, conteudo)
+      return r.ok ? muda(r) : r.motivo
+    }
+    const r = criaPartida(conteudo.personagens.slice(0, e.quantos).map((x) => x.id), randomInt(2 ** 31), conteudo)
+    if (!r.ok) return r.motivo
+    guardada ??= { partida, lugares, momento }
+    p.tela.avisa({ tipo: 'repertorio', situacoes: conteudo.situacoes.map(({ id, tipo, versoes }) => ({ id, tipo, titulos: versoes.map((v) => v.titulo) })) })
+    estreia(r, r.partida.ordem.map((id) => [id, p]))
+  }
+  const paraEnsaio = () => {
+    if (!guardada) return
+    ;({ partida, lugares, momento } = guardada)
+    guardada = null
+    rodada.para()
+    sobeAoPalco([])
   }
   const solta = (p: Pessoa) => pegou(p).forEach((id) => escolhas.delete(id))
   const doId = (id: string) => [...pessoas.values()].find((p) => p.id === id)
@@ -133,7 +144,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     solta(p)
     pedidos.delete(p)
     pessoas.delete(p.chave)
-    if (!pessoas.size) marcaPrazo(), rodada.para()
+    if (!pessoas.size) marcaPrazo(), rodada.para(), paraEnsaio()
     contaTodas()
   }
 
@@ -141,8 +152,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
   const trata = (p: Pessoa, pedido: Pedido): string | void => {
     switch (pedido.tipo) {
       case 'olhar':
-        p.olhando = pedido.personagem
-        return contaTodas()
+        return (p.olhando = pedido.personagem), contaTodas()
       case 'pegar': {
         const { personagem } = pedido
         const quem = escolhas.get(personagem)
@@ -176,7 +186,7 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         return
       }
       case 'pular':
-        if (partida?.etapa.tipo === 'fim') return pulaFinal(p)
+        if (partida?.etapa.tipo === 'fim') return plateia.pulaFinal(p.id, [...pessoas.values()].map((x) => x.id))
         if (emCena && mexe(p, emCena)) plateia.encerra()
         return
       case 'gesto':
@@ -193,7 +203,11 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
       }
     }
     if (!p.dono) return 'Só o dono da sala pode fazer isso.'
+    // quem pede a partida de verdade já saiu do teste
+    if (['nova', 'retomar', 'comecar'].includes(pedido.tipo)) paraEnsaio()
     switch (pedido.tipo) {
+      case 'ensaiar':
+        return pedido.ensaio ? ensaiar(p, pedido.ensaio) : (paraEnsaio(), contaTodas())
       case 'nova':
       case 'retomar':
         if (pedido.tipo === 'retomar' && !partida) return 'Não há partida salva.'
@@ -206,13 +220,9 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
         if (falta.length) return `Falta escolher: ${falta.join(', ')}.`
         const r = criaPartida([...escolhas.keys()], randomInt(2 ** 31), conteudo)
         if (!r.ok) return r.motivo
-        lugares = Object.fromEntries([...escolhas].map(([id, x]) => [id, { chave: x.chave, apelido: x.apelido }]))
+        const donos = [...escolhas]
         escolhas.clear()
-        pedidos.clear()
-        queremPular.clear()
-        momento = 'partida'
-        partida = null // zera a comparação de etapa: o prazo começa agora
-        return muda(r)
+        return estreia(r, donos)
       }
       case 'tirar': {
         const quem = doId(pedido.pessoa)
@@ -263,9 +273,10 @@ export function criaSala(conteudo: Conteudo, guarda: Guarda) {
     },
     /** A sala passou a aceitar gente de fora, ou mudou de endereço. */
     abre(a: Aberta) {
-      const antes = aberta
+      paraEnsaio()
+      const abriu = !aberta
       aberta = a
-      if (!antes) marcaPrazo(), cuidaDoMinigame()
+      if (abriu) marcaPrazo(), cuidaDoMinigame()
       contaTodas()
     },
     fecha() {

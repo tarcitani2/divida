@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { Cena } from './conteudo.ts'
+import { QualMinigame } from './minigame.ts'
 
 const Id = z.string().max(40)
 const Reais = z.int()
@@ -21,7 +22,8 @@ const Etapa = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('girar') }),
   z.object({ tipo: z.literal('caminho'), passos: z.int().positive() }),
   z.object({ tipo: z.enum(['aposta', 'mista']), situacao: Id, versao: z.int().min(0) }),
-  z.object({ tipo: z.literal('minigame'), numero: z.int() }),
+  /** `qual` só vem do modo teste; sem ele, vale o rodízio */
+  z.object({ tipo: z.literal('minigame'), numero: z.int(), qual: QualMinigame.optional() }),
   z.object({ tipo: z.literal('fim') }),
 ])
 

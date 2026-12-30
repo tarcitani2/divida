@@ -15,7 +15,7 @@ const abre = () => {
 
 test('explica, joga e premia, nesta ordem', () => {
   const { r, avisos, acabou, ultimo } = abre()
-  r.comeca(1, () => ['azul', 'verde'], true, 4000)
+  r.comeca('onibus', () => ['azul', 'verde'], 4000)
   expect(ultimo()).toMatchObject({ fase: 'explica', faltam: 4000, premios: null, qual: 'onibus', vista: null })
   vi.advanceTimersByTime(4200)
   expect(ultimo().fase).toBe('joga')
@@ -32,7 +32,7 @@ test('explica, joga e premia, nesta ordem', () => {
 })
 test('gesto antes da largada não vale, e parar cala tudo', () => {
   const { r, avisos, acabou, ultimo } = abre()
-  r.comeca(1, () => ['azul', 'verde'], false, 1000)
+  r.comeca('onibus', () => ['azul', 'verde'], 1000)
   r.gesto('azul', 'aperta')
   vi.advanceTimersByTime(1200)
   expect(ultimo().vista).toMatchObject({ corredores: [{ corre: false }, { corre: false }] })
