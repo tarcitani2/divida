@@ -1,0 +1,46 @@
+{
+  "id": "festa-surpresa",
+  "tipo": "sorte",
+  "titulo": "Festa surpresa",
+  "fala": "Surpresa é a conta.",
+  "efeito": {
+    "dinheiro": -300
+  },
+  "variacoes": [
+    {
+      "titulo": "Bolo da firma",
+      "fala": "Cadê a vela?",
+      "efeito": {
+        "dinheiro": -120
+      }
+    },
+    {
+      "titulo": "Rifa do bolo",
+      "fala": "Ganhou o bolo e o troco.",
+      "efeito": {
+        "dinheiro": 400
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "bolo",
+        "movimento": "sobe-do-chao",
+        "x": 292,
+        "y": 400,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "ombros",
+      "susto": "cima",
+      "x": 150
+    },
+    "som": {
+      "virada": "fanfarra"
+    }
+  }
+}

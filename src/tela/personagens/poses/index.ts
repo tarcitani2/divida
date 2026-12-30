@@ -1,0 +1,22 @@
+import { acena } from './acena.ts'
+import { anda } from './anda.ts'
+import { aponta } from './aponta.ts'
+import { caido } from './caido.ts'
+import { cima } from './cima.ts'
+import { comemora } from './comemora.ts'
+import { danca } from './danca.ts'
+import { desespero } from './desespero.ts'
+import { dirige } from './dirige.ts'
+import { murcho } from './murcho.ts'
+import { ombros } from './ombros.ts'
+import { palmas } from './palmas.ts'
+import { parado } from './parado.ts'
+import { pensa } from './pensa.ts'
+import { raiva } from './raiva.ts'
+import { raspa } from './raspa.ts'
+import { soco } from './soco.ts'
+import { torce } from './torce.ts'
+import { zoa } from './zoa.ts'
+
+export const poses = { acena, anda, aponta, caido, cima, comemora, danca, desespero, dirige, murcho, ombros, palmas, parado, pensa, raiva, raspa, soco, torce, zoa }
+export type NomeDaPose = keyof typeof poses

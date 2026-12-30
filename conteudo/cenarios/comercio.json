@@ -2,8 +2,14 @@
   "id": "comercio",
   "camadas": [
     {"peca": "ceu-noite", "plano": "fundo", "x": 0, "y": 0},
-    {"peca": "morros-longe", "plano": "longe", "x": 0, "y": 200},
-    {"peca": "rua", "plano": "chao", "x": 0, "y": 300},
-    {"peca": "loja-toldo", "plano": "meio", "x": 200, "y": 330}
+    {"peca": "morros-longe", "plano": "longe", "x": 0, "y": 196},
+    {"peca": "predio-janelas", "plano": "lados", "x": -82, "y": 330},
+    {"peca": "sobrado", "plano": "lados", "x": -210, "y": 330},
+    {"peca": "padaria", "plano": "lados", "x": -338, "y": 330},
+    {"peca": "sobrado", "plano": "lados", "x": 492, "y": 330},
+    {"peca": "predio-janelas", "plano": "lados", "x": 620, "y": 330},
+    {"peca": "padaria", "plano": "lados", "x": 746, "y": 330},
+    {"peca": "loja-toldo", "plano": "meio", "x": 0, "y": 22},
+    {"peca": "rua", "plano": "chao", "x": 0, "y": 322}
   ]
 }

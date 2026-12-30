@@ -1,0 +1,14 @@
+{
+  "id": "motoboy",
+  "nome": "Motoboy",
+  "salario": 250,
+  "objeto": "capacete",
+  "cenario": "rua-noite",
+  "vantagem": {
+    "texto": "Desvia de tudo: na Sorte, prejuízo cai pela metade",
+    "motivo": "sorte",
+    "quando": "perde",
+    "fator": 0.5
+  },
+  "fala": "Chega em cinco minutos. Mentira."
+}

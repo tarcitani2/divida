@@ -32,13 +32,13 @@ src/
     personagens/   corpo, braços, poses
     ratos/         um esqueleto só; colorido no palco, silhueta no loading
     menus/         uma pasta por tela
-    minigames/     uma pasta por minigame
+    minigames/     um arquivo por minigame
     final/         cerimônia do pódio
     som/           única pasta que toca áudio
     loading/       uma cena por arquivo
 arte/              biblioteca/ de peças, catálogo, entrada/ e folhas/ geradas
 som/               musica/, efeitos/, vozes/ e entrada/
-ferramentas/       scripts de arte e conferência
+ferramentas/       scripts de arte, conferência, celular e versão portátil
 docs/              um assunto por arquivo
 turma/             repositório privado à parte: tudo o que é dos amigos, e os protótipos
 ```
@@ -52,7 +52,8 @@ conteudo ← regras ← servidor → contratos ← tela
 ```
 
 - `regras` só importa `contratos` e recebe `conteudo` pronto.
-- `tela` nunca importa `regras` nem `servidor`.
+- `tela` nunca importa `regras` nem `servidor`. De fora de `src/`, lê só `arte/folhas/` e `conteudo/falas/`.
+- Quem junta mapa e palco é `src/tela/partida.ts`; quem junta as telas é `src/tela/inicio.ts`.
 - Dentro de `tela/`, quatro pastas são **de uso comum**: `nucleo`, `personagens`, `ratos` e `som`. Qualquer outra pode importar delas.
 - `mapa`, `palco`, `menus`, `loading`, `minigames` e `final` não importam umas das outras. Precisou? O pedaço comum sobe para uma das quatro.
 - Um teste percorre os `import` e falha se alguém furar isso.

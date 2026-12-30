@@ -1,0 +1,58 @@
+{
+  "id": "pescaria",
+  "tipo": "aposta",
+  "titulo": "Pescaria",
+  "pergunta": "O peixão está ali, juram.",
+  "opcoes": [
+    "Alugar a vara",
+    "Buscar o peixão"
+  ],
+  "seguro": "Aluguel não tem escama.",
+  "ganhou": "Esse nem cabe na foto!",
+  "perdeu": "O peixe ficou com a vara.",
+  "variacoes": [
+    {
+      "titulo": "Torneio de pesca",
+      "pergunta": "Vale o maior peixe do dia.",
+      "opcoes": [
+        "Vender minhoca",
+        "Entrar no torneio"
+      ],
+      "seguro": "Quem vende isca nunca perde.",
+      "ganhou": "Deu trabalho até pra mentir!",
+      "perdeu": "O maior foi o do outro."
+    },
+    {
+      "titulo": "Peixe falante",
+      "pergunta": "Ele prometeu três desejos.",
+      "opcoes": [
+        "Vender o peixe",
+        "Fazer um pedido"
+      ],
+      "seguro": "Peixe calado vale por quilo.",
+      "ganhou": "Pediu dinheiro. Funcionou!",
+      "perdeu": "Ele pediu primeiro."
+    }
+  ],
+  "montagem": {
+    "cenario": "praia",
+    "objetos": [
+      {
+        "peca": "peixe",
+        "movimento": "sobe-do-chao",
+        "x": 290,
+        "y": 350,
+        "escala": 1.7,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "torce",
+      "susto": "cima",
+      "x": 140
+    },
+    "som": {
+      "virada": "plateia-ooh"
+    }
+  }
+}

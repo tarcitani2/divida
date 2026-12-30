@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>(Dí)vida no celular</title>
+<meta name="claude:search" content="Amostra jogável do jogo de tabuleiro (Dí)vida dentro de uma moldura de celular. A pessoa escolhe até quatro personagens, gira a roleta, cai em situações encenadas num teatro de papel, joga minigames e termina no pódio. Dá para girar o aparelho e recomeçar. Desenho noturno roxo, humor brasileiro, party game de tabuleiro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color-scheme:dark;background:linear-gradient(#2b1f5c,#120c2c);color:#fff;font:600 16px system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;position:relative;min-height:0}
+#c{position:absolute;left:50%;top:50%;padding:12px;border-radius:52px;background:#0b0a12;box-shadow:0 0 0 2px #4b4760,0 0 0 5px #1a1824,0 30px 60px #0009}
+iframe{display:block;border:0;border-radius:40px;background:#000}
+nav{display:flex;gap:10px;justify-content:center;padding:10px}
+button{font:inherit;color:#fff;background:#3a2f70;border:1px solid #7a6cc0;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:#4a3d8c}button:focus-visible{outline:3px solid #ffd257}
+/* num celular de verdade, a moldura é o próprio aparelho */
+@media (max-width:600px),(max-height:480px){nav{display:none}#c{inset:0;padding:0;border-radius:0;box-shadow:none;transform:none!important}iframe{width:100%!important;height:100%!important;border-radius:0}}
+</style></head><body>
+<main><div id="c"><iframe id="j" title="Jogo (Dí)vida" allow="autoplay; fullscreen" src="jogo.html"></iframe></div></main>
+<nav><button id="girar">Girar celular</button><button id="testar">Modo teste</button><button id="voltar">Voltar ao início</button></nav>
+<script>
+{
+  let deitado = false
+  const $ = (i) => document.getElementById(i), c = $('c'), j = $('j'), m = document.querySelector('main')
+  const ajeita = () => {
+    const [w, h] = deitado ? [844, 390] : [390, 844]
+    j.style.width = w + 'px'
+    j.style.height = h + 'px'
+    const k = Math.min(1, (m.clientWidth - 24) / (w + 34), (m.clientHeight - 16) / (h + 34))
+    c.style.transform = `translate(-50%,-50%) scale(${k})`
+  }
+  addEventListener('resize', ajeita)
+  $('girar').onclick = () => { deitado = !deitado; ajeita(); j.focus() }
+  // trocar só o final do endereço não recarrega: a página nova nasce do zero
+  const abre = (final) => { j.src = 'about:blank'; setTimeout(() => { j.src = 'jogo.html' + final }, 50) }
+  $('voltar').onclick = () => abre('')
+  $('testar').onclick = () => abre('#teste')
+  // o que vier no endereço desta página vale para o jogo: index.html#teste&tipo=fim
+  if (location.hash) abre(location.hash)
+  ajeita()
+}
+</script></body></html>

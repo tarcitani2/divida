@@ -1,0 +1,43 @@
+{
+  "id": "faltou-carimbo",
+  "titulo": "Faltou carimbo",
+  "fala": "Volta terça, das 10 às 10h15.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -500
+  },
+  "profissoes": [
+    "cartorio"
+  ],
+  "variacoes": [
+    {
+      "titulo": "Fila errada",
+      "fala": "Era o guichê do lado. O dia todo.",
+      "efeito": {
+        "dinheiro": -300
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "carimbo",
+        "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 200,
+        "escala": 2.8,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "depois": "ombros",
+      "x": 204
+    },
+    "som": {
+      "virada": "pancada-madeira"
+    }
+  }
+}

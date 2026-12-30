@@ -1,0 +1,43 @@
+{
+  "id": "fiado",
+  "titulo": "Fiado eterno",
+  "fala": "Ele disse que paga sexta.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -450
+  },
+  "profissoes": [
+    "pasteleiro"
+  ],
+  "variacoes": [
+    {
+      "titulo": "Óleo caro",
+      "fala": "O pastel virou artigo de luxo.",
+      "efeito": {
+        "dinheiro": -300
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "pastel",
+        "movimento": "vai-embora",
+        "x": 280,
+        "y": 330,
+        "escala": 2.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "aponta",
+      "depois": "raiva",
+      "x": 150
+    },
+    "som": {
+      "virada": "voo-sobe"
+    }
+  }
+}

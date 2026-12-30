@@ -1,0 +1,58 @@
+{
+  "id": "vaso",
+  "tipo": "aposta",
+  "titulo": "Vaso do brechó",
+  "pergunta": "Feio assim, só pode ser antigo.",
+  "opcoes": [
+    "Revender na hora",
+    "Chamar um perito"
+  ],
+  "seguro": "Lucro honesto, que raridade.",
+  "ganhou": "Era da dinastia mesmo!",
+  "perdeu": "Era da dinastia do Zé.",
+  "variacoes": [
+    {
+      "titulo": "Vaso da vó",
+      "pergunta": "Ela disse que vale ouro.",
+      "opcoes": [
+        "Alugar pra novela",
+        "Levar a leilão"
+      ],
+      "seguro": "O vaso ganhou mais que o ator.",
+      "ganhou": "Dois ricos brigaram por ele!",
+      "perdeu": "A vó comprou de volta."
+    },
+    {
+      "titulo": "Vaso falante",
+      "pergunta": "Juram que ele fala à noite.",
+      "opcoes": [
+        "Cobrar visita",
+        "Gravar a noite toda"
+      ],
+      "seguro": "Falou nada, mas pagaram.",
+      "ganhou": "Ele falou! E bem!",
+      "perdeu": "Era o vizinho."
+    }
+  ],
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "vaso",
+        "movimento": "desmonta",
+        "x": 298,
+        "y": 402,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "moto-velha",
+  "tipo": "aposta",
+  "titulo": "Moto à venda",
+  "pergunta": "Só não anda, de resto está ótima.",
+  "opcoes": [
+    "Vender as peças",
+    "Consertar tudo"
+  ],
+  "seguro": "O retrovisor pagou o resto.",
+  "ganhou": "Ronca que é uma beleza!",
+  "perdeu": "Ronca e não anda.",
+  "variacoes": [
+    {
+      "titulo": "Moto do tio",
+      "pergunta": "Está parada desde o casamento.",
+      "opcoes": [
+        "Alugar pra foto",
+        "Rodar com ela"
+      ],
+      "seguro": "Fotogênica ela é.",
+      "ganhou": "Pegou na primeira!",
+      "perdeu": "Pegou fogo na primeira."
+    },
+    {
+      "titulo": "Rifa da moto",
+      "pergunta": "Cem números, uma moto.",
+      "opcoes": [
+        "Vender os números",
+        "Comprar cinquenta"
+      ],
+      "seguro": "Comissão não precisa de gasolina.",
+      "ganhou": "Deu o seu número!",
+      "perdeu": "Deu o cinquenta e um."
+    }
+  ],
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "moto",
+        "movimento": "treme",
+        "x": 290,
+        "y": 402,
+        "escala": 1.45,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "aponta",
+      "susto": "desespero",
+      "x": 130
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

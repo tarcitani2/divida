@@ -1,0 +1,43 @@
+{
+  "id": "cancelado",
+  "titulo": "Cancelado",
+  "fala": "Era um vídeo de 2009.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -600
+  },
+  "profissoes": [
+    "influencer"
+  ],
+  "variacoes": [
+    {
+      "titulo": "Perdeu seguidores",
+      "fala": "Eram robôs, mas doeu.",
+      "efeito": {
+        "dinheiro": -350
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "celular",
+        "movimento": "treme",
+        "x": 290,
+        "y": 300,
+        "escala": 2.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "depois": "murcho",
+      "x": 160
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

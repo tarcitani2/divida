@@ -1,0 +1,14 @@
+{
+  "id": "corretor",
+  "nome": "Corretor",
+  "salario": 200,
+  "objeto": "chave",
+  "cenario": "comercio",
+  "vantagem": {
+    "texto": "Vende até sombra: na Sorte, ganho rende 40% a mais",
+    "motivo": "sorte",
+    "quando": "ganha",
+    "fator": 1.4
+  },
+  "fala": "Vista para o mar, se subir no telhado."
+}

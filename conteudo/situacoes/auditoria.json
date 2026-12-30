@@ -1,0 +1,38 @@
+{
+  "id": "auditoria",
+  "tipo": "reviravolta",
+  "lado": "perde",
+  "titulo": "Auditoria surpresa",
+  "fala": "Guardou a nota do pão de queijo?",
+  "variacoes": [
+    {
+      "titulo": "Malha fina",
+      "fala": "Declarou o gato como dependente."
+    },
+    {
+      "titulo": "Letra miúda",
+      "fala": "Estava escrito. Bem miúdo."
+    }
+  ],
+  "montagem": {
+    "cenario": "escritorio",
+    "objetos": [
+      {
+        "peca": "carimbo",
+        "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 206,
+        "escala": 2.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "danca",
+      "susto": "desespero",
+      "x": 204
+    },
+    "som": {
+      "virada": "carimbo"
+    }
+  }
+}

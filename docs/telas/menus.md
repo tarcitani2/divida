@@ -43,7 +43,7 @@ Quem troca de tela é só o `navegador.ts`: desmonta, toca o loading, monta. Tel
 | Pausa | Continuar, configurações, sair |
 | Fim | Cerimônia, placar, rever, jogar de novo; ver `docs/telas/final.md` |
 
-Referência funcionando: `turma/referencia/tudo-junto/menus/`. Medidas usam `--vh` e `--vw`, que valem pela janela do jogo e não pela tela.
+Medidas usam `--jw` e `--jh`, a janela do jogo, e não a tela: é o que deixa prender em 16:9 ou 21:9. Ver `src/tela/nucleo/formato.ts`.
 
 Não existe tela de profissões: ela é sorteada no tabuleiro.
 

@@ -2,33 +2,38 @@
 
 Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
-**Atualizado em:** 29/12/2026
+**Atualizado em:** 30/12/2026
 
 ## Onde estamos
 
-Planejamento fechado o bastante para começar. Existem documentação e protótipos; **não existe código do jogo**.
+**Fases 1 a 9 prontas e juntas na `main`. A 0.9.1 é a primeira versão publicada**, só com genéricos. O jogo está completo: abertura, menus, ilha, palco, profissões, minigames, 53 situações, música e cerimônia final; no mesmo PC, na mesma rede e pela internet, como app que se atualiza.
 
-## O que já está aprovado em protótipo
+- **Modo teste** encena qualquer coisa sem jogar até ela: `docs/arquitetura/modo-teste.md`.
+- `npm run celular` abre numa moldura de celular; `npm run portatil` leva o repositório inteiro num zip.
+- Equilíbrio medido: `docs/game-design/equilibrio.md`.
+- Online, na Fase 6: três navegadores com queda, volta pela chave, lugar confirmado pelo dono e queda do servidor.
 
-- `turma/referencia/tudo-junto/`: abertura, título com voo em 3D, menus brancos com som, loadings, mapa, HUD, profissão no tabuleiro, palco com plateia e cerimônia final num fluxo só. **É a referência principal**, aprovada; faltam ajustes finos.
+## Próxima tarefa
 
-- `arte/biblioteca/`: 52 peças catalogadas, tiradas dos protótipos. Situações já têm montagem em JSON.
+**Noite de teste com a turma**, com o roteiro de `docs/game-design/equilibrio.md`. Depois dela, corrigir e fechar a 1.0.
 
-Os protótipos são referência de resultado. O código deles não segue a arquitetura e não deve ser copiado inteiro.
+## Esperando o ok da pessoa
 
-## Próxima tarefa sugerida
+- Jogar e dizer o que não gostou. Cada versão nova continua esperando o pedido dela para ser publicada.
+- Escolher a senha da turma e rodar `npm run empacota`: sem isso, o instalador sai só com genéricos.
+- Trocar o que não gostar nas profissões, nos minigames, nos textos e na música.
+- Contar personalidade e piadas internas, e gravar as vozes, se quiserem.
 
-Antes do primeiro commit, leia `docs/receitas/commit.md` e ligue a checagem.
+## Referência visual
 
-Fase 1, especificada em `docs/fases/fase-1.md`. Os valores provisórios já estão em `conteudo/economia.json`.
+`turma/referencia/tudo-junto/` é o protótipo aprovado: compare o resultado, não copie o código inteiro. `arte/biblioteca/` tem 103 peças catalogadas.
 
 ## Não testado
 
-- Celular de verdade (só simulado no navegador).
-- Som: só os menus soam, gerados na hora e provisórios. O resto está planejado em `docs/som/`.
-- Voo do menu com placa de vídeo e em celular de verdade.
-- As montagens em JSON: nenhum código as lê ainda.
-- Curvar o tronco com malha no PixiJS. No protótipo, curvar por fatias funcionou sem entortar o rosto.
-- Doze jogadores na mesma tela (testado com nove).
-- Fluidez em 21:9 com placa de vídeo. Sem placa, o protótipo fez cerca de 30 quadros por segundo.
-- Qualquer partida em duas redes diferentes.
+- Atualização pelo GitHub: testada com um servidor local no lugar dele (0.1.0 para 0.1.1). Pelo GitHub, só dá para ver quando sair a próxima versão.
+- Versão portátil em outro PC: aqui rodou sem usar o Node instalado.
+- Instalação em outro PC, e os avisos do Windows (aplicativo desconhecido e firewall).
+- Duas casas diferentes: o link da internet foi testado de verdade, mas com os dois lados neste PC.
+- Radmin e Hamachi com outra pessoa; o endereço do Radmin já aparece no convite.
+- Celular de verdade e fluidez em PC sem placa de vídeo.
+- O som: nenhuma IA ouviu. Foram medidos volume, estouro e silêncio de cada faixa e voz.

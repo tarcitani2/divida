@@ -4,16 +4,18 @@ Web Audio puro, do próprio navegador. Sem biblioteca: precisamos de canais, la�
 
 ## O que já existe
 
-O protótipo gera tudo na hora, sem nenhum arquivo: `turma/referencia/tudo-junto/som/`. É **provisório**: serve para decidir ritmo e clima. A gravação substitui a receita, e quem chama não muda.
+Tudo é gerado na hora, sem nenhum arquivo, em `src/tela/som/receitas/`: uma receita por evento, por família. É **provisório**: serve para decidir ritmo e clima. A gravação substitui a receita, e quem chama não muda.
 Nenhuma IA ouviu o resultado; só foram medidos volume, estouro e notas. O ouvido é da pessoa.
 
 ## Uma porta só
 
 ```ts
 som.toca('pancada-lata', { peso: 0.8, x: 0.3 })  // peso muda volume e tom; x vai de -1 a 1
-som.musica('mapa-praia', { troca: 2 })            // segundos de transição
-som.abaixa('musica', 8, 0.6)                      // dB e tempo de volta
-som.embalo(0.7)                                   // loading e minigame
+som.abreEspaco(8, 0.6)                            // baixa a música: dB e tempo de volta
+som.abafa(true)                                   // atrás da cortina
+som.mudaVolume('vozes', 0.5)                      // fica lembrado no aparelho
+som.musica('mapa')                                // a mesma de novo não recomeça
+som.zona('praia')                                 // troca os instrumentos do mapa
 ```
 
 - Só `src/tela/som/` cria nó de áudio. O resto chama pelo **evento**, nunca pelo arquivo.

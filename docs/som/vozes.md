@@ -31,7 +31,7 @@ Se der, também um bordão da pessoa. Ele entra com as piadas internas, por últ
 
 - **Só com autorização de quem gravou**, e a pessoa pode tirar a própria voz quando quiser.
 - Não copie voz de amigo com IA. Ou ele grava, ou usa a voz genérica.
-- Quem não gravou usa `generica`: kazoo ou murmúrio no tom do personagem.
+- Quem não gravou usa a genérica, gerada na hora em `src/tela/som/receitas/vozes.ts`: murmúrio sem palavra, numa altura diferente por personagem. Hoje são todos.
 - As falas dos balões não são dubladas. O balão aparece com um murmúrio curto; assim a piada nova não exige gravação.
 
 ## Ratos

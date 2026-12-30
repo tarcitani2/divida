@@ -1,0 +1,55 @@
+{
+  "id": "melancia",
+  "tipo": "mista",
+  "titulo": "Horta em casa",
+  "pergunta": "O que plantar?",
+  "opcoes": [
+    "Um cheiro-verde",
+    "Melancia"
+  ],
+  "ganhou": "Vendeu tudo na feira!",
+  "perdeu": "Os passarinhos agradecem.",
+  "variacoes": [
+    {
+      "titulo": "Melancia premiada",
+      "pergunta": "Tem concurso de tamanho.",
+      "opcoes": [
+        "Regar normal",
+        "Cantar pra ela"
+      ],
+      "ganhou": "Precisou de guindaste!",
+      "perdeu": "Ela não gostou da música."
+    },
+    {
+      "titulo": "Feira de domingo",
+      "pergunta": "A banca do lado gritou primeiro.",
+      "opcoes": [
+        "Falar baixinho",
+        "Gritar mais alto"
+      ],
+      "ganhou": "Gritou e vendeu tudo!",
+      "perdeu": "Ficou rouco e sem troco."
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "melancia",
+        "movimento": "cresce",
+        "x": 296,
+        "y": 402,
+        "escala": 1.7,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "cima",
+      "x": 140
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}

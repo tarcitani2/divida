@@ -2,7 +2,7 @@
 
 Fundo preto, só a silhueta dos ratos fazendo uma palhaçada. É de mentira: existe pela graça, no espírito dos jogos de PlayStation 2.
 
-Referência aprovada: `turma/referencia/tudo-junto/loading/`.
+Código: `src/tela/loading/`, com o motor em `motor.ts`, o papel de desenho em `quadro.ts` e uma cena por arquivo. Entram antes de Escolha e Partida; em Configurações dá para escolher o tipo ou desligar.
 
 ## Duas versões
 

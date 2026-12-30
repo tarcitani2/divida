@@ -16,6 +16,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | Regra, dinheiro, casa, vitória | `docs/game-design/regras.md`, `src/regras/AGENTS.md` |
 | Situação nova (piada, evento) | `docs/receitas/nova-situacao.md` |
 | Minigame | `docs/game-design/minigames.md` |
+| Valores e equilíbrio | `docs/game-design/equilibrio.md` |
 | Profissão | `docs/game-design/profissoes.md` |
 | Fluxo do turno, plateia, câmera | `docs/gameplay/turno.md`, `docs/gameplay/plateia.md` |
 | Movimento, pose, deformação | `docs/animacao/principio.md`, `docs/animacao/poses.md` |
@@ -34,6 +35,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | Pódio, final da partida | `docs/telas/final.md` |
 | Servidor, sala, conexão | `docs/arquitetura/rede.md` |
 | App, instalador, atualização, publicar | `docs/arquitetura/app.md` |
+| Ver qualquer coisa funcionando, sem jogar até ela | `docs/arquitetura/modo-teste.md` |
 | Lentidão | `docs/arquitetura/performance.md` |
 | Commit, ramo, pull, push, merge | `docs/receitas/commit.md` |
 | Versão e novidades | `docs/receitas/versao.md` |
@@ -60,5 +62,16 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 
 ## Comandos
 
-Ainda não existem: a primeira tarefa de código cria `npm run dev`, `npm test` e `npm run confere`.
-Já funcionam: `node ferramentas/confere-docs.mjs` (links e tamanho dos documentos) e `node ferramentas/confere-acervo.mjs` (arte, cenários, situações, mapa e sons).
+| Comando | Faz |
+|---|---|
+| `npm run dev` | Abre o jogo no navegador, com o servidor junto |
+| `npm start` | Monta e abre o app de Windows, com partidas numa pasta só de desenvolvimento |
+| `npm test` | Testes |
+| `npm run confere` | Tipos, código sem uso, documentos e acervo |
+| `npm run celular` | Monta o jogo numa moldura de celular e abre no navegador |
+| `npm run portatil` | Junta o repositório inteiro num zip que roda sem instalar, em `portatil/` |
+| `npm run pinta` | Repinta a ilha em `arte/folhas/`, depois de mudar o mapa ou uma peça de mapa |
+| `npm run empacota` | Cifra `turma/` em `turma.pacote`; pede a senha da turma |
+| `npm run simula` | Mil partidas por tamanho de mesa: duração e equilíbrio |
+| `npm run instalador` | Gera o instalador em `instalador/`, sem publicar |
+| `npm run publica` | Cria o **rascunho** da publicação; só com o ok da pessoa |

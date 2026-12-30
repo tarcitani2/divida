@@ -1,0 +1,38 @@
+{
+  "id": "meteoro",
+  "tipo": "reviravolta",
+  "lado": "perde",
+  "titulo": "Meteoro na garagem",
+  "fala": "O seguro não cobre espaço.",
+  "variacoes": [
+    {
+      "titulo": "Lixo espacial",
+      "fala": "Era de outro país, ainda por cima."
+    },
+    {
+      "titulo": "Pedra do rim",
+      "fala": "Do rim de um gigante."
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "meteoro",
+        "movimento": "cai-do-alto",
+        "x": 296,
+        "y": 372,
+        "escala": 1.7,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 130
+    },
+    "som": {
+      "virada": "martelada"
+    }
+  }
+}

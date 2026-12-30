@@ -1,0 +1,5 @@
+import './sala-aqui.ts'
+import '../../src/tela/menus/tema.css'
+import '../../src/tela/nucleo/arte.ts'
+import './imagens.ts'
+import '../../src/tela/inicio.ts'

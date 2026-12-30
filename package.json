@@ -1,0 +1,43 @@
+{
+  "name": "divida",
+  "productName": "(Dí)vida",
+  "version": "0.9.1",
+  "description": "Jogo de tabuleiro para 2 a 12 amigos",
+  "author": "Tarcitani Studios",
+  "private": true,
+  "type": "module",
+  "main": "dist/app/principal.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --open",
+    "monta": "node ferramentas/monta.mjs",
+    "start": "npm run monta && electron .",
+    "test": "vitest run",
+    "celular": "node ferramentas/celular/monta.mjs --abre",
+    "pinta": "electron ferramentas/arte/pinta-pecas.cjs && electron ferramentas/arte/pinta-ilha.cjs",
+    "empacota": "node ferramentas/empacota.ts",
+    "simula": "node ferramentas/simula.ts",
+    "confere": "tsc && knip && node ferramentas/confere-docs.mjs && node ferramentas/confere-acervo.mjs",
+    "portatil": "node ferramentas/portatil.mjs",
+    "instalador": "npm run monta && electron-builder --win --publish never",
+    "publica": "node ferramentas/publica.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "knip": "^6.59.0",
+    "pixi.js": "^8.24.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "coelho-fugiu",
+  "titulo": "Coelho fugiu",
+  "fala": "Ele pediu demissão.",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -300
+  },
+  "profissoes": [
+    "magico"
+  ],
+  "variacoes": [
+    {
+      "titulo": "Truque revelado",
+      "fala": "A criança viu o fundo falso.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "cartola-coelho",
+        "movimento": "vai-embora",
+        "x": 270,
+        "y": 390,
+        "escala": 2.2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "aponta",
+      "depois": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "voo-sobe"
+    }
+  }
+}

@@ -9,7 +9,7 @@ const problemas = []
 const lista = (pasta) =>
   readdirSync(pasta).flatMap((nome) => {
     const p = join(pasta, nome)
-    if (['node_modules', '.git', 'turma', 'dist', 'instalador'].includes(nome)) return []
+    if (['node_modules', '.git', 'turma', 'dist', 'instalador', 'portatil'].includes(nome)) return []
     return statSync(p).isDirectory() ? lista(p) : p.endsWith('.md') ? [p] : []
   })
 

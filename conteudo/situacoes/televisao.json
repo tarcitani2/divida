@@ -1,0 +1,46 @@
+{
+  "id": "televisao",
+  "tipo": "sorte",
+  "titulo": "Televisão nova",
+  "fala": "Cabe na sala?",
+  "efeito": {
+    "dinheiro": -500
+  },
+  "variacoes": [
+    {
+      "titulo": "TV caiu",
+      "fala": "A parede era de isopor.",
+      "efeito": {
+        "dinheiro": -700
+      }
+    },
+    {
+      "titulo": "TV de brinde",
+      "fala": "Só pega um canal.",
+      "efeito": {
+        "dinheiro": 450
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "televisao",
+        "movimento": "cai-do-alto",
+        "x": 296,
+        "y": 402,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "torce",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

@@ -6,27 +6,43 @@
   "efeito": {
     "dinheiro": -300
   },
-  "zonas": [],
-  "profissoes": [],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Boleto do vizinho",
+      "fala": "E você pagou?",
+      "efeito": {
+        "dinheiro": -200
+      }
+    },
+    {
+      "titulo": "Boleto surpresa",
+      "fala": "Esse nem ele conhecia.",
+      "efeito": {
+        "dinheiro": -450
+      }
+    }
+  ],
   "montagem": {
     "cenario": "sala",
     "objetos": [
       {
         "peca": "geladeira",
-        "x": 330,
-        "y": 340
+        "x": 342,
+        "y": 372
       },
       {
         "peca": "boleto",
         "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 176,
         "virada": true
       }
     ],
     "ator": {
       "antes": "pensa",
       "susto": "desespero",
-      "depois": "murcho"
+      "depois": "murcho",
+      "x": 204
     },
     "som": {
       "virada": "pancada-papel"

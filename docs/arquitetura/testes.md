@@ -11,4 +11,6 @@
 | Aparência | Foto de cada cena; compare com os olhos, não pixel a pixel |
 | Rede | Dois navegadores: um cai e volta na própria vez |
 
+Para abrir uma cena, um minigame ou o final direto: `docs/arquitetura/modo-teste.md`.
+
 Teste na mesma máquina não vale como teste em duas redes. Relate o que não foi testado.

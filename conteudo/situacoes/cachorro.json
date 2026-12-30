@@ -1,0 +1,46 @@
+{
+  "id": "cachorro",
+  "tipo": "sorte",
+  "titulo": "Cachorro comeu",
+  "fala": "Comeu o boleto também?",
+  "efeito": {
+    "dinheiro": -200
+  },
+  "variacoes": [
+    {
+      "titulo": "Cachorro do vizinho",
+      "fala": "Ele quer carinho. E sapato.",
+      "efeito": {
+        "dinheiro": -150
+      }
+    },
+    {
+      "titulo": "Adotou sem querer",
+      "fala": "Ele que te escolheu.",
+      "efeito": {
+        "dinheiro": -250
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "cachorro",
+        "movimento": "persegue-ator",
+        "x": 280,
+        "y": 402,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 170
+    },
+    "som": {
+      "virada": "papel-rasga"
+    }
+  }
+}

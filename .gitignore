@@ -4,6 +4,7 @@ partidas/
 *.log
 .env
 instalador/
+portatil/
 *.pacote
 chaves/
 

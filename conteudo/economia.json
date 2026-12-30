@@ -1,6 +1,6 @@
 {
   "provisorio": true,
-  "dinheiroInicial": 2000,
+  "dinheiroInicial": 1000,
   "roleta": [
     1,
     2,
@@ -11,20 +11,20 @@
   ],
   "reviravolta": {
     "chanceBoa": {
-      "baixo": 0.75,
+      "baixo": 0.8,
       "meio": 0.5,
-      "cima": 0.3
+      "cima": 0.25
     },
     "chanceBoaNoFinal": {
-      "baixo": 0.9,
+      "baixo": 0.95,
       "meio": 0.5,
-      "cima": 0.2
+      "cima": 0.15
     },
-    "ganhoDe": 600,
-    "ganhoAte": 1500,
-    "ganhoNoFinal": 1.5,
-    "perdaDe": 0.1,
-    "perdaAte": 0.3
+    "ganhoDe": 500,
+    "ganhoAte": 1300,
+    "ganhoNoFinal": 1.7,
+    "perdaDe": 0.15,
+    "perdaAte": 0.4
   },
   "emprestimo": {
     "juros": 0.2
@@ -35,24 +35,40 @@
     300
   ],
   "aposta": {
-    "seguro": 200,
+    "seguro": 50,
     "arriscado": {
       "chance": 0.5,
-      "ganha": 900,
-      "perde": 500
+      "ganha": 1000,
+      "perde": 900
     }
   },
   "mista": {
     "cauteloso": {
-      "de": -100,
-      "ate": 300
+      "de": -250,
+      "ate": 250
     },
     "ousado": {
-      "de": -800,
+      "de": -1000,
       "ate": 1000
     }
   },
   "pagamento": {
     "valor": 250
+  },
+  "propria": 0.25,
+  "minigame": {
+    "premios": [
+      500,
+      300,
+      150
+    ],
+    "castigo": -150,
+    "conta": {
+      "maioriaPagou": 100,
+      "pagou": -150,
+      "escapou": 250,
+      "pego": -350,
+      "todos": -300
+    }
   }
 }

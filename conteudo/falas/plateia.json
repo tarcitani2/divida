@@ -1,0 +1,7 @@
+{
+  "antes": ["Começou, começou!", "Passa a pipoca.", "Esse cenário tá torto.", "Senta aí na frente!", "Quem contratou esses ratos?", "Eu já vi essa peça.", "Tem hora pra acabar?"],
+  "tenso": ["Ih, chegou.", "Vai dar ruim.", "Finge que não viu.", "É hoje!", "Não olha, não olha.", "Eu não queria ser ele.", "Segura!", "Alguém filma?"],
+  "zoado": ["KKKKKK", "Eu avisei!", "Bem feito!", "Filma, filma!", "Clássico.", "Essa vai pra história."],
+  "ajudado": ["Força, guerreiro!", "A gente racha!", "Tamo junto!", "Já passou, já passou.", "Respira!", "Levanta a cabeça!"],
+  "neutro": ["…", "Próximo!", "Acorda ele aí.", "Era só isso?", "Hm."]
+}

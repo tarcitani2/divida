@@ -16,9 +16,13 @@ A cena padrão é **montada, não programada**: o arquivo da situação diz quai
 }
 ```
 
+- Sem `ator.depois`, a pessoa reage do jeito dela, conforme ganhou ou perdeu.
+- `x` e `y` dizem onde a peça descansa. `escala` aumenta; `depois` troca a peça na virada; `rodas` prende peças que giram; `leva` põe o ator dentro.
+- Sem `movimento`, o objeto fica atrás do ator; com ele, na frente. `ator.x` muda o lugar do ator.
 - `cenario`: um arquivo de `conteudo/cenarios/`. `peca`: id do catálogo. `movimento`: ver `docs/animacao/movimentos.md`.
 - O objeto com `virada` é o que acontece aos 4 segundos.
 - Os finais zoado, ajudado e neutro vêm prontos para todas. Só declare `finais` para trocar.
+- Código: `src/tela/palco/palco.ts` monta e conta o tempo; cada parte tem seu arquivo na mesma pasta.
 - Piada que não cabe nisso vira arquivo em `src/tela/palco/cenas/`, citado no campo `cena`. Deve ser exceção.
 
 ## Tempo

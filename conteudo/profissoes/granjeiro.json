@@ -1,0 +1,14 @@
+{
+  "id": "granjeiro",
+  "nome": "Criador de galinhas",
+  "salario": 220,
+  "objeto": "galinha",
+  "cenario": "rua-noite",
+  "vantagem": {
+    "texto": "De grão em grão: na Aposta, ganho rende 25% a mais",
+    "motivo": "aposta",
+    "quando": "ganha",
+    "fator": 1.25
+  },
+  "fala": "Essa aqui é a gerente."
+}

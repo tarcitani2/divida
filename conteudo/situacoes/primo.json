@@ -1,0 +1,58 @@
+{
+  "id": "primo",
+  "tipo": "aposta",
+  "titulo": "Negócio do primo",
+  "pergunta": "Seu primo tem um negócio infalível.",
+  "opcoes": [
+    "Cobrar a dívida",
+    "Entrar de sócio"
+  ],
+  "seguro": "Ele pagou! Anota a data.",
+  "ganhou": "O primo virou empresário!",
+  "perdeu": "O primo mudou de número.",
+  "variacoes": [
+    {
+      "titulo": "Caixa fechada",
+      "pergunta": "Vende-se caixa fechada. Não pergunte.",
+      "opcoes": [
+        "Alugar o carreto",
+        "Comprar a caixa"
+      ],
+      "seguro": "Carreto não tem mistério.",
+      "ganhou": "Era tudo novo!",
+      "perdeu": "Eram outras caixas."
+    },
+    {
+      "titulo": "Sócio do vizinho",
+      "pergunta": "O vizinho quer vender coxinha.",
+      "opcoes": [
+        "Vender o óleo",
+        "Virar sócio"
+      ],
+      "seguro": "Óleo todo mundo compra.",
+      "ganhou": "Fila na calçada!",
+      "perdeu": "Ele comeu o estoque."
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "caixa",
+        "movimento": "treme",
+        "x": 296,
+        "y": 402,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "pancada-papel"
+    }
+  }
+}

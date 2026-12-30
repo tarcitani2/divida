@@ -1,0 +1,29 @@
+{
+  "id": "praia",
+  "camadas": [
+    {
+      "peca": "ceu-noite",
+      "plano": "fundo",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "peca": "lua",
+      "plano": "ceu",
+      "x": 364,
+      "y": 130
+    },
+    {
+      "peca": "nuvem-1",
+      "plano": "ceu",
+      "x": 22,
+      "y": 120
+    },
+    {
+      "peca": "praia",
+      "plano": "perto",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

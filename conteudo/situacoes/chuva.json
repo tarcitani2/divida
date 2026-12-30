@@ -1,0 +1,46 @@
+{
+  "id": "chuva",
+  "tipo": "sorte",
+  "titulo": "Chuva de repente",
+  "fala": "Saiu de casa com sol.",
+  "efeito": {
+    "dinheiro": -100
+  },
+  "variacoes": [
+    {
+      "titulo": "Enchente na rua",
+      "fala": "O sofá aprendeu a nadar.",
+      "efeito": {
+        "dinheiro": -500
+      }
+    },
+    {
+      "titulo": "Vendeu guarda-chuva",
+      "fala": "Na chuva é o dobro.",
+      "efeito": {
+        "dinheiro": 350
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "guarda-chuva",
+        "movimento": "vai-embora",
+        "x": 260,
+        "y": 260,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "cima",
+      "x": 160
+    },
+    "som": {
+      "virada": "voo-sobe"
+    }
+  }
+}

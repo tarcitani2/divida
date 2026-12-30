@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/app-builder-lib/scheme.json",
+  "appId": "com.tarcitani.divida",
+  "directories": { "output": "instalador" },
+  "files": ["dist/app/**", "dist/tela/**", "conteudo/**", "package.json", "turma.pacote"],
+  "electronLanguages": ["pt-BR"],
+  "npmRebuild": false,
+  "win": { "target": "nsis", "icon": "src/tela/publico/icone.png", "executableName": "divida" },
+  "nsis": {
+    "artifactName": "divida-${version}.${ext}",
+    "oneClick": true,
+    "perMachine": false,
+    "shortcutName": "(Dí)vida"
+  },
+  "publish": { "provider": "github", "owner": "tarcitani2", "repo": "divida" },
+  "releaseInfo": { "releaseNotesFile": "dist/novidades.md" }
+}

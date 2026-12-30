@@ -1,0 +1,46 @@
+{
+  "id": "pombo",
+  "tipo": "sorte",
+  "titulo": "Pombo certeiro",
+  "fala": "Dizem que dá sorte.",
+  "efeito": {
+    "dinheiro": -150
+  },
+  "variacoes": [
+    {
+      "titulo": "Pombo na varanda",
+      "fala": "Ele já paga aluguel?",
+      "efeito": {
+        "dinheiro": -200
+      }
+    },
+    {
+      "titulo": "Pombo no lanche",
+      "fala": "Dividir é bonito.",
+      "efeito": {
+        "dinheiro": -80
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "pombo",
+        "movimento": "persegue-ator",
+        "x": 210,
+        "y": 250,
+        "escala": 1.7,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 200
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}

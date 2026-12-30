@@ -6,26 +6,45 @@
   "efeito": {
     "dinheiro": 1000
   },
-  "zonas": [],
-  "profissoes": [],
-  "interna": false,
+  "variacoes": [
+    {
+      "titulo": "Raspadinha da sorte",
+      "fala": "Raspou até o balcão.",
+      "efeito": {
+        "dinheiro": 300
+      }
+    },
+    {
+      "titulo": "Quase premiada",
+      "fala": "Faltou um limãozinho.",
+      "efeito": {
+        "dinheiro": -50
+      }
+    }
+  ],
   "montagem": {
     "cenario": "comercio",
     "objetos": [
       {
         "peca": "raspadinha",
-        "movimento": "gruda-na-mao"
+        "movimento": "gruda-na-mao",
+        "x": 78,
+        "y": -4,
+        "escala": 1.4
       },
       {
         "peca": "moeda",
         "movimento": "quica",
+        "x": 300,
+        "y": 400,
         "virada": true
       }
     ],
     "ator": {
       "antes": "raspa",
       "susto": "raspa",
-      "depois": "comemora"
+      "depois": "comemora",
+      "x": 122
     },
     "som": {
       "virada": "dinheiro-muito"

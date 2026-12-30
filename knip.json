@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/tela/inicio.ts",
+    "src/app/principal.ts",
+    "src/app/ponte.ts",
+    "ferramentas/*.{ts,mjs}",
+    "ferramentas/{git,arte}/*.{mjs,cjs}",
+    "ferramentas/celular/*.{ts,mjs}",
+    "src/**/*.test.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "ferramentas/**/*.{ts,mjs,cjs}"
+  ]
+}

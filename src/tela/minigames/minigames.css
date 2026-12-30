@@ -1,0 +1,39 @@
+.minigame { position: absolute; inset: 0; }
+.cartela { position: absolute; inset: 24% auto auto 50%; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: calc(var(--u) * 16); width: min(92%, calc(var(--u) * 640)); padding: calc(var(--u) * 16) calc(var(--u) * 24); border-radius: 6px; background: var(--papel); color: var(--tinta); translate: -50%; rotate: -1deg; box-shadow: 0 0 0 calc(var(--u) * 4) var(--traco), 0 0 0 calc(var(--u) * 7) var(--contorno); animation: entra 0.5s var(--pula); }
+.cartela[hidden], .resta[hidden] { display: none; }
+.cartela canvas { width: calc(var(--u) * 170); }
+.cartela h2 { margin: 0; font-size: calc(var(--u) * 42); line-height: 1; }
+.cartela p { margin: 0.3em 0 0; font-size: calc(var(--u) * 23); line-height: 1.2; }
+.contagem { position: absolute; right: calc(var(--u) * -14); top: calc(var(--u) * -46); font-size: calc(var(--u) * 92); font-weight: 400; line-height: 1; color: var(--destaque); -webkit-text-stroke: calc(var(--u) * 10) var(--traco); paint-order: stroke; }
+.resta { position: absolute; top: calc(var(--u) * 92); left: 50%; width: calc(var(--u) * 380); height: calc(var(--u) * 14); background: var(--papel); translate: -50%; box-shadow: 0 0 0 calc(var(--u) * 3) var(--traco), 0 0 0 calc(var(--u) * 5) var(--contorno); }
+.resta i { display: block; height: 100%; background: #e2434b; transform: scaleX(var(--resta, 1)); transform-origin: left; transition: transform 0.12s linear; }
+.controles { position: absolute; inset: auto 0 calc(var(--u) * 22); display: flex; justify-content: space-between; padding: 0 calc(var(--u) * 34); }
+.controles:not(:has(> :nth-child(2))) { justify-content: flex-end; }
+.aperta { display: grid; place-content: center; justify-items: center; gap: 2px; width: calc(var(--u) * 142); height: calc(var(--u) * 142); border: 0; border-radius: 50%; background: var(--cor); color: #fff6e6; font-size: calc(var(--u) * 28); line-height: 1; pointer-events: auto; touch-action: none; user-select: none; text-shadow: 2px 2px 0 var(--traco), -2px -2px 0 var(--traco), 2px -2px 0 var(--traco), -2px 2px 0 var(--traco); box-shadow: 0 0 0 calc(var(--u) * 5) var(--traco), 0 0 0 calc(var(--u) * 8) var(--contorno), inset 0 calc(var(--u) * -13) 0 #1e0a3c40; transition: transform 0.25s cubic-bezier(0.3, 2.6, 0.5, 1); }
+.aperta:hover:enabled { background: var(--cor); color: #fff6e6; }
+.aperta small { font-size: calc(var(--u) * 18); }
+.aperta kbd { min-width: 1.5em; padding: 0 0.4em; border-radius: 5px; background: var(--papel); color: var(--tinta); font: inherit; font-size: calc(var(--u) * 16); line-height: 1.5; text-align: center; text-shadow: none; }
+.aperta[data-baixo] { transform: scale(1.12, 0.84); }
+.aperta.pagar, .aperta.pagar:hover:enabled { background: #2f9d63; }
+.aperta.fugir, .aperta.fugir:hover:enabled { background: #e2434b; }
+.aperta:disabled { opacity: 0.55; }
+.aperta[data-escolhido] { opacity: 1; outline: calc(var(--u) * 5) solid var(--destaque); outline-offset: calc(var(--u) * 9); }
+.minigame[data-fase='acabou'] .controles { visibility: hidden; }
+.premios { position: absolute; inset: auto 0 0; height: 19%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: calc(var(--u) * 6) calc(var(--u) * 22); margin: 0; padding: 0 4%; list-style: none; animation: entra 0.4s var(--pula); }
+.premios[hidden] { display: none; }
+.premios li { min-width: calc(var(--u) * 118); padding: calc(var(--u) * 3) calc(var(--u) * 10); border-bottom: calc(var(--u) * 4) solid var(--cor); text-align: center; font-size: calc(var(--u) * 18); line-height: 1.1; }
+.premios span, .premios b { display: block; font-weight: 400; }
+.premios b { font-size: calc(var(--u) * 24); }
+.premios .ganhou { color: #7be0a0; }
+.premios .perdeu { color: #ff8a8a; }
+/* em pé, o fosso é maior: os botões crescem e se arrumam em duas colunas */
+:root[data-em-pe] {
+  .resta { top: calc(var(--u) * 32); }
+  .controles { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-evenly; gap: calc(var(--u) * 26); padding: 0; }
+  .controles:not(:has(> :nth-child(2))) { grid-template-columns: auto; }
+  .aperta { width: calc(var(--u) * 196); height: calc(var(--u) * 196); font-size: calc(var(--u) * 40); }
+  .aperta small { font-size: calc(var(--u) * 26); }
+  .premios { height: 34%; gap: calc(var(--u) * 14) calc(var(--u) * 26); }
+  .premios li { min-width: calc(var(--u) * 150); font-size: calc(var(--u) * 26); }
+  .premios b { font-size: calc(var(--u) * 34); }
+}

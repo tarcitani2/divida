@@ -1,0 +1,58 @@
+{
+  "id": "calouros",
+  "tipo": "aposta",
+  "titulo": "Show de calouros",
+  "pergunta": "Te inscreveram no concurso.",
+  "opcoes": [
+    "Vender ingresso",
+    "Subir e cantar"
+  ],
+  "seguro": "Vinte ingressos, zero desafinos.",
+  "ganhou": "O júri chorou!",
+  "perdeu": "O júri chorou de dor.",
+  "variacoes": [
+    {
+      "titulo": "Concurso de dança",
+      "pergunta": "Só você sabe a coreografia.",
+      "opcoes": [
+        "Alugar a caixa de som",
+        "Dançar no meio"
+      ],
+      "seguro": "A caixa dança por você.",
+      "ganhou": "Pediram bis!",
+      "perdeu": "Pediram pra parar."
+    },
+    {
+      "titulo": "Campeonato de careta",
+      "pergunta": "A concorrência está feia.",
+      "opcoes": [
+        "Ser o jurado",
+        "Competir"
+      ],
+      "seguro": "Jurado sai bonito na foto.",
+      "ganhou": "Nem precisou fazer careta!",
+      "perdeu": "Perdeu pra um bebê."
+    }
+  ],
+  "montagem": {
+    "cenario": "boteco",
+    "objetos": [
+      {
+        "peca": "trofeu",
+        "movimento": "sobe-do-chao",
+        "x": 300,
+        "y": 402,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "x": 150
+    },
+    "som": {
+      "virada": "plateia-ooh"
+    }
+  }
+}

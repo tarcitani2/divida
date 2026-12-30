@@ -1,0 +1,38 @@
+{
+  "id": "golpe",
+  "tipo": "reviravolta",
+  "lado": "perde",
+  "titulo": "Caiu no golpe",
+  "fala": "O príncipe não era príncipe.",
+  "variacoes": [
+    {
+      "titulo": "Prêmio falso",
+      "fala": "Mas a moça era tão educada."
+    },
+    {
+      "titulo": "Pirâmide",
+      "fala": "Você era a base."
+    }
+  ],
+  "montagem": {
+    "cenario": "escritorio",
+    "objetos": [
+      {
+        "peca": "envelope",
+        "movimento": "treme",
+        "x": 294,
+        "y": 280,
+        "escala": 2,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "comemora",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "papel-rasga"
+    }
+  }
+}

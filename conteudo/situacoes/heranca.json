@@ -1,0 +1,46 @@
+{
+  "id": "heranca",
+  "tipo": "sorte",
+  "titulo": "Herança",
+  "fala": "Tio de quem?",
+  "efeito": {
+    "dinheiro": 800
+  },
+  "variacoes": [
+    {
+      "titulo": "Cofre na parede",
+      "fala": "E a casa era alugada.",
+      "efeito": {
+        "dinheiro": 700
+      }
+    },
+    {
+      "titulo": "Cofre vazio",
+      "fala": "O chaveiro cobrou caro.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "escritorio",
+    "objetos": [
+      {
+        "peca": "cofre",
+        "movimento": "cai-do-alto",
+        "x": 300,
+        "y": 400,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "cima",
+      "x": 130
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

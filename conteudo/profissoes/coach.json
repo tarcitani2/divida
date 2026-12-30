@@ -1,0 +1,14 @@
+{
+  "id": "coach",
+  "nome": "Coach",
+  "salario": 150,
+  "objeto": "megafone",
+  "cenario": "comercio",
+  "vantagem": {
+    "texto": "Nunca é prejuízo, é lição: Reviravolta ruim cai pela metade",
+    "motivo": "reviravolta",
+    "quando": "perde",
+    "fator": 0.5
+  },
+  "fala": "Você não fracassou, você faturou menos."
+}

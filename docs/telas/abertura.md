@@ -1,7 +1,7 @@
 # Abertura
 
 Duas vinhetas em silhueta, com os mesmos ratos e o mesmo motor dos loadings. Depois entra a tela de título.
-Referência funcionando: `turma/referencia/tudo-junto/loading/abertura/`.
+Código: `src/tela/loading/abertura/`, com o interruptor em `src/tela/loading/interruptor.ts`.
 
 | Vinheta | Dura | Piada |
 |---|---|---|
@@ -18,7 +18,7 @@ Referência funcionando: `turma/referencia/tudo-junto/loading/abertura/`.
 - Grafia: "Tarcitani Studios" e "Claude AI", sem acento. Só texto: nenhum logotipo ou mascote.
 - Sem porcentagem: não é loading.
 - O carregamento de verdade acontece por trás dela.
-- Endereço terminado em `#direto` pula a abertura, para testar mais rápido.
+- Endereço terminado em `#direto` pula a abertura, para testar mais rápido. `#teste` vai além: `docs/arquitetura/modo-teste.md`.
 
 ## Som
 

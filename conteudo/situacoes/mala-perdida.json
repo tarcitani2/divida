@@ -1,0 +1,46 @@
+{
+  "id": "mala-perdida",
+  "tipo": "sorte",
+  "titulo": "Mala perdida",
+  "fala": "Foi pra Cuiabá sozinha.",
+  "efeito": {
+    "dinheiro": -400
+  },
+  "variacoes": [
+    {
+      "titulo": "Excesso de bagagem",
+      "fala": "Veste três casacos.",
+      "efeito": {
+        "dinheiro": -180
+      }
+    },
+    {
+      "titulo": "Mala trocada",
+      "fala": "Serviu direitinho.",
+      "efeito": {
+        "dinheiro": 300
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "comercio",
+    "objetos": [
+      {
+        "peca": "mala",
+        "movimento": "vai-embora",
+        "x": 290,
+        "y": 400,
+        "escala": 1.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "aponta",
+      "x": 140
+    },
+    "som": {
+      "virada": "voo-sobe"
+    }
+  }
+}

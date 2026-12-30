@@ -1,0 +1,46 @@
+{
+  "id": "transferencia",
+  "tipo": "sorte",
+  "titulo": "Depósito misterioso",
+  "fala": "E ninguém pediu de volta.",
+  "efeito": {
+    "dinheiro": 400
+  },
+  "variacoes": [
+    {
+      "titulo": "Estorno do nada",
+      "fala": "Nem sabia que pagava isso.",
+      "efeito": {
+        "dinheiro": 250
+      }
+    },
+    {
+      "titulo": "Pontos esquecidos",
+      "fala": "Três anos juntando.",
+      "efeito": {
+        "dinheiro": 150
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "sala",
+    "objetos": [
+      {
+        "peca": "celular",
+        "movimento": "treme",
+        "x": 296,
+        "y": 300,
+        "escala": 2.4,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "cima",
+      "x": 150
+    },
+    "som": {
+      "virada": "dinheiro-muito"
+    }
+  }
+}

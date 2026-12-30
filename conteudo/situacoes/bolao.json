@@ -1,0 +1,58 @@
+{
+  "id": "bolao",
+  "tipo": "aposta",
+  "titulo": "Bolão da firma",
+  "pergunta": "Vai entrar no bolão?",
+  "opcoes": [
+    "Cobrar a taxa",
+    "Comprar dez cotas"
+  ],
+  "seguro": "A taxa é que é o prêmio.",
+  "ganhou": "Avisa que não volta segunda!",
+  "perdeu": "Acertaram sem você.",
+  "variacoes": [
+    {
+      "titulo": "Amigo secreto",
+      "pergunta": "O sorteio está combinado?",
+      "opcoes": [
+        "Guardar os papéis",
+        "Trocar o seu"
+      ],
+      "seguro": "Papel guardado, troco no bolso.",
+      "ganhou": "Tirou o chefe rico!",
+      "perdeu": "Tirou você mesmo."
+    },
+    {
+      "titulo": "Vaquinha",
+      "pergunta": "Falta alguém pra fechar.",
+      "opcoes": [
+        "Ser o tesoureiro",
+        "Bancar tudo"
+      ],
+      "seguro": "Tesoureiro nunca paga.",
+      "ganhou": "Devolveram em dobro!",
+      "perdeu": "Devolver o quê?"
+    }
+  ],
+  "montagem": {
+    "cenario": "escritorio",
+    "objetos": [
+      {
+        "peca": "envelope",
+        "movimento": "cresce",
+        "x": 296,
+        "y": 280,
+        "escala": 1.8,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "cima",
+      "x": 150
+    },
+    "som": {
+      "virada": "pancada-papel"
+    }
+  }
+}

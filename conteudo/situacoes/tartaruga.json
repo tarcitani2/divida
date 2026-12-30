@@ -1,0 +1,58 @@
+{
+  "id": "tartaruga",
+  "tipo": "aposta",
+  "titulo": "Corrida de tartaruga",
+  "pergunta": "A Ligeirinha está inscrita.",
+  "opcoes": [
+    "Vender pipoca",
+    "Apostar nela"
+  ],
+  "seguro": "Pipoca sempre vence.",
+  "ganhou": "Vitória por um pescoço!",
+  "perdeu": "Ela parou pra descansar.",
+  "variacoes": [
+    {
+      "titulo": "Tartaruga favorita",
+      "pergunta": "Todo mundo apostou na outra.",
+      "opcoes": [
+        "Segurar o apito",
+        "Ir contra todos"
+      ],
+      "seguro": "Juiz não perde nunca.",
+      "ganhou": "A zebra era uma tartaruga!",
+      "perdeu": "Todo mundo tinha razão."
+    },
+    {
+      "titulo": "Revanche",
+      "pergunta": "A Ligeirinha treinou a semana toda.",
+      "opcoes": [
+        "Vender água",
+        "Dobrar a aposta"
+      ],
+      "seguro": "Sede é garantida.",
+      "ganhou": "Nove minutos. Recorde!",
+      "perdeu": "Treinou dormindo."
+    }
+  ],
+  "montagem": {
+    "cenario": "quintal",
+    "objetos": [
+      {
+        "peca": "tartaruga",
+        "movimento": "atravessa",
+        "x": 200,
+        "y": 402,
+        "escala": 1.7,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "torce",
+      "susto": "desespero",
+      "x": 120
+    },
+    "som": {
+      "virada": "apito"
+    }
+  }
+}

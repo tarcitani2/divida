@@ -1,0 +1,46 @@
+{
+  "id": "geladeira",
+  "tipo": "sorte",
+  "titulo": "Geladeira pifou",
+  "fala": "O feijão virou sopa.",
+  "efeito": {
+    "dinheiro": -600
+  },
+  "variacoes": [
+    {
+      "titulo": "Geladeira barulhenta",
+      "fala": "É ela ou você roncando?",
+      "efeito": {
+        "dinheiro": -200
+      }
+    },
+    {
+      "titulo": "Freezer esquecido",
+      "fala": "Picolé de feijão.",
+      "efeito": {
+        "dinheiro": -150
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "cozinha",
+    "objetos": [
+      {
+        "peca": "geladeira",
+        "movimento": "desmonta",
+        "x": 292,
+        "y": 404,
+        "escala": 1.25,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "pensa",
+      "susto": "desespero",
+      "x": 140
+    },
+    "som": {
+      "virada": "pancada-lata"
+    }
+  }
+}

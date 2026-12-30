@@ -22,17 +22,21 @@ Fechou o app de quem hospeda, a sala cai para todos; a partida fica salva no PC 
 - Na primeira vez, o Windows pergunta sobre o firewall. Avise antes, em linguagem simples.
 - Rede virtual nem sempre repassa anúncio. Testar no Radmin e no Hamachi na Fase 2; se falhar, código e link continuam valendo.
 
-O link sai de um túnel temporário (`cloudflared`), sem conta e sem custo; o endereço muda a cada vez.
+O link sai de um túnel temporário (`cloudflared`), sem conta e sem custo; o endereço muda a cada vez. O app baixa uma versão fixa, confere o SHA-256 e só mostra o link depois de conseguir abri-lo: já levou de 17 segundos a 11 minutos. Código da sala = começo do endereço, antes de `.trycloudflare.com`.
 
 O link temporário é um serviço de teste da Cloudflare, sem garantia de disponibilidade e com limite de 200 pedidos simultâneos. Para 12 pessoas em WebSocket sobra. Ele não aceita Server-Sent Events: use só WebSocket.
 
-O Banco Imobiliário da turma já resolveu esse problema com um ponto de encontro próprio. Consulte aquela solução antes de inventar outra.
+O Banco Imobiliário da turma tem um ponto de encontro próprio, que abre em menos de 1 segundo e pede uma conta gratuita na Cloudflare, do dono do projeto. Se a demora do túnel incomodar, é o próximo passo.
 
 ## Escolha de personagem
 
 - O servidor manda para todos quem está **olhando** cada personagem e quem já **pegou**. Olhar é livre; pegar é de quem o servidor recebeu primeiro.
 - Tentou pegar um ocupado? Recusa, com o nome do dono. Pegar outro solta o anterior.
 - A partida começa quando todos pegaram, por ordem do dono da sala.
+
+## Duas portas
+
+A janela do app usa uma porta só deste PC (45869): quem entra por ela é o **dono**. Os convidados usam outra (45870), aberta só enquanto a sala está aberta, inclusive pelo túnel, e nunca têm poder de dono. Porta ocupada: o jogo pega outra livre. O anúncio sai na 45871, por UDP.
 
 ## Regras das mensagens
 

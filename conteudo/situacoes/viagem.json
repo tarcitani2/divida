@@ -1,0 +1,55 @@
+{
+  "id": "viagem",
+  "tipo": "mista",
+  "titulo": "Viagem barata",
+  "pergunta": "Saiu uma promoção de madrugada.",
+  "opcoes": [
+    "Excursão de ônibus",
+    "Oito escalas"
+  ],
+  "ganhou": "Voltou bronzeado e rico!",
+  "perdeu": "Conheceu oito aeroportos.",
+  "variacoes": [
+    {
+      "titulo": "Pousada do conhecido",
+      "pergunta": "Ele jurou que é pé na areia.",
+      "opcoes": [
+        "Uma noite",
+        "O mês inteiro"
+      ],
+      "ganhou": "Pagaram pra você ficar!",
+      "perdeu": "A areia era da obra."
+    },
+    {
+      "titulo": "Guia turístico",
+      "pergunta": "Um grupo pediu a sua ajuda.",
+      "opcoes": [
+        "Mostrar a praça",
+        "Inventar um passeio"
+      ],
+      "ganhou": "Deram gorjeta em outra moeda!",
+      "perdeu": "Se perdeu com eles."
+    }
+  ],
+  "montagem": {
+    "cenario": "praia",
+    "objetos": [
+      {
+        "peca": "mala",
+        "movimento": "quica",
+        "x": 296,
+        "y": 402,
+        "escala": 1.5,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "danca",
+      "susto": "cima",
+      "x": 140
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}

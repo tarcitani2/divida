@@ -1,0 +1,43 @@
+{
+  "id": "resgate-pago",
+  "titulo": "Boia furada",
+  "fala": "Quem salva o salva-vidas?",
+  "tipo": "sorte",
+  "efeito": {
+    "dinheiro": -350
+  },
+  "profissoes": [
+    "salva-vidas"
+  ],
+  "variacoes": [
+    {
+      "titulo": "Protetor vencido",
+      "fala": "Camarão em serviço.",
+      "efeito": {
+        "dinheiro": -200
+      }
+    }
+  ],
+  "montagem": {
+    "cenario": "rua-noite",
+    "objetos": [
+      {
+        "peca": "boia",
+        "movimento": "cai-do-alto",
+        "x": 204,
+        "y": 200,
+        "escala": 2.6,
+        "virada": true
+      }
+    ],
+    "ator": {
+      "antes": "acena",
+      "susto": "desespero",
+      "depois": "murcho",
+      "x": 204
+    },
+    "som": {
+      "virada": "pancada-mole"
+    }
+  }
+}
