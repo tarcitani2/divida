@@ -87,6 +87,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .ultimas { bottom: calc(var(--jh) * 0.03); gap: calc(var(--base) * 1.4); }
 .ultimas button { width: 64px; height: 64px; border-radius: 50%; font-size: calc(var(--base) * 1.5); }
 .estreia { position: fixed; inset: 0; z-index: 10; width: var(--jw); height: var(--jh); margin: auto; touch-action: none; }
+.estreia .botao { position: absolute; top: calc(var(--jh) * 0.36); left: 50%; translate: -50%; }
+:root[data-em-pe] .estreia .botao { top: auto; bottom: calc(var(--jh) * 0.08); }
 .convite.botao { position: absolute; bottom: calc(var(--jh) * 0.13); left: 50%; translate: -50%; }
 .focinho { position: fixed; top: 0; left: 0; z-index: 9; width: 176px; height: 110px; pointer-events: none; transform-origin: 150px 54px; will-change: transform; }
 

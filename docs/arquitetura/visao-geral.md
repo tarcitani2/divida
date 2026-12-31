@@ -38,7 +38,7 @@ src/
     loading/       uma cena por arquivo
 arte/              biblioteca/ de peças, catálogo, entrada/ e folhas/ geradas
 som/               musica/, efeitos/, vozes/ e entrada/
-ferramentas/       scripts de arte, conferência, celular e versão portátil
+ferramentas/       scripts de arte, conferência, navegador, celular e versão portátil
 docs/              um assunto por arquivo
 turma/             os amigos: arte, dados e piadas internas; e os protótipos
 ```

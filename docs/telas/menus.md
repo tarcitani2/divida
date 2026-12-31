@@ -34,7 +34,7 @@ Quem troca de tela é só o `navegador.ts`: desmonta, toca o loading, monta. Tel
 |---|---|
 | Abertura | Duas vinhetas; ver `docs/telas/abertura.md` |
 | Título | Marca, começar, sair |
-| Principal | Criar sala, procurar sala, jogar neste PC, configurações, versão |
+| Principal | Criar sala, procurar sala, jogar neste PC, configurações, tela inicial, versão |
 | Criar sala | Nome, senha, valores |
 | Procurar sala | Lista de salas da rede, procurar de novo, entrar com código, senha |
 | Sala | Escolha de personagem, quem está na sala, código, começar |
