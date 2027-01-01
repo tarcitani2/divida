@@ -111,7 +111,9 @@ li.perdeu { animation: sacode 0.5s; }
   .varal { inset: calc(var(--u) * 16 + 44px) 8px auto; flex-wrap: wrap; }
   .varal::before { display: none; }
   .abre-teste { top: calc(var(--u) * 14); right: calc(var(--u) * 28 + max(44px, var(--u) * 46)); }
-  .ingresso { bottom: calc(var(--u) * 110 + var(--t) * 185); }
+  .ingresso { bottom: calc(var(--u) * 270); }
+  /* a pergunta precisa de lugar embaixo; sem ela, o cartão não chega perto de quem está no mapa */
+  .hud:has(.escolhas:not([hidden]) p) .ingresso { bottom: calc(var(--u) * 110 + var(--t) * 185); }
   .varal:has(li:nth-child(9)):not([data-cheio='true']) li { flex-basis: calc(var(--u) * 100); }
   .escolhas { inset: auto 3vw calc(var(--u) * 24); align-items: stretch; gap: calc(var(--u) * 14); }
   .escolhas .placa { flex: 1 1 0; align-content: center; padding-inline: calc(var(--u) * 10); }

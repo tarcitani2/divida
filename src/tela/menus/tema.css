@@ -126,6 +126,7 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .personagem[aria-pressed='true'] small:not(:empty), .personagem:disabled small { background: #fff; color: var(--noite); }
 .gente { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 0; padding: 0; list-style: none; }
 .gente button { min-height: 32px; padding: 0 10px; }
+#jogo[data-tela='escolha'] > p { text-wrap: balance; text-align: center; }
 #jogo[data-tela='escolha'] .pe { justify-content: center; gap: 0 clamp(120px, var(--jh) * 0.28, 260px); }
 #jogo[data-tela='escolha'] p { justify-self: center; text-align: center; }
 .convite:not(.botao) { justify-self: center; max-width: 980px; padding: 0 var(--vao); border: 2px solid var(--contorno); border-radius: 10px; background: #0d0826c0; }
