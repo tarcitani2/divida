@@ -244,11 +244,12 @@ const suave = (v: number) => {
 function criaPlaca(peca: (id: string) => Texture, { titulo, valor, resultado }: Ato) {
   const raiz = new Container({ x: 200, y: 102 })
   const texto = (t: string, y: number, fill: number) => {
-    const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 21, fill } })
+    const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 20, fill } })
     e.anchor.set(0.5)
+    e.scale.set(Math.min(1, 172 / e.width)) // título comprido encolhe para caber no papel
     e.position.set(4, y)
     return e
   }
-  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -13, 0x1c1440), texto(resultado, 9, valor < 0 ? 0xc4303a : 0x1f6d4a))
+  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -9, 0x1c1440), texto(resultado, 11, valor < 0 ? 0xc4303a : 0x1f6d4a))
   return raiz
 }

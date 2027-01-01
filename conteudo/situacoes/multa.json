@@ -29,8 +29,8 @@
         "peca": "envelope",
         "movimento": "cai-do-alto",
         "x": 204,
-        "y": 204,
-        "escala": 1.7,
+        "y": 174,
+        "escala": 1.5,
         "virada": true
       }
     ],
