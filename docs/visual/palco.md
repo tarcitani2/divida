@@ -19,7 +19,7 @@ Onde cada situação acontece. A ação cabe em 400 × 480 unidades no centro; o
 |---|---|
 | Chão do personagem | altura 404 a 406 |
 | Personagem no centro | 1,5 a 1,7 vezes o tamanho base |
-| Placa do título | centro em 200, altura 102 |
+| Placa do título | centro em 200, altura 86: acima do letreiro da lotérica |
 | Peça que cai na cabeça | pousa em cima: a base não passa da altura 250, para o rosto aparecer na reação |
 | Fala final | balão de alguém da plateia; balão nunca tapa Zoar nem Ajudar |
 | Escala do palco em tela larga | 0,87, para sobrar o fosso |

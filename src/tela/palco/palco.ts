@@ -242,7 +242,7 @@ const suave = (v: number) => {
 }
 
 function criaPlaca(peca: (id: string) => Texture, { titulo, valor, resultado }: Ato) {
-  const raiz = new Container({ x: 200, y: 102 })
+  const raiz = new Container({ x: 200, y: 86 })
   const texto = (t: string, y: number, fill: number) => {
     const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 20, fill } })
     e.anchor.set(0.5)
