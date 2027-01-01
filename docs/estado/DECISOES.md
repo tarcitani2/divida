@@ -75,3 +75,4 @@ Só o que foi decidido. Uma linha cada. Mudou? Edite a linha e a data.
 | D68 | 30/12/2026 | Um repositório só, público, com os amigos dentro. Sai o pacote cifrado, a senha da turma e o `divida-turma` | G |
 | D69 | 30/12/2026 | Os amigos começam escondidos e um código na tela inicial os libera, por setas ou WASD, com animação | G |
 | D70 | 30/12/2026 | No celular, o código é feito deslizando o dedo. Na sala online, vale o PC do dono. O PC lembra | IA, aprovado pelo G |
+| D71 | 01/01/2027 | A aba do navegador lembra a senha da sala até fechar, para o celular que recarrega sozinho voltar à mesa | IA |

@@ -15,7 +15,7 @@
     "monta": "node ferramentas/monta.mjs",
     "start": "npm run monta && electron .",
     "test": "vitest run",
-    "navegador": "vite build --logLevel warn && node --test ferramentas/navegador/titulo.ts ferramentas/navegador/partida.ts",
+    "navegador": "vite build --logLevel warn && node --test ferramentas/navegador/titulo.ts ferramentas/navegador/partida.ts ferramentas/navegador/convidado.ts",
     "celular": "node ferramentas/celular/monta.mjs --abre",
     "pinta": "electron ferramentas/arte/pinta-pecas.cjs && electron ferramentas/arte/pinta-ilha.cjs",
     "simula": "node ferramentas/simula.ts",

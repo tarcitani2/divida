@@ -2,7 +2,7 @@
 
 Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
-**Atualizado em:** 30/12/2026
+**Atualizado em:** 01/01/2027
 
 ## Onde estamos
 
@@ -15,7 +15,7 @@ Substitua este texto ao fim de cada tarefa. Máximo de 40 linhas.
 
 ## Próxima tarefa
 
-**Decidir a publicação da 0.10.1.** O ramo local `polimento-estreia` conserta a festa dos amigos (Enter, volume, toque, nomes, luz) e a volta à tela inicial. Pronto e testado, sem envio nem versão nova.
+**Decidir a publicação da 0.10.1.** O ramo local `polimento-estreia` conserta a festa dos amigos, a volta à tela inicial, o rosto tapado em seis cenas, a letra e as sobreposições da partida, e o celular que recarrega. Pronto e testado, sem envio nem versão nova.
 
 **Noite de teste com a turma**, com o roteiro de `docs/game-design/equilibrio.md`. Depois dela, corrigir e fechar a 1.0.
 
