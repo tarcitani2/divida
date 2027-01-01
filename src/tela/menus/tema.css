@@ -13,6 +13,8 @@
   --pula: cubic-bezier(0.3, 2.2, 0.5, 1);
   /* 1px numa tela de 720 de altura; o que é da partida mede por aqui */
   --u: min(var(--jh) / 720, var(--jw) / 1120);
+  /* a letra da partida: segue a opção "Letra" e, na tela pequena, para de encolher antes de sumir */
+  --t: max(var(--u) * var(--letra), 0.72px);
   --base: calc(clamp(16px, var(--jh) * 0.026, 26px) * var(--letra));
   --recuo: clamp(44px, var(--jh) * 0.1, 120px);
   --rabisco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 8C40 2 70 11 104 6s66-4 93 1c-30-1-60 3-92 4S40 8 5 12z' fill='%23000'/%3E%3C/svg%3E");
@@ -120,7 +122,7 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .personagem[aria-pressed='true'] .retrato, .personagem:disabled .retrato { filter: none; }
 .personagem::before { content: ''; position: absolute; inset: -30% -4% 1.6em; background: linear-gradient(#ffffff08, #ffffff55); clip-path: polygon(44% 0, 56% 0, 94% 100%, 6% 100%); opacity: 0; }
 .personagem[aria-pressed='true']::before, .personagem:disabled::before { opacity: 1; animation: acende 0.3s steps(3); }
-.personagem small { min-height: 1.35em; padding: 0 0.6em; border-radius: 46% 54% 50% 50% / 62% 48% 58% 44%; overflow-wrap: anywhere; }
+.personagem small { min-height: 1.35em; padding: 0.1em 0.9em; line-height: 1.05; border-radius: 46% 54% 50% 50% / 62% 48% 58% 44%; overflow-wrap: anywhere; }
 .personagem[aria-pressed='true'] small:not(:empty), .personagem:disabled small { background: #fff; color: var(--noite); }
 .gente { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 0; padding: 0; list-style: none; }
 .gente button { min-height: 32px; padding: 0 10px; }
@@ -137,9 +139,9 @@ dialog pre { max-height: 45vh; overflow: auto; font: inherit; white-space: pre-w
 progress { width: 100%; }
 
 /* balão de fala, no palco e na cerimônia */
-.fala { position: absolute; z-index: 1; margin: 0; padding: calc(var(--u) * 4) calc(var(--u) * 12); border-bottom: calc(var(--u) * 4) solid var(--cor); border-radius: calc(var(--u) * 8); background: var(--papel); color: var(--tinta); font-size: calc(var(--u) * 19); white-space: nowrap; box-shadow: 0 0 0 calc(var(--u) * 2.5) var(--traco); translate: -50% -100%; animation: entra 0.3s cubic-bezier(0.2, 1.8, 0.5, 1); }
+.fala { position: absolute; z-index: 1; margin: 0; padding: calc(var(--u) * 4) calc(var(--u) * 12); border-bottom: calc(var(--u) * 4) solid var(--cor); border-radius: calc(var(--u) * 8); background: var(--papel); color: var(--tinta); font-size: calc(var(--t) * 19); white-space: nowrap; box-shadow: 0 0 0 calc(var(--u) * 2.5) var(--traco); translate: -50% -100%; animation: entra 0.3s cubic-bezier(0.2, 1.8, 0.5, 1); }
 .fala::after { content: ''; position: absolute; top: 100%; left: 50%; width: calc(var(--u) * 16); height: calc(var(--u) * 11); margin-top: calc(var(--u) * 3); background: var(--traco); clip-path: polygon(0 0, 100% 0, 50% 100%); translate: -50%; }
-.fala.final { z-index: 2; width: max-content; max-width: calc(var(--jw) * 0.94); white-space: normal; text-align: center; line-height: 1.15; font-size: calc(var(--u) * 28); }
+.fala.final { z-index: 2; width: max-content; max-width: calc(var(--jw) * 0.94); white-space: normal; text-align: center; line-height: 1.15; font-size: calc(var(--t) * 28); }
 
 /* antes da abertura */
 .escuro { position: fixed; inset: 0; z-index: 12; display: grid; place-content: center; justify-items: center; gap: 28px; background: #000; color: #7d7399; transition: background 0.3s; }
@@ -158,7 +160,7 @@ progress { width: 100%; }
   .titulo:not(.mini) { font-size: min(var(--base) * 2.6, var(--jw) * 0.12); }
   .linha { grid-template-columns: 1fr; gap: 0; }
   .opcao { padding: 0 0.5em; }
-  #jogo .elenco { --alto: calc(var(--jh) * 0.095); grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: calc(var(--jh) * 0.02); }
+  #jogo .elenco { --alto: calc(var(--jh) * 0.095); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--jh) * 0.02) 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .botao b, .titulo b, .marca b, #jogo > .botao { animation: none !important; } }
 @keyframes entra { from { transform: scale(0.7) rotate(-3deg); opacity: 0; } }

@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import type { Pedido } from '../../src/contratos/mensagens.ts'
 import { ligaServidor } from '../../src/servidor/servidor.ts'
 
 const RAIZ = join(import.meta.dirname, '../..')
@@ -21,16 +22,23 @@ interface Aparelho {
   toque?: boolean
   /** "reduzir movimento" ligado no sistema */
   calmo?: boolean
+  /** o que vai depois do #: por padrão, direto no menu */
+  endereco?: string
+  /** escolhas guardadas no aparelho, como `pref-letra` */
+  guardado?: Record<string, string>
+  /** senha de uma sala aberta por outro dono: o navegador chega como convidado */
+  sala?: string
 }
 
 export const dorme = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms))
 
-/** Abre o jogo já no menu, num navegador escondido e com dados só dele. */
-export async function abreJogo({ largura = 1280, altura = 720, toque = false, calmo = false }: Aparelho = {}) {
+/** Abre o jogo já no menu, ou numa cena do modo teste, num navegador escondido e com dados só dele. */
+export async function abreJogo({ largura = 1280, altura = 720, toque = false, calmo = false, endereco = 'direto', guardado = {}, sala }: Aparelho = {}) {
   if (!NAVEGADOR) throw new Error('Não achei o Edge nem o Chrome neste PC.')
   const pasta = mkdtempSync(join(tmpdir(), 'divida-navegador-'))
   const dados = join(pasta, 'dados')
   const servidor = await ligaServidor({ raiz: RAIZ, dados, portas: { particular: 0, aberta: 0 } })
+  const dono = sala === undefined ? null : await abreSala(servidor.porta, sala)
   const programa = spawn(NAVEGADOR, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${join(pasta, 'perfil')}`, '--no-first-run', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] })
   const porta = await new Promise<string>((ok) => {
     let saida = ''
@@ -65,17 +73,21 @@ export async function abreJogo({ largura = 1280, altura = 720, toque = false, ca
   const dedo = (type: string, pontos: [number, number][]) => manda('Input.dispatchTouchEvent', { type, touchPoints: pontos.map(([x, y]) => ({ x, y })) })
 
   await manda('Runtime.enable')
+  await manda('Page.enable')
+  await manda('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.protocol === 'http:') Object.assign(localStorage, ${JSON.stringify(guardado)})` })
   await manda('Emulation.setDeviceMetricsOverride', { width: largura, height: altura, deviceScaleFactor: 1, mobile: toque })
   if (toque) await manda('Emulation.setTouchEmulationEnabled', { enabled: true })
   if (calmo) await manda('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
-  await manda('Page.navigate', { url: `http://127.0.0.1:${servidor.porta}/#direto` })
-  await ate(`document.querySelector('#jogo')?.dataset.tela === 'principal' && !!document.querySelector('#jogo button')`)
+  await manda('Page.navigate', { url: `http://127.0.0.1:${dono ? servidor.portaAberta() : servidor.porta}/#${endereco}` })
+  await ate(`!!document.querySelector('#jogo button')`)
 
   return {
     dados,
     erros,
     ve,
     ate,
+    dono,
+    recarrega: () => manda('Page.reload'),
     async tecla(key: string) {
       const qual = { key, windowsVirtualKeyCode: CODIGOS[key] ?? key.toUpperCase().charCodeAt(0) }
       await manda('Input.dispatchKeyEvent', { type: 'keyDown', ...qual, ...(key === 'Enter' ? { text: '\r' } : {}) })
@@ -101,8 +113,21 @@ export async function abreJogo({ largura = 1280, altura = 720, toque = false, ca
       const saiu = new Promise((ok) => programa.once('exit', ok))
       await manda('Browser.close')
       await saiu
+      dono?.fecha()
       servidor.desliga()
       rmSync(pasta, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
     },
   }
+}
+
+/** O dono da sala, sem tela: só o que ele pede ao servidor. */
+async function abreSala(porta: number, senha: string) {
+  const fio = new WebSocket(`ws://127.0.0.1:${porta}/ws`)
+  await new Promise((ok) => (fio.onopen = ok))
+  const pede = (p: Pedido) => fio.send(JSON.stringify(p))
+  const aberta = new Promise<void>((ok) => (fio.onmessage = ({ data }) => (JSON.parse(String(data)) as { aberta?: unknown }).aberta && ok()))
+  pede({ tipo: 'ola', chave: 'dono-de-mentira-do-teste', apelido: 'Dono', senha: '' })
+  pede({ tipo: 'abrir', nome: 'Sala do teste', senha })
+  await aberta
+  return { pede, fecha: () => fio.close() }
 }
