@@ -17,7 +17,7 @@
 .aperta.pagar, .aperta.pagar:hover:enabled { background: #2f9d63; }
 .aperta.fugir, .aperta.fugir:hover:enabled { background: #e2434b; }
 .aperta:disabled { opacity: 0.55; }
-.aperta[data-escolhido] { opacity: 1; outline: calc(var(--u) * 5) solid var(--destaque); outline-offset: calc(var(--u) * 9); }
+.aperta[data-escolhido] { opacity: 1; outline: calc(var(--u) * 4) solid var(--destaque); outline-offset: calc(var(--u) * 8); }
 .minigame[data-fase='acabou'] .controles { visibility: hidden; }
 .premios { position: absolute; inset: auto 0 0; height: 19%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: calc(var(--u) * 6) calc(var(--u) * 22); margin: 0; padding: 0 4%; list-style: none; animation: entra 0.4s var(--pula); }
 .premios[hidden] { display: none; }
@@ -38,7 +38,7 @@
 /* em pé, o fosso é maior: os botões crescem e se arrumam em duas colunas */
 :root[data-em-pe] {
   .resta { top: calc(var(--u) * 32); }
-  .controles { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-evenly; gap: calc(var(--u) * 26); padding: 0; }
+  .controles { bottom: calc(var(--u) * 22); display: grid; grid-template-columns: repeat(2, auto); justify-content: space-evenly; gap: calc(var(--u) * 26); padding: 0; }
   .controles:not(:has(> :nth-child(2))) { grid-template-columns: auto; }
   .aperta { width: calc(var(--u) * 196); height: calc(var(--u) * 196); font-size: calc(var(--t) * 40); }
   .aperta small { font-size: calc(var(--t) * 26); }

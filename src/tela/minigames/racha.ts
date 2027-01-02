@@ -46,6 +46,8 @@ export const racha: Jogo<VistaRacha> = {
     let revelou = -1
     let prontos = 0
     return {
+      // mesa cheia no celular: os nomes se alternam em duas alturas
+      nome: (i) => (vao < 50 && i % 2 ? 15 : 3),
       atualiza(vista, t) {
         const fim = vista?.revelado
         if (fim && revelou < 0) {

@@ -41,7 +41,7 @@ export const onibus: Jogo<VistaOnibus> = {
     let caidos = 0
     return {
       // com três filas, o nome da fila de trás cairia no rosto da fila da frente
-      nome: (i) => (filas > 2 && fila(i) === 0 ? -(121 * tamanho + 32) : 3),
+      nome: (i) => (filas > 2 && fila(i) === 0 ? -(121 * tamanho + 40) : 3),
       atualiza(vista, t, dt, fim) {
         const parte = fim > 1.5 ? (fim - 1.5) ** 2 * 420 : 0
         carro.position.set(ponto + parte, 408 + Math.sin(t * 19) * (vista ? 1.2 : 0.4))
