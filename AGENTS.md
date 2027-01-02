@@ -68,6 +68,7 @@ O nome se escreve **(Dí)vida**; em pasta, repositório e identificador, `divida
 | `npm start` | Monta e abre o app de Windows, com partidas numa pasta só de desenvolvimento |
 | `npm test` | Testes |
 | `npm run navegador` | Testa tela inicial, partida e convidado num navegador de verdade |
+| `npm run espacamento` | Mede o espaçamento de tudo, em oito tamanhos de tela; leva uns dez minutos. `-- menu pe` mede só um momento e um aparelho |
 | `npm run confere` | Tipos, código sem uso, documentos e acervo |
 | `npm run celular` | Monta o jogo numa moldura de celular e abre no navegador |
 | `npm run portatil` | Junta o repositório inteiro num zip que roda sem instalar, em `portatil/` |

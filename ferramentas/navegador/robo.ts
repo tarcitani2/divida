@@ -111,8 +111,10 @@ export async function abreJogo({ largura = 1280, altura = 720, toque = false, ca
     },
     async fecha() {
       const saiu = new Promise((ok) => programa.once('exit', ok))
-      await manda('Browser.close')
+      void manda('Browser.close') // o navegador pode sair antes de responder: quem avisa é a saída dele
+      const teimoso = setTimeout(() => programa.kill(), 4000)
       await saiu
+      clearTimeout(teimoso)
       dono?.fecha()
       servidor.desliga()
       rmSync(pasta, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
