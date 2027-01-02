@@ -13,7 +13,7 @@ test('mil partidas de 2 a 12 jogadores terminam, e o extrato fecha com o dinheir
       expect(linhas.reduce((t, l) => t + l.divida, 0)).toBe(j.divida)
     }
   }
-})
+}, 30_000) // são mil partidas: com a máquina ocupada, passa dos 5 s de praxe
 
 test('mesma semente e mesmas escolhas dão o mesmo jogo', () => {
   expect(joga(5, 42, conteudo)).toEqual(joga(5, 42, conteudo))

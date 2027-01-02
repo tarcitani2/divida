@@ -77,7 +77,7 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
   app.stage.addChild(raiz)
   camada.append(baloes.raiz)
 
-  const { z, topo } = enquadra(app.screen.width, app.screen.height, PALCO, LARGURA)
+  const { z, topo } = enquadra(app.screen.width, app.screen.height, PALCO, LARGURA, 0.5)
   const [esquerda, direita] = [200 - app.screen.width / 2 / z, 200 + app.screen.width / 2 / z]
   miolo.scale.set(z)
   miolo.position.set(app.screen.width / 2 - 200 * z, topo)
@@ -169,7 +169,10 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     if (antes < 0 && t >= 0) {
       som.abafa(false)
       som.musica(final ? null : 'palco-tensao')
-      if (!final) aoComecar()
+      if (!final) {
+        aoComecar()
+        baloes.desvia() // os botões acabaram de aparecer
+      }
     }
     if (antes < VIRADA && t >= VIRADA) vira()
     const vibra = k > 0 && !calmo ? Math.sin(k * 26) * Math.exp(-k * 3.4) : 0
@@ -180,7 +183,7 @@ export function abrePalco({ app, camada, peca, textura, cor, jogadores, ato, obj
     const aberta = t < -MONTA ? 1 - suave((t + MONTA + s(TEMPOS.fecha)) / s(TEMPOS.fecha)) : saida < 0 ? suave((t + MONTA - 0.3) / 1.1) : saida < s(TEMPOS.volta) / 2 ? 1 - suave(saida / (s(TEMPOS.volta) / 2)) : suave((saida * 1000) / (TEMPOS.volta / 2) - 1)
     cobre(t >= -MONTA && saida < s(TEMPOS.volta) / 2)
     // sobre o mapa, a cortina vai até embaixo; no palco, para nas tábuas
-    cortina.atualiza(aberta, t, w, coberto ? chao : h, coberto ? Math.min(35 * z, w * 0.05) : 0)
+    cortina.atualiza(aberta, t, w, h, coberto ? chao : h, coberto ? Math.min(35 * z, w * 0.05) : 0)
     cortina.raiz.y = coberto ? topo : 0
 
     if (coberto) {
@@ -242,13 +245,14 @@ const suave = (v: number) => {
 }
 
 function criaPlaca(peca: (id: string) => Texture, { titulo, valor, resultado }: Ato) {
-  const raiz = new Container({ x: 200, y: 102 })
+  const raiz = new Container({ x: 200, y: 86 })
   const texto = (t: string, y: number, fill: number) => {
-    const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 21, fill } })
+    const e = new Text({ text: t, resolution: 4, style: { fontFamily: 'Patrick Hand', fontSize: 20, fill } })
     e.anchor.set(0.5)
+    e.scale.set(Math.min(1, 172 / e.width)) // título comprido encolhe para caber no papel
     e.position.set(4, y)
     return e
   }
-  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -13, 0x1c1440), texto(resultado, 9, valor < 0 ? 0xc4303a : 0x1f6d4a))
+  raiz.addChild(new Sprite(peca('placa-papel')), texto(titulo, -9, 0x1c1440), texto(resultado, 11, valor < 0 ? 0xc4303a : 0x1f6d4a))
   return raiz
 }

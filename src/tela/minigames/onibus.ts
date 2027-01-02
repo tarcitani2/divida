@@ -40,6 +40,8 @@ export const onibus: Jogo<VistaOnibus> = {
     const subiu = pessoas.map(() => -1)
     let caidos = 0
     return {
+      // com três filas, o nome da fila de trás cairia no rosto da fila da frente
+      nome: (i) => (filas > 2 && fila(i) === 0 ? -(121 * tamanho + 40) : 3),
       atualiza(vista, t, dt, fim) {
         const parte = fim > 1.5 ? (fim - 1.5) ** 2 * 420 : 0
         carro.position.set(ponto + parte, 408 + Math.sin(t * 19) * (vista ? 1.2 : 0.4))
@@ -73,7 +75,8 @@ export const onibus: Jogo<VistaOnibus> = {
           boneco.faz(c?.caido ? 'caido' : fim >= 0 ? 'desespero' : vista ? 'anda' : 'torce', c?.corre ? 'oh' : undefined)
           if (!c || !minha || fim >= 0) return
           const y = raia(i) - 121 * tamanho - 12
-          barras.rect(x - 24, y - 1, 48, 9).fill(0x160f30).rect(x - 22, y + 1, 44 * c.folego, 5).fill(c.folego > 0.78 ? 0xe2434b : c.folego > 0.5 ? 0xffc23c : 0x59c27a)
+          const l = Math.min(48, passo - 8)
+          barras.rect(x - l / 2, y - 3, l, 14).fill(0x160f30).rect(x - l / 2 + 2, y - 1, (l - 4) * c.folego, 10).fill(c.folego > 0.78 ? 0xe2434b : c.folego > 0.5 ? 0xffc23c : 0x59c27a)
         })
         if (noChao > caidos) toca('pancada-mole')
         caidos = noChao

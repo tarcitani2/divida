@@ -48,6 +48,7 @@ A janela do app usa uma porta só deste PC (45869): quem entra por ela é o **do
 ## Queda e volta
 
 - Cada lugar tem uma chave guardada no aparelho. Quem volta com ela retoma o mesmo personagem.
+- **Página recarregada**, o que o celular faz sozinho quando a pessoa sai para responder uma mensagem: a aba lembra apelido e senha até fechar, e volta direto para a mesa, sem abertura. Se a senha mudou, volta para a porta.
 - **Perdeu a chave** (o endereço do link muda quando a sala reabre)? Escolhe o próprio personagem, e o dono da sala confirma.
 - Caiu ou **sumiu sem cair**: 45 segundos sem agir na própria vez e o servidor joga por ele, na opção segura, com aviso aos 15 finais. Vale para tudo que espera alguém.
 - Só quem está conectado conta na votação para encerrar.

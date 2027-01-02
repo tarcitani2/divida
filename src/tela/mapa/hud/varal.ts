@@ -39,9 +39,10 @@ export function criaVaral(ctx: Contexto) {
         li.dataset.vez = String(j.id === p.vez && p.etapa !== 'fim')
         li.dataset.lider = String(!coberto && lideres.length === 1 && lideres[0] === j)
         li.dataset.caiu = String(!!lugar && !lugar.conectado)
-        dinheiro.textContent = !j.totais ? 'R$ ???' : ordem.length > 9 ? `R$ ${curto.format(j.totais.dinheiro)}` : reais(j.totais.dinheiro)
-        const deve = j.totais?.divida ? `deve ${reais(j.totais.divida)}` : ''
-        quem.textContent = [lugar && !lugar.conectado ? 'caiu' : lugar?.apelido, j.chegou ? 'chegou' : '', deve].filter(Boolean).join(' · ')
+        dinheiro.textContent = !j.totais ? 'R$ ???' : ordem.length > 9 ? curto.format(j.totais.dinheiro) : reais(j.totais.dinheiro)
+        const deve = j.totais?.divida ? `deve ${ordem.length > 9 ? curto.format(j.totais.divida) : reais(j.totais.divida)}` : ''
+        // só cabe uma coisa por vez: quem caiu, depois quem deve, depois quem é
+        quem.textContent = lugar && !lugar.conectado ? 'caiu' : deve || [lugar?.apelido, j.chegou ? 'chegou' : ''].filter(Boolean).join(' · ')
       }
     },
     /** Balança o cartão e solta o valor ganho ou perdido. */

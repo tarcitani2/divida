@@ -21,8 +21,8 @@
         "peca": "carimbo",
         "movimento": "cai-do-alto",
         "x": 204,
-        "y": 206,
-        "escala": 2.6,
+        "y": 180,
+        "escala": 2.0,
         "virada": true
       }
     ],

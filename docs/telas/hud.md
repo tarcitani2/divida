@@ -21,6 +21,9 @@ O número de casas que faltam aparece em cima do personagem, no mapa.
 - Uma unidade só, `--u`: vale 1 quando a tela tem 720 de altura. O HUD cresce com a **altura**, nunca com a largura.
 - A largura extra do 21:9 vira mapa e palco. O varal se espalha, o minimapa abre e as peças de baixo se afastam da borda.
 - No 16:9, o minimapa é só um botão.
+- A **letra** mede por `--t`: é o `--u` vezes a opção "Letra", e para de encolher perto de 12 px. Tamanho de peça usa `--u`; texto usa `--t`.
+- As escolhas ficam no meio do que sobra ao lado do ingresso, nunca em cima dele.
+- No celular em pé, o varal cabe sempre em duas fileiras.
 - `Formato da tela` nas configurações prende em 16:9 ou 21:9, com faixas pretas, para testar em qualquer monitor.
 
 ## Reação

@@ -1,3 +1,4 @@
+import { espera } from '../../nucleo/ritmo.ts'
 import type { Tela } from '../../nucleo/tela.ts'
 import { osAmigos } from '../../personagens/elenco.ts'
 import { som } from '../../som/index.ts'
@@ -16,12 +17,16 @@ export const tela: Tela = {
     let montada = true
     let estreia: ReturnType<typeof abreEstreia> | undefined
     const paraSegredo = criaSegredo(raiz, async () => {
-      await ctx.libera()
-      if (!montada || estreia) return
+      if (raiz.inert) return
+      // já: um Enter colado no código não pode apertar o Começar, e o `inert` só tira o foco no quadro seguinte
       raiz.inert = true
-      estreia = abreEstreia(osAmigos())
-      await estreia.fim
-      estreia = undefined
+      comeca.blur()
+      await Promise.race([ctx.libera(), espera(3000)]) // sem resposta, a tela não pode ficar presa
+      if (montada && osAmigos().length) {
+        estreia = abreEstreia(osAmigos())
+        await estreia.fim
+        estreia = undefined
+      }
       raiz.inert = false
       if (!montada) return
       som.musica('tema-titulo')

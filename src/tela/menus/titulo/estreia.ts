@@ -1,18 +1,19 @@
 import { Container, Graphics, Sprite, Text, Texture, type Application } from 'pixi.js'
 import { pecasDoPalco } from '../../nucleo/arte.ts'
 import { montaCenario } from '../../nucleo/cenario.ts'
-import { criaCortina } from '../../nucleo/cortina.ts'
+import { criaCortina, medidaDaMoldura, TABUAS } from '../../nucleo/cortina.ts'
 import { el } from '../../nucleo/elementos.ts'
 import { enquadra } from '../../nucleo/enquadra.ts'
 import { criaLuz } from '../../nucleo/luz.ts'
 import { abreQuadro } from '../../nucleo/quadro.ts'
 import { calmo } from '../../nucleo/ritmo.ts'
 import { criaBoneco } from '../../personagens/boneco.ts'
-import { corDe, vestuario } from '../../personagens/elenco.ts'
+import { corDe, nomeDe, vestuario } from '../../personagens/elenco.ts'
 import { timbre } from '../../personagens/jeitos.ts'
 import type { NomeDaPose } from '../../personagens/poses/index.ts'
 import { criaRato } from '../../ratos/rato.ts'
 import { som } from '../../som/index.ts'
+import { botao } from '../pecas/botao.ts'
 
 const { sin, abs, max, min, PI } = Math
 const entre = (t: number, a: number, b: number) => max(0, min(1, (t - a) / (b - a)))
@@ -25,6 +26,10 @@ const PARADA = T.festa - 0.01
 const CORDA = 100
 const CHEGOU: NomeDaPose[] = ['acena', 'soco', 'zoa', 'danca', 'torce', 'aponta', 'palmas', 'ombros', 'comemora']
 const RESOLUCAO = 1.5
+/** Só estas pulam: quem aumenta o volume ou grava a tela não perde a festa. */
+const PULAM = ['Enter', 'Escape', ' ']
+/** No começo nada pula, em ms: muita gente termina o código com Enter. */
+const CARENCIA = 1000
 
 /** Os amigos estreiam: caem um a um sob a luz da própria cor, os ratos puxam a faixa e todos pulam. */
 export function abreEstreia(gente: string[]) {
@@ -32,29 +37,38 @@ export function abreEstreia(gente: string[]) {
   document.body.append(raiz)
   let app: Application | undefined
   let aberta = true
+  let desde = Infinity
   let acaba = () => {}
   const fim = new Promise<void>((ok) => (acaba = ok))
   const fecha = () => {
     if (!aberta) return
     aberta = false
-    removeEventListener('keydown', pula, true)
+    removeEventListener('keydown', tecla, true)
     app?.destroy({ removeView: true }, { children: true })
     raiz.remove()
     acaba()
   }
-  // a tecla que pula não pode apertar o botão que está atrás
-  function pula(e: Event) {
-    e.preventDefault()
+  const pula = () => performance.now() - desde > CARENCIA && fecha()
+  // nenhuma tecla chega à tela que está atrás
+  function tecla(e: KeyboardEvent) {
     e.stopPropagation()
-    if (!(e instanceof KeyboardEvent && e.repeat)) fecha()
+    if (!PULAM.includes(e.key) || e.ctrlKey || e.altKey || e.metaKey) return
+    e.preventDefault()
+    if (!e.repeat) pula()
   }
-  addEventListener('keydown', pula, true)
-  raiz.addEventListener('pointerdown', pula)
+  addEventListener('keydown', tecla, true)
+  raiz.addEventListener('click', pula) // e não ao encostar: soltar o dedo apertaria o botão de trás
 
   const abre = async () => {
     const [quadro, peca, textura] = await Promise.all([abreQuadro(raiz, 'SZ Boys liberados! Os amigos entraram no elenco.'), pecasDoPalco(), vestuario(gente)])
     if (!aberta) return quadro.destroy({ removeView: true }, { children: true })
     app = quadro
+    desde = performance.now()
+    if (calmo) {
+      const segue = botao('Continuar', pula)
+      raiz.append(segue)
+      segue.focus()
+    }
     encena(quadro, peca, textura, gente, raiz, fecha)
   }
   void abre().catch((erro) => {
@@ -74,6 +88,11 @@ function encena(app: Application, peca: (id: string) => Texture, textura: Awaite
     turma.addChild(b.raiz)
     return { id, b, caiu: false }
   })
+  const nomes = gente.map((id) => {
+    const e = new Text({ text: nomeDe(id), resolution: 3, style: { fontFamily: 'Patrick Hand', fontSize: 17, fill: 0xfff6e6, stroke: { color: 0x160f30, width: 6, join: 'round' } } })
+    e.anchor.set(0.5)
+    return e
+  })
   const papeis = Array.from({ length: 80 }, (_, n) => new Sprite(peca(`confete-${(n % 6) + 1}`)))
   const festa = new Container({ children: papeis })
   const luz = criaLuz()
@@ -89,10 +108,12 @@ function encena(app: Application, peca: (id: string) => Texture, textura: Awaite
   const telaDosRatos = document.createElement('canvas')
   const g = telaDosRatos.getContext('2d')!
   const texturaDosRatos = Texture.from(telaDosRatos)
+  texturaDosRatos.dynamic = true
   const ratos = new Sprite(texturaDosRatos)
   ratos.scale.set(1 / RESOLUCAO)
   const trupe = [criaRato(0), criaRato(2)] as const
-  cena.addChild(ceu, turma, luz.raiz, corda, faixa, ratos, festa)
+  // a luz fica atrás da turma: na frente, tingia os rostos
+  cena.addChild(ceu, luz.raiz, turma, ...nomes, corda, faixa, ratos, festa)
   const fosso = new Graphics()
   const cortina = criaCortina(peca)
   app.stage.addChild(cena, fosso, cortina.raiz)
@@ -116,15 +137,15 @@ function encena(app: Application, peca: (id: string) => Texture, textura: Awaite
     const tamanho = emPe ? 1.05 : 1.4
     const lugar = (i: number) => {
       const [n, total] = i < atras ? [i, atras] : [i - atras, gente.length - atras]
-      return { x: W / 2 + (n - (total - 1) / 2) * min(86, (W - (emPe ? 74 : 90)) / total), y: i < atras ? 322 : emPe ? 446 : 446 - (n % 2) * 10 }
+      return { x: W / 2 + (n - (total - 1) / 2) * min(86, (W - (emPe ? 74 : 90)) / total), y: i < atras ? 290 : emPe ? 446 : 446 - (n % 2) * 10 }
     }
     cena.scale.set(z)
     cena.y = cortina.raiz.y = topo
     fosso.clear().rect(0, 0, w, topo).rect(0, topo + 480 * z, w, max(0, h - topo - 480 * z)).fill(0x120c2e)
     ceu.x = (W - 400) / 2
-    cortina.atualiza(1, t, w, 480 * z - 17, (emPe ? 12 : 30) * z)
+    cortina.atualiza(1, t, w, h, 480 * z - TABUAS * medidaDaMoldura(w, h), (emPe ? 12 : 30) * z)
 
-    const pulo = t > T.festa ? abs(sin(((t - T.festa) * PI) / 0.62)) * 40 : 0
+    const pulo = t > T.festa ? abs(sin(((t - T.festa) * PI) / 0.62)) * (emPe ? 10 : 40) : 0
     const focos = bonecos.map(({ id, b, caiu }, i) => {
       const { x, y } = lugar(i)
       const d = t - cai(i)
@@ -132,6 +153,9 @@ function encena(app: Application, peca: (id: string) => Texture, textura: Awaite
       b.raiz.visible = d > -T.queda
       b.raiz.position.set(x, d < 0 ? y - 520 * (1 - entre(d, -T.queda, 0) ** 2) : y - quique - pulo)
       b.raiz.scale.set(x > W / 2 + 1 ? -tamanho : tamanho, tamanho)
+      nomes[i]!.visible = d >= 0
+      nomes[i]!.position.set(x, y + 10 - pulo)
+      nomes[i]!.scale.set((emPe ? 0.85 : 1) + 0.6 * (1 - entre(d, 0, 0.18)))
       if (d >= 0 && !caiu) {
         bonecos[i]!.caiu = true
         b.pancada(4)

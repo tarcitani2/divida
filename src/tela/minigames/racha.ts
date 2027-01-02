@@ -34,7 +34,7 @@ export const racha: Jogo<VistaRacha> = {
     })
     const conta = new Sprite(peca('conta'))
     conta.zIndex = 710
-    conta.scale.set(1.1)
+    conta.scale.set(0.8)
     raiz.addChild(conta)
     const selos = pessoas.map((_, i) => {
       const texto = new Text({ text: '?', resolution: 3, style: { fontFamily: 'Patrick Hand', fontSize: 30, fill: 0xffc23c, stroke: { color: 0x160f30, width: 7, join: 'round' } } })
@@ -46,6 +46,8 @@ export const racha: Jogo<VistaRacha> = {
     let revelou = -1
     let prontos = 0
     return {
+      // mesa cheia no celular: os nomes se alternam em duas alturas
+      nome: (i) => (vao < 50 && i % 2 ? 15 : 3),
       atualiza(vista, t) {
         const fim = vista?.revelado
         if (fim && revelou < 0) {
@@ -56,7 +58,8 @@ export const racha: Jogo<VistaRacha> = {
         if ((vista?.prontos.length ?? 0) > prontos) toca('carimbo')
         prontos = vista?.prontos.length ?? 0
         const s = revelou < 0 ? 0 : t - revelou
-        conta.position.set(largura / 2 + Math.sin(t * 1.3) * 3, 392)
+        // pende da toalha, no vão entre duas pessoas: nunca na frente de um rosto
+        conta.position.set(largura / 2 + (n % 2 ? vao / 2 : 0) + Math.sin(t * 1.3) * 3, 414)
         conta.rotation = Math.sin(t * 2) * 0.05
         mesas.forEach((m, i) => (m.y = 442 + (fim ? Math.abs(Math.sin(s * 14 + i)) * -5 * Math.exp(-s * 2) : 0)))
         pessoas.forEach(({ id, boneco }, i) => {
@@ -72,7 +75,7 @@ export const racha: Jogo<VistaRacha> = {
           c.visible = !!vista && r !== 'fugiu'
           texto.text = r === 'pego' ? 'Peguei!' : r === 'pagou' ? 'pagou' : pronto ? 'ok' : '…'
           texto.style.fill = r === 'pego' ? 0xff8a8a : pronto ? 0x7be0a0 : 0xffc23c
-          c.scale.set(1 + Math.sin(t * 5 + i) * 0.04)
+          c.scale.set((1 + Math.sin(t * 5 + i) * 0.04) * Math.min(1, (vao - 6) / texto.width))
         })
       },
     }

@@ -1,7 +1,7 @@
 import { el } from '../../nucleo/elementos.ts'
 import type { Tela } from '../../nucleo/tela.ts'
 import { janelaDeAtualizacao } from '../pecas/atualizacao.ts'
-import { botao, titulo } from '../pecas/botao.ts'
+import { botao, titulo, volta } from '../pecas/botao.ts'
 
 export const tela: Tela = {
   id: 'principal',
@@ -26,6 +26,7 @@ export const tela: Tela = {
         ctx.navega('escolha')
       }),
       botao('Configurações', () => ctx.navega('configuracoes')),
+      volta(() => ctx.navega('titulo'), 'Tela inicial'),
     ]
     itens[0]!.autofocus = true
     const marca = titulo('(Dí)vida')

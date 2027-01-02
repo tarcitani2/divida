@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import { patrimonio } from '../regras/dinheiro.ts'
@@ -13,6 +14,18 @@ test('são 40 situações gerais ou mais, todas com pelo menos três textos', ()
   const gerais = c.situacoes.filter((s) => !s.profissoes.length)
   expect(gerais.length).toBeGreaterThanOrEqual(40)
   expect(gerais.filter((s) => s.versoes.length < 3).map((s) => s.id)).toEqual([])
+})
+test('o que cai na cabeça não tapa o rosto de quem está em cena', () => {
+  const pecas = JSON.parse(readFileSync(join(RAIZ, 'arte/catalogo.json'), 'utf8')) as { id: string; tamanho: [number, number]; ancora: [number, number] }[]
+  const tapam = c.situacoes.filter((s) =>
+    s.cena.objetos.some((o) => {
+      if (!['cai-do-alto', 'persegue-ator'].includes(o.movimento ?? '') || (o.y ?? 404) > 300 || Math.abs((o.x ?? 200) - s.cena.ator.x) > 60) return false
+      const { tamanho, ancora } = pecas.find((p) => p.id === o.peca)!
+      // a cabeça começa perto de 211; o rosto, de 245. No chuveiro, o que passa disso são os pingos
+      return o.peca !== 'chuveiro' && (o.y ?? 404) + tamanho[1] * o.escala * (1 - ancora[1]) > 250
+    }),
+  )
+  expect(tapam.map((s) => s.id)).toEqual([])
 })
 test('toda profissão tem o seu azar, e só prejuízo', () => {
   for (const p of c.profissoes) {

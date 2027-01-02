@@ -27,3 +27,24 @@ export function minhaChave() {
 }
 export const meuApelido = () => le('apelido') ?? ''
 export const lembraApelido = (apelido: string) => grava('apelido', apelido)
+
+/** Como esta aba entrou na sala. Celular recarrega a página sozinho, e ninguém quer digitar a senha de novo no meio da partida. Some quando a aba fecha. */
+export interface Entrada {
+  apelido: string
+  senha: string
+}
+export function entradaDaAba(): Entrada | null {
+  try {
+    return JSON.parse(sessionStorage.getItem('entrada') ?? 'null') as Entrada | null
+  } catch {
+    return null
+  }
+}
+export function guardaEntrada(e: Entrada | null) {
+  try {
+    if (e) sessionStorage.setItem('entrada', JSON.stringify(e))
+    else sessionStorage.removeItem('entrada')
+  } catch {
+    // sem armazenamento, a pessoa digita de novo
+  }
+}

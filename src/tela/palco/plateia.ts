@@ -21,8 +21,9 @@ export function criaPlateia(jogadores: string[], ator: string) {
       quem?.toque()
     },
     atualiza(t: number, segundos: number, humor: Humor, w: number, h: number, alvo: number) {
-      const passo = Math.min(150 * (h / 720), (w - 60) / assentos.length)
-      k = Math.min(1.12 * (h / 720), passo / 66)
+      // deitada, as pontas são de Zoar e Ajudar; em pé, os botões ficam em cima e a fileira usa a largura toda
+      const passo = Math.min(150 * (h / 720), (w - (w > h ? h / 2 : 60)) / assentos.length)
+      k = Math.min(1.12 * (h / 720), passo / 66, w / 700)
       g.clear()
       assentos.forEach((a, i) => {
         a.em.x = w / 2 + (i - (assentos.length - 1) / 2) * passo

@@ -26,12 +26,12 @@ Os amigos começam escondidos. **↑ ↑ ↓ ↓ ← → ← → B A** na tela i
 
 - Cada acerto acende uma lâmpada e toca uma nota mais aguda. Errou, tudo apaga.
 - No celular: deslizar o dedo nas oito direções; o B e o A aparecem na tela para tocar.
-- Só vale no título. Depois de "Começar", só abrindo o jogo de novo.
+- Só vale no título. Do menu principal, "Tela inicial" ou Esc volta para lá.
 - O PC lembra. Repetir o código repete só a festa.
 
-**A estreia** dura 9 segundos: a luz cai, os nove despencam um a um sob um facho da própria cor, dois ratos trazem a faixa pela corda bamba e todos pulam com confete. Tecla ou toque pula. Com "reduzir movimento", a cena fica parada até uma tecla. Em pé, a turma se divide em duas filas.
+**A estreia** dura 9 segundos: a luz cai, os nove despencam um a um, com o nome, à frente de um facho da própria cor, dois ratos trazem a faixa pela corda bamba e todos pulam com confete. Enter, Esc, espaço ou toque pula, mas só depois do primeiro segundo: muita gente termina o código com Enter. As outras teclas não fazem nada, para quem mexe no volume ou grava a tela. Com "reduzir movimento", a cena fica parada, com o botão "Continuar". Em pé, a turma se divide em duas filas.
 
-Código: `src/tela/nucleo/codigo.ts` (sequência), `src/tela/menus/titulo/segredo.ts` (teclas, dedo e lâmpadas) e `src/tela/menus/titulo/estreia.ts` (a festa).
+Código: `src/tela/nucleo/codigo.ts` (sequência), `src/tela/menus/titulo/segredo.ts` (teclas, dedo e lâmpadas) e `src/tela/menus/titulo/estreia.ts` (a festa). Mexeu neles? `npm run navegador`.
 
 ## Letreiro
 

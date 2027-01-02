@@ -13,6 +13,8 @@
   --pula: cubic-bezier(0.3, 2.2, 0.5, 1);
   /* 1px numa tela de 720 de altura; o que é da partida mede por aqui */
   --u: min(var(--jh) / 720, var(--jw) / 1120);
+  /* a letra da partida: segue a opção "Letra" e, na tela pequena, para de encolher antes de sumir */
+  --t: max(var(--u) * var(--letra), 0.72px);
   --base: calc(clamp(16px, var(--jh) * 0.026, 26px) * var(--letra));
   --recuo: clamp(44px, var(--jh) * 0.1, 120px);
   --rabisco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 8C40 2 70 11 104 6s66-4 93 1c-30-1-60 3-92 4S40 8 5 12z' fill='%23000'/%3E%3C/svg%3E");
@@ -31,7 +33,7 @@ body { margin: 0; overflow: hidden; background: #000; color: #fff; font: calc(va
 
 /* a noite entra pela lateral, para o branco ler bem em cima da ilha */
 #jogo { overflow: hidden auto; scrollbar-width: none; }
-#jogo:not([data-tela='partida'], [data-tela='final']) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: calc(var(--jh) * 0.013); padding: calc(var(--jh) * 0.05) calc(var(--jw) * 0.06) calc(var(--jh) * 0.08) calc(var(--jw) * 0.06 + var(--recuo)); background: linear-gradient(90deg, #0d0826f2 0, #0d0826d0 45%, #0d082630); }
+#jogo:not([data-tela='partida'], [data-tela='final']) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: safe center; justify-items: start; gap: calc(var(--jh) * 0.013); padding: calc(var(--jh) * 0.05) calc(var(--jw) * 0.06) calc(var(--jh) * 0.08) calc(var(--jw) * 0.06 + var(--recuo)); background: linear-gradient(90deg, #0d0826f2 0, #0d0826d0 45%, #0d082630); }
 #jogo[data-tela='titulo'] { display: block; padding: 0; background: radial-gradient(75% 62% at 50% 27%, #0d0826b8, #0d082600), linear-gradient(#0d082600 70%, #0d0826a8); }
 #jogo[data-tela='principal'] { background: linear-gradient(90deg, #0d0826f0 0, #0d0826c0 28%, #0d082600 62%); }
 #jogo[data-tela='escolha'] { justify-items: stretch; align-content: start; padding-left: calc(var(--jw) * 0.06); background: linear-gradient(#0d0826e0, #0d0826a0 45%, #0d0826e8); }
@@ -46,7 +48,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .botoes { display: flex; flex-wrap: wrap; gap: var(--vao); margin: var(--vao) 0; }
 
 /* item de menu: só letra. Em foco cresce, anda para o lado, ondula e ganha um risco à mão */
-.botao, .botao:hover:enabled { min-height: 44px; padding: 0 0.3em; border: 0; background: none; color: #fff; font-size: calc(var(--base) * 1.75); line-height: 1.15; text-align: left; white-space: nowrap; }
+.botao, .botao:hover:enabled { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: calc(var(--base) * 1.75); line-height: 1.15; text-align: left; white-space: nowrap; }
 .botao:focus-visible { outline: none; }
 .botao b, .titulo b, .marca b { display: inline-block; font-weight: 400; }
 .txt { position: relative; display: inline-block; opacity: 0.78; transform-origin: 0 60%; transition: transform 0.32s var(--pula), opacity 0.15s; }
@@ -79,19 +81,25 @@ button:disabled { opacity: 0.45; cursor: default; }
 .certa { position: absolute; left: 0; right: 0; text-align: center; }
 .marca b { -webkit-text-stroke: 0.17em var(--noite); paint-order: stroke; animation: quica 2.6s calc(var(--i) * -0.13s) infinite cubic-bezier(0.4, 0, 0.5, 1); }
 /* código secreto: uma lâmpada por acerto; com o dedo, B e A aparecem no fim */
-#jogo[data-tela='titulo'] { touch-action: none; }
+#jogo[data-tela='titulo'] { overflow: hidden; touch-action: none; }
 .lampadas, .ultimas { position: absolute; left: 50%; display: flex; translate: -50%; }
 .lampadas { bottom: calc(var(--jh) * 0.235); gap: calc(var(--base) * 0.45); padding: calc(var(--base) * 0.45) calc(var(--base) * 0.8); border-radius: 99px; background: #0d0826d9; }
 .lampadas i { width: calc(var(--base) * 0.95); aspect-ratio: 1; border: 3px solid var(--noite); border-radius: 50%; background: #5c5388; }
 .lampadas .acesa { background: var(--destaque); box-shadow: 0 0 14px 4px #ffc23c99; animation: carimba 0.32s var(--pula); }
 .ultimas { bottom: calc(var(--jh) * 0.03); gap: calc(var(--base) * 1.4); }
+:root:not([data-em-pe]) .ultimas { left: auto; right: calc(var(--jw) * 0.05); translate: none; }
+:root[data-em-pe] .ultimas { bottom: calc(var(--jh) * 0.015); }
 .ultimas button { width: 64px; height: 64px; border-radius: 50%; font-size: calc(var(--base) * 1.5); }
 .estreia { position: fixed; inset: 0; z-index: 10; width: var(--jw); height: var(--jh); margin: auto; touch-action: none; }
+.estreia .botao { position: absolute; top: calc(var(--jh) * 0.36); left: 50%; translate: -50%; }
+:root[data-em-pe] .estreia .botao { top: auto; bottom: calc(var(--jh) * 0.04); }
+/* sem o focinho ao lado, o item em foco cresce no lugar */
+.estreia .botao:focus .txt { transform: scale(1.13); transform-origin: 50% 60%; }
 .convite.botao { position: absolute; bottom: calc(var(--jh) * 0.13); left: 50%; translate: -50%; }
 .focinho { position: fixed; top: 0; left: 0; z-index: 9; width: 176px; height: 110px; pointer-events: none; transform-origin: 150px 54px; will-change: transform; }
 
 /* campos e escolhas */
-form { display: grid; justify-items: start; gap: calc(var(--jh) * 0.016); width: min(100%, 640px); }
+form { display: grid; justify-items: start; gap: calc(var(--jh) * 0.016); width: min(100%, 34.3em); }
 .campo { display: grid; gap: 2px; width: min(100%, 420px); }
 .campo:has([type='checkbox']) { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; min-height: 44px; }
 input:not([type='checkbox']) { width: 100%; min-height: 44px; padding: 4px 10px; border: 0; border-bottom: 3px solid #fff; background: #0d082680; color: #fff; font: inherit; font-size: calc(var(--base) * 1.3); }
@@ -101,15 +109,17 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .opcao, .opcao:hover:enabled { min-height: 40px; padding: 0 0.65em; border: 0; border-radius: 46% 54% 50% 50% / 62% 48% 58% 44%; background: none; color: #fff; opacity: 0.75; transition: transform 0.28s var(--pula); }
 .opcao[aria-pressed='true'], .opcao[aria-pressed='true']:hover { background: #fff; color: var(--noite); opacity: 1; animation: carimba 0.32s var(--pula); }
 .opcao:focus { opacity: 1; outline: none; transform: scale(1.12); }
+@media (pointer: coarse) { .opcao, .opcao:hover:enabled { min-height: 44px; } }
 .salas { display: grid; gap: var(--vao); margin-bottom: calc(var(--jh) * 0.03); }
 .sala { text-align: left; }
 .comecou { opacity: 0.6; }
 
 /* escolha de personagem: silhueta enquanto está livre, holofote quando alguém pega */
-.elenco { --alto: calc(var(--jh) * 0.18); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--jh) * 0.085) 8px; }
+.elenco { --alto: calc(var(--jh) * 0.18); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--jh) * 0.045) 8px; }
+@media (max-height: 450px) { #jogo[data-tela='escolha'] .elenco { --alto: calc(var(--jh) * 0.13); } }
 /* com a sala aberta, o elenco encolhe: o convite precisa caber na tela */
-#jogo:has(.convite summary) .elenco { --alto: calc(var(--jh) * 0.13); row-gap: calc(var(--jh) * 0.095); }
-#jogo[data-tela='escolha']:has(.convite summary) { padding-block: calc(var(--jh) * 0.025); }
+#jogo:has(.convite summary) .elenco { --alto: calc(var(--jh) * 0.13); row-gap: calc(var(--jh) * 0.05); }
+#jogo[data-tela='escolha']:has(.convite summary) { padding-block: calc(var(--jh) * 0.025); scrollbar-width: thin; scrollbar-gutter: stable both-edges; }
 .personagem, .personagem:hover:enabled { position: relative; display: grid; justify-items: center; align-content: end; min-height: calc(var(--alto) * 1.5); padding: 0 0 4px; border: 0; background: none; color: #fff; line-height: 1.1; transition: transform 0.3s var(--pula); }
 .personagem:disabled { opacity: 1; }
 .personagem .retrato { position: relative; height: var(--alto); filter: brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); transition: filter 0.15s; }
@@ -118,15 +128,16 @@ input[type='checkbox'] { width: 24px; height: 24px; }
 .personagem[aria-pressed='true'] .retrato, .personagem:disabled .retrato { filter: none; }
 .personagem::before { content: ''; position: absolute; inset: -30% -4% 1.6em; background: linear-gradient(#ffffff08, #ffffff55); clip-path: polygon(44% 0, 56% 0, 94% 100%, 6% 100%); opacity: 0; }
 .personagem[aria-pressed='true']::before, .personagem:disabled::before { opacity: 1; animation: acende 0.3s steps(3); }
-.personagem small { min-height: 1.35em; padding: 0 0.6em; border-radius: 46% 54% 50% 50% / 62% 48% 58% 44%; overflow-wrap: anywhere; }
+.personagem small { min-height: 1.35em; padding: 0.1em 0.9em; line-height: 1.05; border-radius: 46% 54% 50% 50% / 62% 48% 58% 44%; overflow-wrap: anywhere; }
 .personagem[aria-pressed='true'] small:not(:empty), .personagem:disabled small { background: #fff; color: var(--noite); }
 .gente { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 0; padding: 0; list-style: none; }
 .gente button { min-height: 32px; padding: 0 10px; }
+#jogo[data-tela='escolha'] > p { text-wrap: balance; text-align: center; }
 #jogo[data-tela='escolha'] .pe { justify-content: center; gap: 0 clamp(120px, var(--jh) * 0.28, 260px); }
 #jogo[data-tela='escolha'] p { justify-self: center; text-align: center; }
-.convite:not(.botao) { justify-self: center; max-width: 980px; padding: 0 var(--vao); border: 2px solid var(--contorno); border-radius: 10px; background: #0d0826c0; }
+.convite:not(.botao) { justify-self: center; max-width: 52.5em; padding: 0 var(--vao); border: 2px solid var(--contorno); border-radius: 10px; background: #0d0826c0; }
 #jogo .convite p { margin: 0 0 6px; }
-.convite summary { padding: 8px 0; cursor: pointer; }
+.convite summary { padding: 12px 0; cursor: pointer; }
 
 dialog { max-width: 560px; border: 2px solid var(--contorno); border-radius: 14px; background: var(--painel); color: var(--papel); }
 dialog::backdrop { background: rgb(0 0 0 / 0.6); }
@@ -135,9 +146,9 @@ dialog pre { max-height: 45vh; overflow: auto; font: inherit; white-space: pre-w
 progress { width: 100%; }
 
 /* balão de fala, no palco e na cerimônia */
-.fala { position: absolute; z-index: 1; margin: 0; padding: calc(var(--u) * 4) calc(var(--u) * 12); border-bottom: calc(var(--u) * 4) solid var(--cor); border-radius: calc(var(--u) * 8); background: var(--papel); color: var(--tinta); font-size: calc(var(--u) * 19); white-space: nowrap; box-shadow: 0 0 0 calc(var(--u) * 2.5) var(--traco); translate: -50% -100%; animation: entra 0.3s cubic-bezier(0.2, 1.8, 0.5, 1); }
+.fala { position: absolute; z-index: 1; margin: 0; padding: calc(var(--u) * 4) calc(var(--u) * 12); border-bottom: calc(var(--u) * 4) solid var(--cor); border-radius: calc(var(--u) * 8); background: var(--papel); color: var(--tinta); font-size: calc(var(--t) * 19); white-space: nowrap; box-shadow: 0 0 0 calc(var(--u) * 2.5) var(--traco); translate: -50% -100%; animation: entra 0.3s cubic-bezier(0.2, 1.8, 0.5, 1); }
 .fala::after { content: ''; position: absolute; top: 100%; left: 50%; width: calc(var(--u) * 16); height: calc(var(--u) * 11); margin-top: calc(var(--u) * 3); background: var(--traco); clip-path: polygon(0 0, 100% 0, 50% 100%); translate: -50%; }
-.fala.final { z-index: 2; width: max-content; max-width: calc(var(--jw) * 0.94); white-space: normal; text-align: center; line-height: 1.15; font-size: calc(var(--u) * 28); }
+.fala.final { z-index: 2; width: max-content; max-width: calc(var(--jw) * 0.94); white-space: normal; text-align: center; line-height: 1.15; font-size: calc(var(--t) * 28); }
 
 /* antes da abertura */
 .escuro { position: fixed; inset: 0; z-index: 12; display: grid; place-content: center; justify-items: center; gap: 28px; background: #000; color: #7d7399; transition: background 0.3s; }
@@ -156,7 +167,7 @@ progress { width: 100%; }
   .titulo:not(.mini) { font-size: min(var(--base) * 2.6, var(--jw) * 0.12); }
   .linha { grid-template-columns: 1fr; gap: 0; }
   .opcao { padding: 0 0.5em; }
-  #jogo .elenco { --alto: calc(var(--jh) * 0.095); grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: calc(var(--jh) * 0.02); }
+  #jogo .elenco { --alto: calc(var(--jh) * 0.095); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--jh) * 0.02) 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .botao b, .titulo b, .marca b, #jogo > .botao { animation: none !important; } }
 @keyframes entra { from { transform: scale(0.7) rotate(-3deg); opacity: 0; } }

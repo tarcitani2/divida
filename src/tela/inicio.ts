@@ -8,7 +8,7 @@ import { menus } from './menus/index.ts'
 import { criaNavegador } from './menus/navegador.ts'
 import { conecta } from './nucleo/conexao.ts'
 import { formata } from './nucleo/formato.ts'
-import { lembraApelido, meuApelido, minhaChave } from './nucleo/memoria.ts'
+import { entradaDaAba, guardaEntrada, lembraApelido, meuApelido, minhaChave, type Entrada } from './nucleo/memoria.ts'
 import type { Contexto } from './nucleo/tela.ts'
 import { tela as partida } from './partida.ts'
 import { corDe, nomeDe, osAmigos, usaElenco } from './personagens/elenco.ts'
@@ -73,8 +73,8 @@ const troca = (id: string) => {
 }
 const navegador = criaNavegador(raiz, [...menus, partida, final], comMusica, troca)
 let conexao: ReturnType<typeof conecta> | undefined
-/** como se apresentar de novo se a conexão cair */
-let credencial: { apelido: string; senha: string } | null = null
+/** como se apresentar de novo se a conexão cair ou, no navegador, se a página recarregar */
+let credencial: Entrada | null = null
 let dentro = false
 let chegaram = () => {}
 
@@ -97,6 +97,7 @@ const ctx: Contexto = Object.assign({} as Contexto, {
     }),
   apresenta(apelido, senha) {
     credencial = { apelido, senha }
+    guardaEntrada(credencial)
     lembraApelido(apelido)
     ctx.pede({ tipo: 'ola', chave: minhaChave(), ...credencial })
   },
@@ -133,6 +134,7 @@ async function estreiaTeste() {
 
 /** Sai da sala dos outros: no app, volta para a deste PC; no navegador, não há outra. */
 function volta(motivo: string) {
+  guardaEntrada(null)
   if (window.app) liga(DAQUI, 'principal')
   else {
     conexao!.fecha()
@@ -143,7 +145,7 @@ function volta(motivo: string) {
 
 function liga(url: string, primeiraTela = 'titulo') {
   conexao?.fecha()
-  credencial = null
+  credencial = url === DAQUI ? entradaDaAba() : null
   dentro = false
   conexao = conecta(url, {
     aoEntrar(jogo) {
@@ -173,7 +175,14 @@ function liga(url: string, primeiraTela = 'titulo') {
     aoEmbalar: loading.embala,
     aoBrincar: navegador.brinca,
     aoListar: ({ situacoes }) => (ctx.repertorio = situacoes),
-    aoRecado: ctx.recado,
+    aoRecado(motivo) {
+      // a entrada guardada não serve mais: volta para a porta
+      if (credencial && !raiz.dataset.tela) {
+        guardaEntrada((credencial = null))
+        ctx.navega('entrar')
+      }
+      ctx.recado(motivo)
+    },
     aoEncerrar: volta,
   })
 }
@@ -188,5 +197,5 @@ raiz.addEventListener('click', ({ target }) => {
 formata()
 criaFocinho(raiz)
 const direto = testando || atalho.has('direto')
-if (!direto) await criaAbertura(loading.abertura)
+if (!direto && !entradaDaAba()) await criaAbertura(loading.abertura)
 liga(DAQUI, direto ? 'principal' : 'titulo')

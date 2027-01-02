@@ -29,8 +29,8 @@
         "peca": "dinheiro",
         "movimento": "cai-do-alto",
         "x": 204,
-        "y": 206,
-        "escala": 1.9,
+        "y": 176,
+        "escala": 1.6,
         "virada": true
       }
     ],
