@@ -136,7 +136,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     const saida = fim - (TEMPOS.placar / 1000 - 2 * SAI)
     const aberta = saida > 0 ? (saida < SAI ? 1 - suave(saida / SAI) : suave(saida / SAI - 1)) : t < FECHA ? 1 - suave(t / FECHA) : suave((t - FECHA - 0.1) / ABRE)
     cobre(t >= FECHA && saida < SAI)
-    cortina.atualiza(aberta, t, w, coberto ? beira : h, coberto ? 30 * z : 0)
+    cortina.atualiza(aberta, t, w, h, coberto ? beira : h, coberto ? 30 * z : 0)
     cortina.raiz.y = coberto ? topo : 0
     painel.style.visibility = coberto && saida < 0 ? '' : 'hidden'
     if (!coberto) return
@@ -144,7 +144,8 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
     montado.atualiza(vista, t, dt, fim)
     for (const [i, { boneco }] of pessoas.entries()) {
       boneco.atualiza(dt)
-      rotulos[i]!.position.set(boneco.raiz.x, boneco.raiz.y + 3)
+      rotulos[i]!.position.set(boneco.raiz.x, boneco.raiz.y + (montado.nome?.(i) ?? 3))
+      if (w > h) rotulos[i]!.scale.set(Math.max(1, 11.5 / (15 * z))) // no celular deitado, o nome para de encolher
     }
     if (atual.fase === 'explica') {
       const falta = Math.max(0, larga - performance.now())
@@ -154,7 +155,7 @@ export function abreMinigame({ app, camada, ctx, peca, textura, objeto, rodada, 
       ultimo = n
       g.setTransform(1, 0, 0, 1, 0, 0)
       g.clearRect(0, 0, 220, 200)
-      rato.desenha(g, 110, 184, 2.5, jogo.demonstra(t), t, dt)
+      rato.desenha(g, 110, 172, 1.9, jogo.demonstra(t), t, dt)
     }
     const resta = vista && 'resta' in vista ? vista.resta : null
     relogio.hidden = atual.fase !== 'joga' || resta === null

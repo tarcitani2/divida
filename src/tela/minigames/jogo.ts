@@ -36,6 +36,8 @@ export interface Jogo<V extends Vista = Vista> {
   /** o rato mostra o que fazer enquanto se lê a explicação */
   demonstra(t: number): PoseDoRato
   monta(kit: Kit): {
+    /** onde escrever o nome da pessoa `i`, a partir dos pés; sem isto, logo embaixo */
+    nome?(i: number): number
     /** `vista` é nula durante a explicação; `fim` são os segundos desde que acabou, ou -1 */
     atualiza(vista: V | null, t: number, dt: number, fim: number): void
   }

@@ -19,7 +19,7 @@ test('o que cai na cabeça não tapa o rosto de quem está em cena', () => {
   const pecas = JSON.parse(readFileSync(join(RAIZ, 'arte/catalogo.json'), 'utf8')) as { id: string; tamanho: [number, number]; ancora: [number, number] }[]
   const tapam = c.situacoes.filter((s) =>
     s.cena.objetos.some((o) => {
-      if (o.movimento !== 'cai-do-alto' || Math.abs((o.x ?? 200) - s.cena.ator.x) > 60) return false
+      if (!['cai-do-alto', 'persegue-ator'].includes(o.movimento ?? '') || (o.y ?? 404) > 300 || Math.abs((o.x ?? 200) - s.cena.ator.x) > 60) return false
       const { tamanho, ancora } = pecas.find((p) => p.id === o.peca)!
       // a cabeça começa perto de 211; o rosto, de 245. No chuveiro, o que passa disso são os pingos
       return o.peca !== 'chuveiro' && (o.y ?? 404) + tamanho[1] * o.escala * (1 - ancora[1]) > 250

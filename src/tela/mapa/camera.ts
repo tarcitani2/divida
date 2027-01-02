@@ -14,8 +14,9 @@ export function criaCamera(mundo: Container) {
   let tudo = false
   let agora: { x: number; y: number; z: number } | undefined
   return {
+    // quem está na vez fica um pouco abaixo do meio: em cima há o varal, maior no celular em pé
     segue(x: number, y: number, andando: boolean) {
-      Object.assign(alvo, { x, y: y - 22, altura: andando ? ANDANDO : PERTO })
+      Object.assign(alvo, { x, y, altura: andando ? ANDANDO : PERTO })
     },
     mostraTudo(sim: boolean) {
       tudo = sim
@@ -27,7 +28,7 @@ export function criaCamera(mundo: Container) {
       const longe = largura > altura ? Math.max(cobre, cabe) : cabe
       const quer = tudo
         ? { x: AREA.x + AREA.w / 2, y: AREA.y + AREA.h / 2, z: longe }
-        : { x: alvo.x, y: alvo.y, z: Math.max(longe, altura / alvo.altura) }
+        : { x: alvo.x, y: alvo.y - (largura > altura ? 22 : 34), z: Math.max(longe, altura / alvo.altura) }
       const k = calmo || !agora ? 1 : Math.min(1, segundos * 3.6)
       agora ??= quer
       agora = { x: agora.x + (quer.x - agora.x) * k, y: agora.y + (quer.y - agora.y) * k, z: agora.z + (quer.z - agora.z) * k }

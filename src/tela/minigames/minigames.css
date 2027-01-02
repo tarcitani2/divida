@@ -7,9 +7,9 @@
 .contagem { position: absolute; right: calc(var(--u) * -14); top: calc(var(--u) * -46); font-size: calc(var(--u) * 92); font-weight: 400; line-height: 1; color: var(--destaque); -webkit-text-stroke: calc(var(--u) * 10) var(--traco); paint-order: stroke; }
 .resta { position: absolute; top: calc(var(--u) * 92); left: 50%; width: calc(var(--u) * 380); height: calc(var(--u) * 14); background: var(--papel); translate: -50%; box-shadow: 0 0 0 calc(var(--u) * 3) var(--traco), 0 0 0 calc(var(--u) * 5) var(--contorno); }
 .resta i { display: block; height: 100%; background: #e2434b; transform: scaleX(var(--resta, 1)); transform-origin: left; transition: transform 0.12s linear; }
-.controles { position: absolute; inset: auto 0 calc(var(--u) * 22); display: flex; justify-content: space-between; padding: 0 calc(var(--u) * 34); }
+.controles { position: absolute; inset: auto 0 calc(var(--u) * 12); display: flex; justify-content: space-between; padding: 0 calc(var(--u) * 34); }
 .controles:not(:has(> :nth-child(2))) { justify-content: flex-end; }
-.aperta { display: grid; place-content: center; justify-items: center; gap: 2px; width: calc(var(--u) * 142); height: calc(var(--u) * 142); border: 0; border-radius: 50%; background: var(--cor); color: #fff6e6; font-size: calc(var(--t) * 28); line-height: 1; pointer-events: auto; touch-action: none; user-select: none; text-shadow: 2px 2px 0 var(--traco), -2px -2px 0 var(--traco), 2px -2px 0 var(--traco), -2px 2px 0 var(--traco); box-shadow: 0 0 0 calc(var(--u) * 5) var(--traco), 0 0 0 calc(var(--u) * 8) var(--contorno), inset 0 calc(var(--u) * -13) 0 #1e0a3c40; transition: transform 0.25s cubic-bezier(0.3, 2.6, 0.5, 1); }
+.aperta { display: grid; place-content: center; justify-items: center; gap: 2px; width: calc(var(--u) * 124); height: calc(var(--u) * 124); border: 0; border-radius: 50%; background: var(--cor); color: #fff6e6; font-size: calc(var(--t) * 28); line-height: 1; pointer-events: auto; touch-action: none; user-select: none; text-shadow: 2px 2px 0 var(--traco), -2px -2px 0 var(--traco), 2px -2px 0 var(--traco), -2px 2px 0 var(--traco); box-shadow: 0 0 0 calc(var(--u) * 5) var(--traco), 0 0 0 calc(var(--u) * 8) var(--contorno), inset 0 calc(var(--u) * -13) 0 #1e0a3c40; transition: transform 0.25s cubic-bezier(0.3, 2.6, 0.5, 1); }
 .aperta:hover:enabled { background: var(--cor); color: #fff6e6; }
 .aperta small { font-size: calc(var(--t) * 18); }
 .aperta kbd { min-width: 1.5em; padding: 0 0.4em; border-radius: 5px; background: var(--papel); color: var(--tinta); font: inherit; font-size: calc(var(--t) * 16); line-height: 1.5; text-align: center; text-shadow: none; }
@@ -26,6 +26,15 @@
 .premios b { font-size: calc(var(--t) * 24); }
 .premios .ganhou { color: #7be0a0; }
 .premios .perdeu { color: #ff8a8a; }
+/* muita gente: duas fileiras parecidas, e não uma cheia com alguém sozinho embaixo */
+:root:not([data-em-pe], [data-largo]) .premios:has(li:nth-child(9)),
+:root[data-largo] .premios:has(li:nth-child(11)) {
+  inset-inline: calc(50% - var(--u) * 450);
+  gap: calc(var(--u) * 2) calc(var(--u) * 22);
+  padding-inline: 0;
+  li { font-size: calc(var(--t) * 16); }
+  b { font-size: calc(var(--t) * 20); }
+}
 /* em pé, o fosso é maior: os botões crescem e se arrumam em duas colunas */
 :root[data-em-pe] {
   .resta { top: calc(var(--u) * 32); }
@@ -36,4 +45,6 @@
   .premios { height: 34%; gap: calc(var(--u) * 14) calc(var(--u) * 26); }
   .premios li { min-width: calc(var(--u) * 150); font-size: calc(var(--t) * 26); }
   .premios b { font-size: calc(var(--t) * 34); }
+  .premios:has(li:nth-child(10)) li { font-size: calc(var(--t) * 22); }
+  .premios:has(li:nth-child(10)) b { font-size: calc(var(--t) * 28); }
 }

@@ -1,7 +1,7 @@
 import { Container, Graphics, Sprite, Text, Texture, type Application } from 'pixi.js'
 import { pecasDoPalco } from '../../nucleo/arte.ts'
 import { montaCenario } from '../../nucleo/cenario.ts'
-import { criaCortina } from '../../nucleo/cortina.ts'
+import { criaCortina, medidaDaMoldura, TABUAS } from '../../nucleo/cortina.ts'
 import { el } from '../../nucleo/elementos.ts'
 import { enquadra } from '../../nucleo/enquadra.ts'
 import { criaLuz } from '../../nucleo/luz.ts'
@@ -108,6 +108,7 @@ function encena(app: Application, peca: (id: string) => Texture, textura: Awaite
   const telaDosRatos = document.createElement('canvas')
   const g = telaDosRatos.getContext('2d')!
   const texturaDosRatos = Texture.from(telaDosRatos)
+  texturaDosRatos.dynamic = true
   const ratos = new Sprite(texturaDosRatos)
   ratos.scale.set(1 / RESOLUCAO)
   const trupe = [criaRato(0), criaRato(2)] as const
@@ -142,7 +143,7 @@ function encena(app: Application, peca: (id: string) => Texture, textura: Awaite
     cena.y = cortina.raiz.y = topo
     fosso.clear().rect(0, 0, w, topo).rect(0, topo + 480 * z, w, max(0, h - topo - 480 * z)).fill(0x120c2e)
     ceu.x = (W - 400) / 2
-    cortina.atualiza(1, t, w, 480 * z - 17, (emPe ? 12 : 30) * z)
+    cortina.atualiza(1, t, w, h, 480 * z - TABUAS * medidaDaMoldura(w, h), (emPe ? 12 : 30) * z)
 
     const pulo = t > T.festa ? abs(sin(((t - T.festa) * PI) / 0.62)) * (emPe ? 10 : 40) : 0
     const focos = bonecos.map(({ id, b, caiu }, i) => {

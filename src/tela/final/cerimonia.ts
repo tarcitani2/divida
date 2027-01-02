@@ -2,7 +2,7 @@ import { Container, Graphics, Sprite, Text, Texture, type Application } from 'pi
 import type { Resultado } from '../../contratos/partida.ts'
 import type { Cara } from '../../contratos/turma.ts'
 import { montaCenario } from '../nucleo/cenario.ts'
-import { criaCortina } from '../nucleo/cortina.ts'
+import { criaCortina, medidaDaMoldura, TABUAS } from '../nucleo/cortina.ts'
 import { enquadra } from '../nucleo/enquadra.ts'
 import { criaLuz, type Holofote } from '../nucleo/luz.ts'
 import { ALTURA, criaBoneco } from '../personagens/boneco.ts'
@@ -21,6 +21,8 @@ const suave = (k: number) => k * k * (3 - 2 * k)
 const TAMANHO = 1.3
 /** Quanto da tela o placar ocupa embaixo, e quando o palco encolhe para ele caber. */
 const FOSSO = 0.26
+/** No celular deitado, o placar precisa de mais. */
+const FOSSO_BAIXO = 0.34
 export const PLACAR = 3.4
 const TORCENDO: NomeDaPose[] = ['pensa', 'parado', 'desespero', 'parado', 'torce']
 const PROVOCA: [NomeDaPose, Cara?][] = [['palmas'], ['raiva'], ['zoa'], ['ombros'], ['torce']]
@@ -37,13 +39,14 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
   const ceu = montaCenario({ cenario: { id: 'final', camadas: [{ peca: 'ceu-noite', plano: 'fundo', x: 0, y: 0 }] } }, peca, -1200, 1600).raiz
   const gente = new Container({ sortableChildren: true })
   const festa = new Container()
-  // no celular em pé, o pódio e a turma pequena se apertam para a cena ficar maior
-  const estreita = app.screen.width < app.screen.height && fila.length <= 6
-  const minima = estreita ? 420 : 560
-  const podio = criaPodio(passos, estreita ? 104 : 128)
+  // no celular em pé, o pódio se aperta e quem não subiu fica dos lados, sem tapar os degraus
+  const emPe = app.screen.width < app.screen.height
+  const minima = emPe ? (fila.length <= 6 ? 500 : 640) : 560
+  const podio = criaPodio(passos, emPe ? 104 : 128)
   const telaDosRatos = document.createElement('canvas')
   const g = telaDosRatos.getContext('2d')!
   const texturaDosRatos = Texture.from(telaDosRatos)
+  texturaDosRatos.dynamic = true // muda de tamanho com o palco, e o Sprite precisa acompanhar
   const ratos = new Sprite(texturaDosRatos)
   const luz = criaLuz()
   const cortina = criaCortina(peca)
@@ -75,14 +78,15 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
   let z = 1
   let topo = 0
   let W = 853
-  const casa = (i: number) => W / 2 + (i - (fila.length - 1) / 2) * min(94, (W - (estreita ? 90 : 150)) / fila.length)
+  const casa = (i: number) => W / 2 + (i - (fila.length - 1) / 2) * min(94, (W - (emPe ? 90 : 150)) / fila.length)
   const chao = 436
   /** Quem não subiu abre espaço para o pódio. */
   const doLado = (id: string) => {
     const resto = fila.filter((q) => !passoDe(q))
     const k = resto.indexOf(id)
-    const vao = max(34, (W / 2 - 250) / max(1, Math.ceil(resto.length / 2)))
-    const beira = estreita ? 44 : 104
+    const porLado = Math.ceil(resto.length / 2)
+    const vao = emPe ? min(36, 96 / max(1, porLado - 1)) : max(34, (W / 2 - 250) / max(1, porLado))
+    const beira = emPe ? 60 : 104
     return k % 2 ? W - beira - (k >> 1) * vao : beira + (k >> 1) * vao
   }
   const lugarNoDegrau = (p: Passo, id: string) => W / 2 + podio.x(p.lugar) + (p.quem.indexOf(id) - (p.quem.length - 1) / 2) * 52
@@ -202,7 +206,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
     const { width: w, height: h } = app.screen
     // o palco abre espaço para o placar: encolhe na tela deitada e sobe no celular em pé
     const abre = suave(entre(t, fim + PLACAR - 0.5, fim + PLACAR + 0.1))
-    const quadro = enquadra(w, h, 1 - FOSSO * abre, minima)
+    const quadro = enquadra(w, h, 1 - (h < 500 ? FOSSO_BAIXO : FOSSO) * abre, minima)
     z = quadro.z
     topo = quadro.topo * (1 - abre)
     W = w / z
@@ -256,7 +260,7 @@ export function abreCerimonia(app: Application, peca: (id: string) => Texture, t
       ? [{ x: W / 2 + sin(t * 2.1) * W * 0.3, y: 264, raio: 95 }, { x: W / 2 - sin(t * 1.7 + 1) * W * 0.32, y: 240, raio: 95 }]
       : f ? [{ x: f.x, y: ('y' in f && f.y) || 380, raio: f.certo ? 120 : 92 }] : [{ x: W / 2 + 132, y: 350, raio: 130 }, { x: W / 2, y: 330, raio: 150 }]
     luz.atualiza(W, 480, escuro, focos)
-    cortina.atualiza(suave(entre(t, 1.2, 2.5)), t, w, 480 * z - 17, 30 * z)
+    cortina.atualiza(suave(entre(t, 1.2, 2.5)), t, w, h, 480 * z - TABUAS * medidaDaMoldura(w, h), 30 * z)
     uma('abre', 1.2, 'cortina-abre')
     uma('anuncio', 0.5, 'rato-megafone')
     som.musica(t < fim ? 'final-suspense' : 'final-festa')
