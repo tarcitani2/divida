@@ -1,5 +1,5 @@
 /** Um desvio medido na tela: que regra, em que peças, quanto deu e quanto podia. */
-export interface Desvio {
+interface Desvio {
   regra: string
   onde: string
   medido: string

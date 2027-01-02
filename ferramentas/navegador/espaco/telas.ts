@@ -76,7 +76,7 @@ export const MOMENTOS: Momento[] = [
   { nome: 'cartaz-divida', aparelho: teste('&tipo=dinheiro&valor=-5000'), chega: ate('.cartaz', 200) },
   { nome: 'com-divida', aparelho: teste('&tipo=dinheiro&valor=-5000'), chega: async (j) => { await j.ate(`document.querySelector('.varal').textContent.includes('deve')`); await dorme(2600) } },
   { nome: 'votacao', aparelho: teste('&tipo=votacao', 4), chega: async (j) => { await j.ate(NA_VEZ); await dorme(2600) } },
-  { nome: 'prazo', aparelho: teste('', 4), chega: async (j) => { await j.ate(NA_VEZ); await j.ve(`setInterval(() => { const p = document.querySelector('.prazo'); p.hidden = false; p.textContent = 'O jogo joga por Juninho em 12 s.' }, 30)`); await dorme(200) } },
+  { nome: 'prazo', aparelho: teste('', 4), chega: async (j) => { await j.ate(NA_VEZ); await j.ve(`setInterval(() => { const p = document.querySelector('.prazo'); p.hidden = false; p.textContent = 'O jogo joga por Vermelho em 12 s.' }, 30)`); await dorme(200) } },
   { nome: 'pausa', aparelho: teste(''), chega: async (j) => { await j.ate(NA_VEZ); await j.ve(`document.querySelector('.abre-pausa').click()`) } },
   { nome: 'painel-de-teste', aparelho: teste(''), chega: async (j) => { await j.ate(NA_VEZ); await j.ve(`document.querySelector('.abre-teste').click()`) } },
   { nome: 'mapa-aberto', aparelho: teste(''), chega: async (j) => { await j.ate(NA_VEZ); await j.ve(`document.querySelector('.minimapa').click()`); await dorme(1600) } },

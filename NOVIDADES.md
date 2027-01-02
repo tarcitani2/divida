@@ -2,6 +2,25 @@
 
 O modo de escrever está em `docs/receitas/versao.md`.
 
+## 0.10.1 (01/01/2027)
+
+**Novo**
+- Do menu dá para voltar à tela inicial. Quem esqueceu o código não precisa mais fechar o jogo e fingir que nada aconteceu.
+- Na festa do código, cada um cai com o nome embaixo. Apresentação formal, aterrissagem nem tanto.
+
+**Melhorou**
+- A letra maior agora vale dentro da partida. Antes ela só crescia nas configurações, que é onde ninguém lê nada.
+- Mais de trinta ajustes de tamanho, espaço e posição, no PC e no celular. Dois especialistas brigaram por cada pixel e um terceiro apartou.
+- No celular em pé, a plateia aparece inteira e o palco chegou mais perto dela.
+
+**Corrigido**
+- No celular, sair para responder uma mensagem custava a senha de novo. Agora a página volta direto para a mesa, e a mensagem continua sem desculpa.
+- Em sete cenas, o que caía na cabeça ficava tapando o rosto. A vergonha agora é visível.
+- Apertar Enter no fim do código, aumentar o volume ou gravar a tela acabava com a festa. Não acaba mais.
+- Os botões de escolha tapavam o cartão de quem joga, e a conta do restaurante tapava a cara de quem ia pagar.
+- No celular, metade das configurações morava acima do teto. Desceu.
+- No pódio do celular, a torcida ficava na frente do segundo e do terceiro lugar. Já é ruim o bastante ser terceiro.
+
 ## 0.10.0 (30/12/2026)
 
 **Novo**
